@@ -33,7 +33,7 @@ Relationship and text are confounded: every relative is one text of one genre an
 2 of the v2 section). In the Ugaritic anchor, a genre-matched Hebrew reference added 5-16 points. A
 second text for one relative (for example a second Estonian text, or prose Malayalam) would show how
 much of each score belongs to the text. This needs new sources with clear licences, a new
-normalisation check and the owner's approval of each source, so it is proposed for planning only.
+normalisation check and the owner's approval of each source, so it is proposed for planning only. A design is in `docs/v2_optionB_DESIGN.md` (2026-11-27; not approved, nothing run).
 
 ## Option C: Pali
 

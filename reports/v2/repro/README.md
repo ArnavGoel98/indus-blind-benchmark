@@ -34,6 +34,7 @@ This command:
 | `compare_rerun.py` | Compares the rerun with the archive and re-evaluates H1-H8 independently of `final_summary.py` |
 | `rerun_comparison.md` | Its output for the 2026-11-17 rerun: 0 of 340,867 exact-class values differ (C4 included); no reading changes its verdict |
 | `check_paper_numbers.py` | Checks that every decimal in the paper draft appears in a generated report (2026-11-27: 0 unmatched) |
+| `records/rerun_*.jsonl.gz` | The 2026-11-17 rerun's records, predictions and v1-sister records (final run and C4), with `SHA256SUMS.txt`: the only complete results on the pinned 2026-11-17 Old Tamil text |
 
 ## Gaps found, and what was done about them
 
