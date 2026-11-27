@@ -26,3 +26,14 @@ Not re-checked here (no "to verify" flag in the repository): Rao et al. 2009; Ya
 Farmer, Sproat & Witzel 2004; Mahadevan 1977; Knight et al. 2006; Berg-Kirkpatrick & Klein 2013;
 Snyder, Barzilay & Knight 2010; Luo, Cao & Barzilay 2019; Harris 1955; Tanaka-Ishii 2005; Chao 1984;
 the Kenoyer papers (read in full from PDFs supplied by the project owner).
+
+## Update 2026-11-27
+
+| Citation | Status | How checked |
+|---|---|---|
+| Lee, R., Jonathan, P. & Ziman, P. (2010), *Proc. R. Soc. A* 466(2121), 2545-2560, doi:10.1098/rspa.2010.0041 | **Verified** | Crossref record for the DOI (api.crossref.org): title, authors (Rob Lee, Philip Jonathan, Pauline Ziman), journal, volume 466, issue 2121, pages 2545-2560, published 2010. Volume and pages added to the reference; "not verified" removed. |
+| Wells, B. K. (2015), Archaeopress, ISBN 9781784910464 | **Entry verified; number not** | Open Library record for the ISBN, from Library of Congress and Harvard catalogue data (LCCN 2014472461): title, publisher Archaeopress, 2015, 153 pages. The 694-sign count is still read only via Rao (2018); the book was not opened. |
+
+Still not verified, unchanged: Possehl (2002), pp. 132-133 (book not accessible); the sign-catalogue count
+marked unverified above; the Nair (2026) ICIT duplicate rate (preprint; corpus not public).
+

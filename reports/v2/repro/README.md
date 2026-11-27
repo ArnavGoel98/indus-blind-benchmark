@@ -33,6 +33,7 @@ This command:
 | `recalibrate.py` | Recreates `runs/calibration*/full/` and checks 400 seed-0 statistics against the reports |
 | `compare_rerun.py` | Compares the rerun with the archive and re-evaluates H1-H8 independently of `final_summary.py` |
 | `rerun_comparison.md` | Its output for the 2026-11-17 rerun: 0 of 340,867 exact-class values differ (C4 included); no reading changes its verdict |
+| `check_paper_numbers.py` | Checks that every decimal in the paper draft appears in a generated report (2026-11-27: 0 unmatched) |
 
 ## Gaps found, and what was done about them
 
@@ -90,6 +91,11 @@ What this means for the rerun:
 - Calibration is seeded, so `recalibrate.py` recreates the files, then checks them before any corpus
   is drawn.
 - The non-Tamil statistics reproduce exactly (gap 1).
+
+## Later runs
+
+Entry 14 (seeds 12-17) was run on 2026-11-18 with the same environment and the Old Tamil text pinned here;
+its driver and records are in `reports/v2/extension/`.
 
 ## Recommendations for v3
 

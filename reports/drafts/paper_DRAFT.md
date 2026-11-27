@@ -140,7 +140,7 @@ occur as copies or same-mold duplicates, and the script changed over roughly 700
 statements only qualitatively (Section 4.5).
 
 [Reviewer: see `reports/drafts/citation_check_2026-10-05.md`. Sproat (2010) and Sproat (2014) verified;
-Lee, Jonathan & Ziman (2010) partly verified (volume/pages still to verify). Rao (2010) not cited.]
+Lee, Jonathan & Ziman (2010) verified (volume and pages from the Crossref record, 2026-11-27). Rao (2010) not cited.]
 
 ## 3. Benchmark design
 
@@ -910,8 +910,8 @@ Knight, K., Nair, A., Rathod, N., & Yamada, K. (2006). Unsupervised analysis for
 problems. In *Proceedings of the COLING/ACL 2006 Main Conference Poster Sessions* (pp. 499-506).
 
 Lee, R., Jonathan, P., & Ziman, P. (2010). Pictish symbols revealed as a written language through
-application of Shannon entropy. *Proceedings of the Royal Society A*. doi:10.1098/rspa.2010.0041
-[466(2121), 2545-2560, not verified].
+application of Shannon entropy. *Proceedings of the Royal Society A*, 466(2121), 2545-2560.
+doi:10.1098/rspa.2010.0041
 
 Luo, J., Cao, Y., & Barzilay, R. (2019). Neural decipherment via minimum-cost flow: From Ugaritic to
 Linear B. In *Proceedings of the 57th Annual Meeting of the Association for Computational
