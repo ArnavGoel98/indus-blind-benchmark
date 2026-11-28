@@ -37,3 +37,9 @@ the Kenoyer papers (read in full from PDFs supplied by the project owner).
 Still not verified, unchanged: Possehl (2002), pp. 132-133 (book not accessible); the sign-catalogue count
 marked unverified above; the Nair (2026) ICIT duplicate rate (preprint; corpus not public).
 
+## Update 2026-11-28
+
+| Citation | Status | How checked |
+|---|---|---|
+| Sproat, R. (2026). 家紋—画像・テキストの新たなチャレンジ (Kamon: a new challenge for image to text). Proceedings of the 32nd Annual Meeting of the Association for Natural Language Processing (言語処理学会 第32回年次大会 発表論文集), March 2026, paper C4-3 | **Verified** | Cited as requested in the README of github.com/SakanaAI/Kamon. The PDF at anlp.jp/proceedings/annual_meeting/2026/pdf_dir/C4-3.pdf was opened: its header reads 言語処理学会 第32回年次大会 発表論文集（2026年3月）, its metadata gives the title and the author Richard Sproat, and its first page gives Sakana.ai. The Hugging Face dataset card (SakanaAI/Kamon) gives the licence, CC BY-SA 4.0, and says the 10,000 synthetic examples come from the repository's synthetic_examples.py. No page range (paper number C4-3). |
+

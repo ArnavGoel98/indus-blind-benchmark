@@ -9,17 +9,21 @@ arnavgoel@woodstock.ac.in
 ## Abstract
 
 Arguments about the undeciphered Indus script often rest on methods never tested on corpora of Indus
-size and shape with a known answer. We write five known languages and
-several non-linguistic sign systems in invented scripts, calibrate them to published Indus
-statistics (2,906 texts, 4.6 signs per text), hide the answer keys, and test eight frozen method
-families at three levels of solver knowledge. Four results replicate on fresh seeds. A plug-in entropy ratio cannot tell synthetic languages from an i.i.d. random control at Indus scale. Rao et al.'s smoothed estimator separates them clearly, but places most structured non-linguistic systems, both synthetic and attested, within the range of the languages. Without a related
+size and shape with a known answer. We take texts in five known languages, and several
+non-linguistic sign systems, re-encode them in invented scripts, calibrate the resulting corpora to
+published Indus statistics (2,906 texts, 4.6 signs per text), hide the answer keys, and test eight
+frozen method families at three levels of solver knowledge. We ask two separate questions: whether
+corpus statistics can show that a corpus of Indus size records language at all, and whether such a
+corpus could be deciphered if it did record a language, with or without a related language to
+compare it with. Four results replicate on fresh seeds. A plug-in entropy ratio cannot tell synthetic languages from an i.i.d. random control at Indus scale. Rao et al.'s smoothed estimator separates them clearly, but places most structured non-linguistic systems, both synthetic and attested, within the range of the languages. Without a related
 language among the candidates, mean recovery of sign values stays at or below 4.8% in every run. At
 equal total size, longer inscriptions help more than more inscriptions, in both text samplers and in
 logo-syllabic corpora. And published Indus statistics do not fix how decipherable an Indus-scale
 corpus is: two samplers that the published statistics cannot tell apart differ roughly three- to fivefold when a related
 language is available, and for logo-syllabic corpora only when it is the sole reference. A fifth,
 archaeological result is a prediction, not a measurement. The main solver matches the best published
-accuracy on English substitution ciphers. A pre-registered follow-up with real related languages (Section 4.11) finds them far less useful
+accuracy on English substitution ciphers. Because every decipherment condition here is more favourable than
+the Indus case, failures carry over to it and successes do not. A pre-registered follow-up with real related languages (Section 4.11) finds them far less useful
 than the synthetic relative: no real relative reaches a 50% mean recovery on fresh corpora. All
 limitations, including few source languages and post-hoc decisions, are listed.
 
@@ -27,8 +31,10 @@ limitations, including few source languages and post-hoc decisions, are listed.
 
 The Indus script was used about 4,500 years ago in South Asia, and nobody can read it. Most inscriptions are four or five signs long, and no bilingual text exists. We
 asked whether existing computer methods would work on texts like these if the answer were known. We
-wrote five known languages, and some sign systems that are not language, in made-up scripts matched
-to the published Indus figures, then hid the answers. A simple entropy measure could not tell synthetic
+took texts in five known languages, and some sign systems that are not language, rewrote them in
+made-up scripts matched to the published Indus figures, then hid the answers. We asked two questions:
+can statistics show that collections like these are language at all, and, if they are, could they be
+deciphered? A simple entropy measure could not tell synthetic
 languages apart from an i.i.d. random control, in which every sign is drawn independently. The
 smoothed measure of Rao et al. (2009) could, but it placed most structured non-linguistic systems among
 the languages. Without a
@@ -56,10 +62,22 @@ that entropy-type measures do not separate writing from non-linguistic symbol sy
 2014). Both sides rely on methods that have never been tested on a corpus of Indus size and shape
 whose answer is known.
 
-We run that test. We write known languages, and sign systems that encode no language,
-in invented scripts, calibrate each corpus to published Indus statistics, hide its answer key, and
-measure what existing methods recover. The result is a statement about methods on Indus-like data.
+We run that test. We take texts in known languages, and sign systems that encode no language,
+re-encode them in invented scripts, calibrate each corpus to published Indus statistics, hide its
+answer key, and measure what existing methods recover. The result is a statement about methods on Indus-like data.
 This work does not decipher the Indus script or say anything about what language it records, or whether it records a language at all. Nothing in it bears on what the signs mean.
+
+**Two questions.** The literature often runs together two questions, and we keep them apart.
+*Question 1, language detection:* can corpus statistics show that a corpus of Indus size and shape
+records language at all? This is the question of Rao et al. (2009), who argued that it does, and of
+Sproat (2010, 2014), who showed that such statistics do not separate writing from non-linguistic
+systems; we ask it of corpora matched to the Indus corpus in size and text length (Tasks A and B;
+Sections 4.1 and 4.10). *Question 2, decipherability:* if a corpus of that size and text length did
+record a language, could existing methods recover its sign values, with or without a related language
+to compare it with (Tasks C and D; Sections 4.2-4.8 and 4.11)? Question 2 is conditional on a yes to
+Question 1, which nobody has shown for the Indus corpus. Its answers describe what Indus-sized data
+allows, not whether the Indus script is writing, and they are asymmetric: a failure here carries over
+to the Indus case, a success does not (Section 7).
 
 Three scope statements apply throughout. "Decipherment" here means substitution-style recovery of sign
 values only, not grammar, meaning or the identity of an unknown language. And the benchmark
@@ -77,7 +95,7 @@ that choices these statistics leave open, here the way text is sampled, change r
 three- to fivefold when a related language is available, while duplicate rate and inventory within
 one sampler matter less under the frozen rule. So we report a map, not a single Indus number.
 
-**Findings.**
+**Findings.** Finding 1 answers Question 1; findings 2-4 answer Question 2.
 
 1. A plug-in entropy ratio cannot tell synthetic languages from an i.i.d. random control
    (independent, identically distributed signs) at Indus scale. Rao et al.'s smoothed estimator
@@ -154,12 +172,56 @@ citation, which is not an open licence, so Sumerian material stays out of publis
 rounds. No source text is redistributed. Each source is cut into short, seal-like clauses: names,
 epithets, titles, formulae and, for Sumerian, real seal inscriptions.
 
-### 3.2 Synthetic scripts
+### 3.2 How a synthetic corpus is built
 
-Words are written alphabetically (phonemes), syllabically (CV, V and C units), logographically (word
-forms) or logo-syllabically (the 250 most frequent words as logograms, the rest spelled
-syllabically). Units map to random sign identifiers, with optional allographs, homophones, polyvalent
-signs, determinatives, word dividers and reading direction.
+Each corpus is built from one source text in four steps. The source supplies real language; only the
+script is invented. The code is `src/ibdb/generator/`.
+
+1. **Text lengths.** A target length in signs is drawn for each of the 2,906 texts from a discretised
+   log-normal distribution whose mean is 4.6 and median 4. Its spread is set so that the longest of
+   2,906 draws is expected to be 17 signs, the longest Indus text (Table 1).
+2. **Text windows.** For each text, a run of consecutive words inside one clause of the source is
+   chosen whose length, once encoded, equals the target. Windows are weighted towards frequent words,
+   frequent final words, varied first words and clause openings, the positions where names and titles
+   sit. If no window fits exactly, a longer one is truncated. A small share of texts are copies of a
+   few popular texts.
+3. **Script.** The window is cut into units according to the script type: phonemes (alphabetic),
+   CV, V and C syllables (syllabic), word forms (logographic), or the 250 most frequent words as
+   logograms with the rest spelled syllabically (logo-syllabic). Each unit value is assigned an
+   arbitrary sign. Writing-system complications are then added at fixed rates: allographs (graphic
+   variants chosen per token), homophony (one value written with different signs in different words),
+   polyvalence (one sign with a second, unrelated value), determinatives (an unpronounced classifier
+   before words of some semantic classes; logo-syllabic only), optional word dividers, and
+   right-to-left order. Signs carry no shape; a corpus is a list of sign identifiers.
+4. **Calibration.** The weights in step 2, the share of copies and the allograph rate are fitted by a
+   seeded random search, once per language, script type and calibration regime on seed 0, so that the
+   corpus meets the targets of Table 1; the share of duplicate texts is capped at 0.40. The fitted
+   settings are reused for other seeds: the same kind of script, a fresh random instance.
+
+The solver sees only the sign sequences and the reading direction. The answer key, kept hidden,
+records the unit behind every sign token, the plaintext window and the word boundaries. Table 1b shows
+texts from one Latin corpus per script type (seed 0, sampler A).
+
+*Table 1b. Texts from four synthetic Latin corpora. ‖ marks a word boundary, which is not shown to
+the solver. Sign identifiers are arbitrary integers, relabelled S1, S2, ... within each corpus. The
+two logographic texts write* in *with the same sign (S5), as the two alphabetic texts write* a *(S4).
+The two syllabic texts write* a *with different signs (S1, S6), as allographs and homophony allow.
+DET is a determinative.*
+
+| Script type | Window drawn from the Latin source | Units, reading order | Signs, reading order |
+|---|---|---|---|
+| logographic | *quos cum apud se in* | quos ‖ cum ‖ apud ‖ se ‖ in | S1 S2 S3 S4 S5 |
+| logographic | *copias suas caesar in* | copias ‖ suas ‖ caesar ‖ in | S6 S7 S8 S5 |
+| syllabic | *atque eo* | a t que ‖ e o | S1 S2 S3 S4 S5 |
+| syllabic | *annos* | a n no s | S6 S7 S8 S9 |
+| logo-syllabic | *movisse et* | mo vi s se ‖ et | S1 S2 S3 S4 S5 |
+| logo-syllabic | *munire* | DET mu ni re | S6 S7 S8 S9 |
+| alphabetic | *caesar* | c ae s a r | S1 S2 S3 S4 S5 |
+| alphabetic | *apud* | a p u d | S4 S6 S7 S8 |
+
+The non-linguistic controls (Section 3.5) use the same steps with a different source. In the heraldic
+control, for example, a text is the list of elements of a coat of arms, one sign per element: a
+field division, its tinctures, a number and a charge.
 
 ### 3.3 Calibration targets
 
@@ -211,8 +273,12 @@ sparse Markov emblems. *Attested non-linguistic systems* are Sproat's corpora of
 (Sproat 2014; Wu, Solman, Linehan & Sproat 2012), used with the author's permission as a held-out
 family for Tasks A and B only (Section 4.10). Rao et al. call the i.i.d. random control type 1 and
 the rigid one type 2; our internal keys number them the other way round, so we name them by
-behaviour. Japanese kamon descriptions are text and are reported separately as a contaminated
-control.
+behaviour. A fourth kind is a deliberately contaminated control: 10,000 synthetic Japanese blazons
+(descriptions) of kamon, family crests, produced by the grammar released with the Kamon dataset
+(Sproat 2026; Sakana AI, CC BY-SA 4.0). These are text, not a sign system, so they test whether a
+method detects language in a description of a symbol system rather than in the system itself. Every
+Task A method calls every kamon corpus language (3 of 3 corpora, both seed sets), as it should for
+text; kamon corpora are excluded from the Task A scores.
 
 ### 3.6 Knowledge tiers and the synthetic sister language
 
@@ -804,7 +870,24 @@ without a related language recover about 5% of signs or fewer, and longer inscri
 inscriptions. Any claim about how hard the Indus script is to decipher should therefore name its
 corpus, the script type it assumes and whether it assumes a related language; otherwise the answer
 can change several times over. The most useful additions would be longer inscriptions and corpora
-separated by object type or period. This work does not decipher the Indus script or say anything about what language it records, or whether it records a language at all.
+separated by object type or period.
+
+The two questions have different reaches. On Question 1, the benchmark gives a direct answer for
+corpora of Indus size: the statistics tested here do not settle whether such a corpus records
+language. On Question 2, every condition is more favourable than the Indus case. The hidden corpus is
+known to be language; its language and script type are known to the benchmark; and in the `related`
+tier the solver is handed a relative whose relation to the hidden language is known. Failures under
+these conditions therefore carry over to the Indus corpus; successes do not. Suppose a method did
+reach a coherent decipherment with a close relative, as Snyder, Barzilay & Knight (2010) did for
+Ugaritic with Hebrew. For the Indus inscriptions that would show only what is possible if the
+inscriptions record a language and if a close relative of it is known. Neither is established. No
+language of the Harappan civilisation is agreed, the script may have written more than one (Kenoyer
+2020b, pp. 237, 240, 254), and even
+on a Dravidian hypothesis the earliest attested Dravidian texts, such as the Old Tamil used here, are
+much later than the inscriptions and need not be close to their language. The relevant tiers for
+Indus are `candidates` and `none`, and there recovery stays at or below 4.8%.
+
+This work does not decipher the Indus script or say anything about what language it records, or whether it records a language at all.
 
 ## Appendix A. Analysis history
 
@@ -846,6 +929,7 @@ taken before any result are marked "pre-results". Dates are 2026, UTC.
 | 31 | 31 Oct | Entry 13: the earlier cutter on the final-run corpora, explaining the failed reading | Post-results | 2217fb8 |
 | 32 | 17-18 Nov | Rerun of the v2 final run and C4 on `frozen-v2.1` (reproducibility check): non-Tamil values identical; Old Tamil text had changed upstream, same verdicts, smaller Kannada effect (limitation 19) | Post-results | 132ad0f |
 | 33 | 18 Nov | Entry 14: prospective test of the entry-13 explanation on fresh seeds 12-17 (48 corpora); X1 not met (1 of 3 cells helped again), X2 and X3 met | Pre-registered (declared after entry 13, before its own run) | 12b4adf, 58e5324 |
+| 34 | 28 Nov | Revision after R. Sproat's comments on the draft: the two questions (language detection; decipherability) separated in the abstract, introduction and conclusion; Section 3.2 expanded with the construction steps and real generated examples (Table 1b); the kamon control described, cited (Sproat 2026) and its result stated; "write five languages" reworded. No number changed; the kamon result was already in the run reports | Post-results (presentation only) | this revision |
 
 ---
 
@@ -853,7 +937,8 @@ taken before any result are marked "pre-results". Dates are 2026, UTC.
 
 **Data and code availability.** Code, configurations and run records are available from the author on request.
 
-**Acknowledgements.** I thank Richard Sproat for permission to use his non-linguistic symbol corpora. Code was developed with AI coding assistance.
+**Acknowledgements.** I thank Richard Sproat for permission to use his non-linguistic symbol corpora, and for comments on a
+draft. The kamon control uses the Sakana AI Kamon dataset (Sproat 2026), CC BY-SA 4.0. Code was developed with AI coding assistance.
 
 [Reviewer: names of J. M. Kenoyer or S. Houston are added only after each confirms.]
 
@@ -953,6 +1038,10 @@ doi:10.1162/coli_a_00011
 Sproat, R. (2014). A statistical comparison of written language and nonlinguistic symbol systems.
 *Language*, 90(2), 457-481.
 
+Sproat, R. (2026). 家紋—画像・テキストの新たなチャレンジ [Kamon: A new challenge for image to text]. In
+*Proceedings of the 32nd Annual Meeting of the Association for Natural Language Processing* (言語処理学会
+第32回年次大会 発表論文集), paper C4-3. Data: https://huggingface.co/datasets/SakanaAI/Kamon (CC BY-SA 4.0).
+
 Tanaka-Ishii, K. (2005). Entropy as an indicator of context boundaries: An experiment using a web
 search engine. In *Proceedings of the Second International Joint Conference on Natural Language
 Processing (IJCNLP 2005)* [pp. 93-105, not verified].
@@ -977,5 +1066,6 @@ https://cdli.earth (reused under CDLI terms: academic reuse with citation). Digi
 O. Hellwig, https://github.com/OliverHellwig/sanskrit (CC BY 4.0). Project Madurai,
 https://www.projectmadurai.org. Project Gutenberg, https://www.gutenberg.org (texts 218, 229, 231,
 1228, 1342, 2701, 7000). Non-linguistic symbol corpora, R. Sproat,
-https://richardsproat.com/data/non-linguistic-symbols (used with the author's permission).
+https://richardsproat.com/data/non-linguistic-symbols (used with the author's permission). Kamon dataset, Sakana AI,
+https://huggingface.co/datasets/SakanaAI/Kamon, synthetic examples (CC BY-SA 4.0; Sproat 2026).
 
