@@ -43,3 +43,11 @@ marked unverified above; the Nair (2026) ICIT duplicate rate (preprint; corpus n
 |---|---|---|
 | Sproat, R. (2026). 家紋—画像・テキストの新たなチャレンジ (Kamon: a new challenge for image to text). Proceedings of the 32nd Annual Meeting of the Association for Natural Language Processing (言語処理学会 第32回年次大会 発表論文集), March 2026, paper C4-3 | **Verified** | Cited as requested in the README of github.com/SakanaAI/Kamon. The PDF at anlp.jp/proceedings/annual_meeting/2026/pdf_dir/C4-3.pdf was opened: its header reads 言語処理学会 第32回年次大会 発表論文集（2026年3月）, its metadata gives the title and the author Richard Sproat, and its first page gives Sakana.ai. The Hugging Face dataset card (SakanaAI/Kamon) gives the licence, CC BY-SA 4.0, and says the 10,000 synthetic examples come from the repository's synthetic_examples.py. No page range (paper number C4-3). |
 
+
+| Citation | Status | How checked (2026-11-28, Crossref API) |
+|---|---|---|
+| Rao, Yadav, Vahia, Joglekar, Adhikari & Mahadevan (2010). Entropy, the Indus script, and language: A reply to R. Sproat. *Computational Linguistics* 36(4), 795-805 | **Verified (metadata)** | doi:10.1162/coli_c_00030; title, authors, volume, issue, pages. Not read; cited only as the reply. |
+| Yadav et al. (2010), *PLoS ONE* 5(3), e9506 | **Verified (metadata)** | doi:10.1371/journal.pone.0009506 |
+| Rao et al. (2009), *Science* 324(5931), 1165 | **Verified (metadata)** | doi:10.1126/science.1170391 |
+| Rao (2018), editors of *Walking with the Unicorn* | **Verified (metadata)** | Book record doi:10.2307/j.ctv19vbgkc: eds. D. Frenez, G. M. Jamison, R. W. Law, M. Vidale, R. H. Meadow; Archaeopress, 2018 |
+| Chen & Goodman (1998), TR-10-98 | **Title from journal version** | The technical report is not in Crossref; its title is that of the journal version (doi:10.1006/csla.1999.0128) and the 1996 ACL paper. Report not read. |

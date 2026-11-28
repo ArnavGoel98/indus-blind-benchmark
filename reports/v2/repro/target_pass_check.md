@@ -18,3 +18,19 @@ checked, because their text is lost.
 Targets most often missed (all 240 corpora): `beginners80_signs` 155, `coverage80_signs` 120, `top1_share` 107, `enders80_signs` 106, `sign_inventory` 85, `hapax_fraction` 63.
 
 Longest text per corpus, same 240 corpora: 15-20 signs for both samplers (target 17, tolerance 4).
+
+## Per target and sampler (same 240 corpora; post hoc, 2026-11-28)
+
+| Target | Sampler A (120) | Sampler B (120) |
+|---|---|---|
+| `sign_inventory` | 74% | 55% |
+| `coverage80_signs` | 50% | 50% |
+| `top1_share` | 66% | 45% |
+| `hapax_fraction` | 82% | 66% |
+| `enders80_signs` | 68% | 44% |
+| `beginners80_signs` | 33% | 38% |
+| every target | 13% | 5% |
+
+Size and length targets (`n_texts`, `mean_length`, `median_length`, `max_length`) are met by every corpus.
+The calibration reports of the original runs (original sister split, original Old Tamil text) show the same direction:
+`top1_share` 75% (A) against 43% (B); every target 12% against 8%.
