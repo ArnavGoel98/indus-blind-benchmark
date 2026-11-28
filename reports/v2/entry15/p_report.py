@@ -23,14 +23,20 @@ ORIG, REV = "knight2006_em_original", "knight2006_em"
 SAMPLER = {"v1": "A", "v2": "B"}
 
 
+EXPECTED = {"p3a": 201, "p3b": 240, "p4": 120, "p5": 720}   # jobs per part (entry15.jobs_for; P5 after amendment 2)
+
+
 def load(part):
+    """A part's records, only once every job has a record and none is an error (partial runs are not reported)."""
     p = RUNS / f"{part}.jsonl"
     if not p.exists():
         return []
     rows = [json.loads(x) for x in p.read_text().splitlines()]
     bad = [r for r in rows if "error" in r]
-    if bad:
-        print(f"{part}: {len(bad)} errors")
+    ok = {r["_id"] for r in rows if "error" not in r}
+    if bad or len(ok) < EXPECTED[part]:
+        print(f"{part}: {len(ok)} of {EXPECTED[part]} jobs done, {len(bad)} error records; not reported")
+        return []
     return [r for r in rows if "error" not in r]
 
 
@@ -48,109 +54,234 @@ def primary(cell, tier):
     return x.get("token_acc_before_cognate", x["token_acc"]) if tier != "none" else x["token_acc"]
 
 
-def p2(recs):
+CONTROL_NAME = {"rao_type1": "rigid control (rao_type1)", "rao_type2": "i.i.d. control (rao_type2)"}
+
+
+def bands(items):
+    """items: (source, is_linguistic, plug-in ratio). The band fitted on all corpora (the declared reading), and the band
+    and calls of Task A's leave-one-source-out fit (evaluate.loso_predictions / _a_decide, decision 'band')."""
     from ibdb import ml
+    x = np.array([v for _, _, v in items], dtype=float)
+    y = np.array([l for _, l, _ in items])
+    full = ml.fit_band(x, y)
+    loso = {}
+    for src in dict.fromkeys(s for s, _, _ in items):
+        tr = [(l, v) for s, l, v in items if s != src]
+        loso[src] = ml.fit_band(np.array([v for _, v in tr], dtype=float), np.array([l for l, _ in tr]))
+    calls = [bool(ml.apply_band(np.array([v], dtype=float), *loso[s])[0]) for s, _, v in items]
+    in_full = [bool(ml.apply_band(np.array([v], dtype=float), *full)[0]) for _, _, v in items]
+    return full, loso, calls, in_full
+
+
+def p2_scope(items, title, note):
+    full, loso, calls, in_full = bands(items)
+    fmt = lambda b: f"{'inside' if b[2] else 'outside'} [{b[0]:.3f}, {b[1]:.3f}]"  # noqa: E731
+    L = [f"## {title}", "", note, "",
+         f"**Band fitted on all {len(items)} corpora (the declared reading):** called language if {fmt(full)}.", "",
+         "| Corpora | Plug-in ratio (top-100 merge): mean (min-max) | Inside the all-corpora band | Band when this source is held out (Task A) | Called language in Task A |",
+         "|---|---|---|---|---|"]
+    groups = defaultdict(list)
+    for (s, _, v), c, f in zip(items, calls, in_full):
+        groups[s].append((v, c, f))
+    rates = {}
+    for s, vs in groups.items():
+        vv = [v for v, _, _ in vs]
+        rates[s] = (sum(c for _, c, _ in vs), len(vs))
+        L.append(f"| {CONTROL_NAME.get(s, s)} | {mean(vv):.3f} ({min(vv):.3f}-{max(vv):.3f}) | {sum(f for _, _, f in vs)} of {len(vs)} | "
+                 f"{fmt(loso[s])} | {sum(c for _, c, _ in vs)} of {len(vs)} |")
+    lang = [c for (s, l, _), c in zip(items, calls) if l]
+    L += ["", f"Task A (leave-one-source-out): languages called language {sum(lang)} of {len(lang)}."]
+    return L, {"band_all": [full[0], full[1], bool(full[2])], "loso": {k: [a, b, bool(c)] for k, (a, b, c) in loso.items()},
+               "task_a_calls": rates}
+
+
+def p2(recs):
     from ibdb.evaluate import A_ELIGIBLE
     pool = [r for r in recs if r["generator_version"] == "v1" and r["job"]["seed"] in (0, 1, 2)
             and r["truth"]["kind"] in A_ELIGIBLE]
-    x = np.array([r["A"]["rao2009_entropy"]["score"] for r in pool], dtype=float)
-    y = np.array([r["truth"]["is_linguistic"] for r in pool])
-    lo, hi, inside = ml.fit_band(x, y)
-    called = ml.apply_band(x, lo, hi, inside)
+    regen = [(r["job"]["source"], bool(r["truth"]["is_linguistic"]), r["A"]["rao2009_entropy"]["score"]) for r in pool]
+    arch = [(r["source"], r["kind"] == "language", r["plugin_ratio_top100"])
+            for r in map(json.loads, (ROOT / "reports" / "rao_kn" / "records.jsonl").read_text().splitlines())
+            if r["profile"] == "full" and r["regime"] == "full" and r["kind"] in A_ELIGIBLE]
     L = ["# Entry 15, P2 (post hoc): the entropy rule and the rigid control", "",
-         f"Training pool: {len(pool)} Indus-point corpora of the main run (sampler A, seeds 0-2, `full`; languages, built "
-         "controls; Old Tamil and the adversarial control are new draws). The rule is fitted on all of them, as for "
-         "Sproat's corpora.", "",
-         f"**Band:** corpora with a plug-in ratio {'inside' if inside else 'outside'} [{lo:.3f}, {hi:.3f}] are called language.", "",
-         "| Corpora | Plug-in ratio (top-100 merge): mean (min-max) | Called language |", "|---|---|---|"]
-    groups = defaultdict(list)
-    for r, v, c in zip(pool, x, called):
-        k = "languages" if r["truth"]["kind"] == "language" else r["job"]["source"]
-        groups[k].append((v, c))
-    for k, vs in groups.items():
-        L.append(f"| {k} | {mean([v for v, _ in vs]):.3f} ({min(v for v, _ in vs):.3f}-{max(v for v, _ in vs):.3f}) | "
-                 f"{sum(c for _, c in vs)} of {len(vs)} |")
-    (OUT / "p2.md").write_text("\n".join(L) + "\n")
-    return {"band": [lo, hi, bool(inside)]}
+         "The entropy rule (Task A, family 1) calls a corpus language if its plug-in ratio (top-100 merge) falls inside "
+         "(or outside) a band fitted by `ml.fit_band`, which maximises balanced accuracy over the training corpora. In "
+         "Task A each source is scored by a band fitted without that source (leave-one-source-out), so the band that "
+         "judges the rigid control has never seen it. Pool: the Indus-point corpora of the main run (sampler A, seeds 0-2, "
+         "regime `full`): 60 language corpora and the six built controls that Task A uses (kamon is not in Task A).", ""]
+    a, sa = p2_scope(regen, "Regenerated corpora (the declared reading)",
+                     "Old Tamil and the adversarial control are new draws; every other value equals the archive.")
+    b, sb = p2_scope(arch, "Archived values of the original corpora (original Old Tamil and adversarial control)",
+                     "From `reports/rao_kn/records.jsonl`; these are the values behind the paper's Task A.")
+    agg = json.loads((ROOT / "reports/results/aggregate.json").read_text())["points"]['["size", 2906, 4.6, "full"]']
+    kinds = agg["tables"]["A_by_kind"]["rao2009_entropy"]
+    exp = {k: round(v["rate"] * v["n"]) for k, v in kinds.items() if k != "kamon"}
+    got = {"language": sum(c for (s, l, _), c in zip(arch, bands(arch)[2]) if l)}
+    got.update({s: n for s, (n, _) in sb["task_a_calls"].items() if s not in LANGS})
+    same = exp == got
+    b += ["", f"**Exactness:** these leave-one-source-out calls {'reproduce' if same else 'DO NOT reproduce'} the archived Task A "
+          f"entropy-rule calls at the Indus point (`reports/results/aggregate.json`, `A_by_kind`): archived {exp}; "
+          f"recomputed {got}."]
+    (OUT / "p2.md").write_text("\n".join(L + a + [""] + b) + "\n")
+    return {"regenerated": sa, "archived": sb, "archived_reproduced": same}
+
+
+SEEDS = {"0-2": (0, 1, 2), "3-5": (3, 4, 5)}
+RULE = {ORIG: "original", REV: "revised"}
+
+
+def score(r, tier, rule, kind):
+    """kind 'primary': before the cognate step (equal to after it when no sister was chosen, and in `none`);
+    'oracle': after the cognate step (true sound correspondences)."""
+    x = r["CD"][tier][rule]
+    return x["token_acc"] if kind == "oracle" else x.get("token_acc_before_cognate", x["token_acc"])
+
+
+def cells(recs, gv, seeds, tier):
+    return [r for r in recs if r["generator_version"] == gv and r["job"]["seed"] in seeds
+            and r["truth"]["kind"] == "language" and tier in r["CD"]]
+
+
+# Draft values (paper_DRAFT.md, Tables 15 and 17 and the text under them): (part, sampler, seeds, tier, rule, score,
+# statistic) -> draft value. Part a = original split (P3a), b = corrected split (P3b).
+DRAFT = {
+    ("a", "A", "0-2", "none", ORIG, "primary", "mean"): 1.8, ("a", "A", "0-2", "none", REV, "primary", "mean"): 3.3,
+    ("a", "A", "3-5", "none", ORIG, "primary", "mean"): 2.4, ("a", "A", "3-5", "none", REV, "primary", "mean"): 3.0,
+    ("a", "B", "0-2", "none", ORIG, "primary", "mean"): 3.3, ("a", "B", "0-2", "none", REV, "primary", "mean"): 4.8,
+    ("a", "A", "0-2", "none", ORIG, "primary", "max"): 16.4, ("a", "A", "0-2", "none", REV, "primary", "max"): 18.1,
+    ("a", "A", "3-5", "none", ORIG, "primary", "max"): 19.7, ("a", "A", "3-5", "none", REV, "primary", "max"): 23.8,
+    ("a", "B", "0-2", "none", ORIG, "primary", "max"): 23.2, ("a", "B", "0-2", "none", REV, "primary", "max"): 27.6,
+    ("a", "A", "0-2", "candidates", ORIG, "oracle", "mean"): 2.1, ("a", "B", "0-2", "candidates", ORIG, "oracle", "mean"): 15.0,
+    ("b", "A", "0-2", "candidates", ORIG, "primary", "mean"): 2.4, ("b", "B", "0-2", "candidates", ORIG, "primary", "mean"): 12.9,
+    ("b", "A", "3-5", "candidates", ORIG, "primary", "mean"): 2.7, ("b", "B", "3-5", "candidates", ORIG, "primary", "mean"): 9.4,
+    ("b", "A", "0-2", "candidates", REV, "primary", "mean"): 9.1, ("b", "B", "0-2", "candidates", REV, "primary", "mean"): 25.1,
+    ("b", "A", "0-2", "candidates", ORIG, "oracle", "mean"): 2.8, ("b", "B", "0-2", "candidates", ORIG, "oracle", "mean"): 18.9,
+    ("b", "A", "0-2", "related", ORIG, "primary", "mean"): 15.9, ("b", "B", "0-2", "related", ORIG, "primary", "mean"): 30.2,
+}
+COUNTS = {  # corpora >= 50%, primary: Table 15 ("0 of 60" each run) and the text under Table 17 ("6 of 120" sampler B)
+    ("a", "A", ("0-2",), "none"): 0, ("a", "A", ("3-5",), "none"): 0, ("a", "B", ("0-2",), "none"): 0,
+    ("b", "A", ("0-2", "3-5"), "candidates"): 0, ("b", "B", ("0-2", "3-5"), "candidates"): 6}
+PART_LABEL = {"a": "original", "b": "corrected"}
 
 
 def p3(a, b):
+    parts = {"a": a, "b": b}
     L = ["# Entry 15, P3 (post hoc): Task D at the Indus point, per corpus", "",
-         "Primary = original rule before the cognate step. Old Tamil corpora are new draws (its source text changed), "
-         "so pooled means are given with and without Old Tamil, and per-language rows show it separately.", ""]
+         "Primary = before the cognate step; oracle = after it (true sound correspondences). Split: `original` = the main "
+         "runs' split (P3a), `corrected` = sister-v2 (P3b). Old Tamil corpora are new draws (its source text changed). "
+         "In `candidates` and `none` every other language, Old Tamil included, is also a reference, so a corpus whose "
+         "hidden language is not Old Tamil can still differ from the original run wherever an Old Tamil reference wins the "
+         "selection (the original rule never picks the new one for such a corpus; `p3_consistency.md`).", ""]
     out = {}
-    # pooled check against the draft
-    def cells(recs, gv, seeds, tier):
-        return [r for r in recs if r["generator_version"] == gv and r["job"]["seed"] in seeds
-                and r["truth"]["kind"] == "language" and tier in r["CD"]]
-    L += ["## Pooled means against the draft", "", "| Run | Tier | Rule | Rerun, all | Rerun, without Old Tamil | Draft |",
-          "|---|---|---|---|---|---|"]
-    draft = {("A", "0-2", "none", ORIG): 1.8, ("A", "0-2", "none", REV): 3.3, ("A", "3-5", "none", ORIG): 2.4,
-             ("A", "3-5", "none", REV): 3.0, ("B", "0-2", "none", ORIG): 3.3, ("B", "0-2", "none", REV): 4.8,
-             ("A", "0-2", "candidates", ORIG): 2.4, ("B", "0-2", "candidates", ORIG): 12.9,
-             ("A", "3-5", "candidates", ORIG): 2.7, ("B", "3-5", "candidates", ORIG): 9.4,
-             ("A", "0-2", "related", ORIG): 15.9, ("B", "0-2", "related", ORIG): 30.2}
-    for (smp, seeds, tier, rule), d in draft.items():
-        gv = "v1" if smp == "A" else "v2"
-        sd = (0, 1, 2) if seeds == "0-2" else (3, 4, 5)
-        recs = a if tier == "none" else b
-        cs = cells(recs, gv, sd, tier)
+    L += ["## Pooled values against the draft", "",
+          "| Run | Split | Tier | Rule | Score | Statistic | Rerun, all | Rerun, hidden language not Old Tamil | Draft |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    for (part, smp, sd, tier, rule, kind, stat), d in DRAFT.items():
+        cs = cells(parts[part], "v1" if smp == "A" else "v2", SEEDS[sd], tier)
         if not cs:
             continue
-        val = lambda r: (r["CD"][tier][rule].get("token_acc_before_cognate", r["CD"][tier][rule]["token_acc"])  # noqa: E731
-                         if tier != "none" else r["CD"][tier][rule]["token_acc"])
-        allv = mean([val(r) for r in cs])
-        nt = mean([val(r) for r in cs if r["job"]["source"] != "tamil"])
-        L.append(f"| {smp}, seeds {seeds} | `{tier}` | {'original' if rule == ORIG else 'revised'} | {pct(allv)} | {pct(nt)} | {d}% |")
+        f = (lambda v: max(v)) if stat == "max" else mean
+        allv = f([score(r, tier, rule, kind) for r in cs])
+        nt = f([score(r, tier, rule, kind) for r in cs if r["job"]["source"] != "tamil"])
+        L.append(f"| {smp}, seeds {sd} | {PART_LABEL[part]} | `{tier}` | {RULE[rule]} | {kind} | "
+                 f"{'best corpus' if stat == 'max' else 'mean'} | {pct(allv)} | {pct(nt)} | {d}% |")
+    for (part, smp, sds, tier), d in COUNTS.items():
+        cs = [r for sd in sds for r in cells(parts[part], "v1" if smp == "A" else "v2", SEEDS[sd], tier)]
+        if not cs:
+            continue
+        k = sum(score(r, tier, ORIG, "primary") >= 0.5 for r in cs)
+        kn = sum(score(r, tier, ORIG, "primary") >= 0.5 for r in cs if r["job"]["source"] != "tamil")
+        L.append(f"| {smp}, seeds {', '.join(sds)} | {PART_LABEL[part]} | `{tier}` | original | primary | corpora >= 50% | "
+                 f"{k} of {len(cs)} | {kn} of {sum(r['job']['source'] != 'tamil' for r in cs)} | {d} of {len(cs)} |")
     # per language (item 15)
-    L += ["", "## Per language (item 15)", "", "| Run | Tier | " + " | ".join(l.capitalize() for l in LANGS) + " |",
-          "|---|---|" + "---|" * len(LANGS)]
-    for tier, recs in (("none", a), ("candidates", b), ("related", b)):
+    rows = [("a", "none", ORIG, "primary"), ("a", "none", REV, "primary"), ("a", "candidates", ORIG, "oracle"),
+            ("b", "candidates", ORIG, "primary"), ("b", "candidates", REV, "primary"), ("b", "candidates", ORIG, "oracle"),
+            ("b", "related", ORIG, "primary")]
+    L += ["", "## Per language (item 15): means over 4 script types x 3 seeds per cell", "",
+          "Old Tamil corpora are new draws from today's text; the other columns are the original corpora.", "",
+          "| Run | Split | Tier | Rule | Score | " + " | ".join("Old Tamil (new draws)" if l == "tamil" else l.capitalize()
+                                                         for l in LANGS) + " | All | Best corpus |",
+          "|---|---|---|---|---|" + "---|" * (len(LANGS) + 2)]
+    perlang = {}
+    for part, tier, rule, kind in rows:
         for gv in ("v1", "v2"):
-            for sd, lab in (((0, 1, 2), "0-2"), ((3, 4, 5), "3-5")):
-                cs = cells(recs, gv, sd, tier)
+            for lab, sd in SEEDS.items():
+                cs = cells(parts[part], gv, sd, tier)
                 if not cs:
                     continue
-                row = [pct(mean([primary(r["CD"][tier], tier) for r in cs if r["job"]["source"] == l])) for l in LANGS]
-                L.append(f"| {SAMPLER[gv]}, seeds {lab} | `{tier}` | " + " | ".join(row) + " |")
+                vals = {l: mean([score(r, tier, rule, kind) for r in cs if r["job"]["source"] == l]) for l in LANGS}
+                best = max(cs, key=lambda r: score(r, tier, rule, kind))
+                perlang[f"{SAMPLER[gv]} {lab} {PART_LABEL[part]} {tier} {RULE[rule]} {kind}"] = vals
+                L.append(f"| {SAMPLER[gv]}, seeds {lab} | {PART_LABEL[part]} | `{tier}` | {RULE[rule]} | {kind} | "
+                         + " | ".join(pct(vals[l]) for l in LANGS)
+                         + f" | {pct(mean([score(r, tier, rule, kind) for r in cs]))} | {pct(score(best, tier, rule, kind))} "
+                           f"({best['job']['source']}, {best['job']['script_type']}, seed {best['job']['seed']}) |")
+    out["per_language"] = perlang
     # floor and type accuracy (items 8, 34)
     L += ["", "## Constant-answer floor and sign-type accuracy by script type (items 8, 34)", "",
-          "Floor: token share of the corpus's most frequent unit value. Type: share of sign types given a correct value "
-          "(original rule).", "", "| Tier | Script | Primary token | Floor | Type |", "|---|---|---|---|---|"]
-    for tier, recs in (("none", a), ("candidates", b), ("related", b)):
-        for s in SCRIPTS:
-            cs = [r for r in recs if r["truth"]["kind"] == "language" and tier in r["CD"] and r["job"]["script_type"] == s
-                  and r["job"]["seed"] in (0, 1, 2)]
-            if cs:
-                L.append(f"| `{tier}` | {s} | {pct(mean([primary(r['CD'][tier], tier) for r in cs]))} | "
-                         f"{pct(mean([r['floor'] for r in cs]))} | {pct(mean([r['CD'][tier][ORIG]['type_acc'] for r in cs]))} |")
+          "Floor: token share of the corpus's most frequent unit value, the best a single constant answer can score under "
+          "exact matching. Type: share of sign types given a correct value. Original rule, primary score; all seeds of each "
+          "run. The split decides which half of a source is hidden, so floors differ between splits.", "",
+          "| Split | Sampler | Tier | Script type | Corpora | Primary token | Floor | Corpora above their floor | Type |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    fl = {}
+    for part, tier in (("a", "none"), ("b", "candidates"), ("b", "related")):
+        for gv in ("v1", "v2"):
+            for s in SCRIPTS:
+                cs = [r for r in parts[part] if r["generator_version"] == gv and r["truth"]["kind"] == "language"
+                      and tier in r["CD"] and r["job"]["script_type"] == s]
+                if not cs:
+                    continue
+                above = sum(score(r, tier, ORIG, "primary") > r["floor"] for r in cs)
+                fl[f"{PART_LABEL[part]} {SAMPLER[gv]} {tier} {s}"] = [mean([score(r, tier, ORIG, 'primary') for r in cs]),
+                                                                        mean([r['floor'] for r in cs]), above, len(cs)]
+                L.append(f"| {PART_LABEL[part]} | {SAMPLER[gv]} | `{tier}` | {s} | {len(cs)} | "
+                         f"{pct(mean([score(r, tier, ORIG, 'primary') for r in cs]))} | {pct(mean([r['floor'] for r in cs]))} | "
+                         f"{above} of {len(cs)} | {pct(mean([r['CD'][tier][ORIG]['type_acc'] for r in cs]))} |")
+    out["floor"] = fl
     # Indo-European pairs in `none` (item 33)
-    L += ["", "## `none` tier for hidden Latin and Sanskrit (item 33)", "", "| Hidden | Rule | Mean | References chosen |",
-          "|---|---|---|---|"]
-    for l in ("latin", "sanskrit"):
-        cs = [r for r in a if r["job"]["source"] == l and "none" in r["CD"] and r["generator_version"] == "v1"]
-        for rule in (ORIG, REV):
-            refs = defaultdict(int)
-            for r in cs:
-                refs[r["CD"]["none"][rule]["reference"]] += 1
-            L.append(f"| {l.capitalize()} | {'original' if rule == ORIG else 'revised'} | "
-                     f"{pct(mean([r['CD']['none'][rule]['token_acc'] for r in cs]))} | "
-                     + ", ".join(f"{k} {v}" for k, v in sorted(refs.items(), key=lambda kv: -kv[1])) + " |")
-    # decomposition (item 6)
-    L += ["", "## Choice of reference in `candidates`, corrected split (item 6)", "",
-          "| Sampler | Seeds | Rule | Sister chosen | Primary, sister chosen | Primary, not chosen | Overall |", "|---|---|---|---|---|---|---|"]
-    dec = {}
-    for gv in ("v1", "v2"):
-        for sd, lab in (((0, 1, 2), "0-2"), ((3, 4, 5), "3-5")):
-            cs = cells(b, gv, sd, "candidates")
+    if a:
+        L += ["", "## `none` tier for hidden Latin and Sanskrit (item 33)", "",
+              "Sampler A, original split, seeds 0-5 (4 script types x 6 seeds each). The `none` references are the other four "
+              "languages, so hidden Latin has Sanskrit, and hidden Sanskrit has Latin, as a distant relative among them.", "",
+              "| Hidden | Rule | Mean | Best corpus | References chosen |", "|---|---|---|---|---|"]
+        for l in ("latin", "sanskrit"):
+            cs = [r for r in a if r["job"]["source"] == l and "none" in r["CD"] and r["generator_version"] == "v1"]
             for rule in (ORIG, REV):
-                ch = [r for r in cs if r["CD"]["candidates"][rule]["reference"] == f"{r['job']['source']}-sister"]
-                no = [r for r in cs if r not in ch]
-                f = lambda rr: [rr2["CD"]["candidates"][rule].get("token_acc_before_cognate", rr2["CD"]["candidates"][rule]["token_acc"]) for rr2 in rr]  # noqa: E731
-                L.append(f"| {SAMPLER[gv]} | {lab} | {'original' if rule == ORIG else 'revised'} | {len(ch)} of {len(cs)} | "
-                         f"{pct(mean(f(ch)))} | {pct(mean(f(no)))} | {pct(mean(f(cs)))} |")
-                dec[f"{SAMPLER[gv]} {lab} {rule}"] = [len(ch), len(cs), mean(f(ch)), mean(f(no))]
-    out["decomposition"] = dec
+                refs = defaultdict(int)
+                for r in cs:
+                    refs[r["CD"]["none"][rule]["reference"]] += 1
+                v = [r["CD"]["none"][rule]["token_acc"] for r in cs]
+                L.append(f"| {l.capitalize()} | {RULE[rule]} | {pct(mean(v))} | {pct(max(v))} | "
+                         + ", ".join(f"{k} {n}" for k, n in sorted(refs.items(), key=lambda kv: -kv[1])) + " |")
+        L += ["", "Five best `none` corpora of each run and rule (hidden language not Old Tamil), with the reference chosen "
+              "and the corpus's constant-answer floor:", "",
+              "| Run | Rule | Hidden | Script type | Seed | Reference | Primary | Floor |", "|---|---|---|---|---|---|---|---|"]
+        for gv in ("v1", "v2"):
+            for lab, sd in SEEDS.items():
+                cs = [r for r in cells(a, gv, sd, "none") if r["job"]["source"] != "tamil"]
+                for rule in (ORIG, REV):
+                    for r in sorted(cs, key=lambda r: -r["CD"]["none"][rule]["token_acc"])[:5]:
+                        j = r["job"]
+                        L.append(f"| {SAMPLER[gv]}, seeds {lab} | {RULE[rule]} | {j['source']} | {j['script_type']} | {j['seed']} | "
+                                 f"{r['CD']['none'][rule]['reference']} | {pct(r['CD']['none'][rule]['token_acc'])} | {pct(r['floor'])} |")
+    # decomposition (item 6)
+    if b:
+        L += ["", "## Choice of reference in `candidates`, corrected split (item 6)", "",
+              "| Sampler | Seeds | Rule | Sister chosen | Primary, sister chosen | Primary, not chosen | Overall |",
+              "|---|---|---|---|---|---|---|"]
+        dec = {}
+        for gv in ("v1", "v2"):
+            for lab, sd in SEEDS.items():
+                cs = cells(b, gv, sd, "candidates")
+                for rule in (ORIG, REV):
+                    ch = [r for r in cs if r["CD"]["candidates"][rule]["reference"] == f"{r['job']['source']}-sister"]
+                    no = [r for r in cs if r not in ch]
+                    f = lambda rr: [score(x, "candidates", rule, "primary") for x in rr]  # noqa: E731
+                    L.append(f"| {SAMPLER[gv]} | {lab} | {RULE[rule]} | {len(ch)} of {len(cs)} | "
+                             f"{pct(mean(f(ch))) if ch else '-'} | {pct(mean(f(no))) if no else '-'} | {pct(mean(f(cs)))} |")
+                    dec[f"{SAMPLER[gv]} {lab} {rule}"] = [len(ch), len(cs), mean(f(ch)), mean(f(no))]
+        out["decomposition"] = dec
     (OUT / "p3.md").write_text("\n".join(L) + "\n")
     return out
 
