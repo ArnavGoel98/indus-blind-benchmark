@@ -1,8 +1,8 @@
-# Entry 15: proposed paper changes (P1, P2, P3a, P3b), for the owner's approval
+# Entry 15: proposed paper changes (P1, P2, P3a, P3b, P4), for the owner's approval
 
 **Status: proposal only. Nothing below is in the paper.** All results are post hoc (pre-registration entry
-15, declared 28 Nov before any of these analyses ran). P4 and P5 are still running; their changes will be
-proposed when they are reported. Records and reports: `reports/v2/entry15/`.
+15, declared 28 Nov before any of these analyses ran). P5 is still running; its changes will be proposed
+when it is reported. Records and reports: `reports/v2/entry15/`.
 
 ## What was checked before any number was read
 
@@ -101,8 +101,8 @@ Replace "Old Tamil values regenerate only as new draws." with:
 
 ### 6. Appendix A, row 35, and Appendix B
 
-Add to row 35: the results above, with the commits `b88d3ab`, `c2178d2`, `2bfb682` and the P4 and P5
-commits when they exist. Appendix B (Table 25): add entry 15 as "post hoc, reported separately", with its
+Add to row 35: the results above, with the commits `b88d3ab`, `c2178d2`, `2bfb682`, `850c00d` and the P5
+commit when it exists. Appendix B (Table 25): add entry 15 as "post hoc, reported separately", with its
 two scope amendments (P5 box first, then box only).
 
 ### 7. Section 3: what the original rule's sister choices are (P3b, item 6)
@@ -150,6 +150,31 @@ In Section 4.6, after "The sampler contrast shows only when the sister is the so
 
 Source: `p3.md` floor table (which includes the new Old Tamil draws); the counts above exclude them.
 Depends on item 3, which defines the floor in Section 4.3; without item 3, the definition moves here.
+
+### 10. Section 3.10: the solver with an identical relative on benchmark corpora (P4, item 11)
+
+After "... which we have not explained." insert a new paragraph:
+
+> **EM with an identical relative at benchmark conditions (post hoc, entry 15).** To test the solver on
+> the benchmark's own corpora, we gave it the best possible relative: the `related` tier with a sister
+> built from the other half of the same source text with no sound change and no word replacement
+> (sampler A, original split, which also lets identical clauses fall in both halves; Indus point, seeds
+> 0-2, 15 corpora per script type; Old Tamil from today's text). Under the original rule mean recovery
+> is 50.9% for alphabetic corpora, 32.0% syllabic, 5.1% logo-syllabic and 1.2% logographic. With
+> homophony, polyvalence and allographs removed it is 69.4%, 43.2%, 8.2% and 1.8%: on average only
+> alphabetic corpora reach the 50% success threshold, 6 of 15 syllabic corpora reach it individually,
+> and no logographic or logo-syllabic corpus does in either variant. Logographic and logo-syllabic means
+> stay below the constant-answer floor (12.8% and 11.9%; Section 4.3). The revised rule lifts
+> logographic corpora to about the floor (12-14%) and changes the other types by at most 2 points.
+> Sumerian stays below 10% in every script type, even alphabetic without homophony (6.2%, floor 19.9%);
+> we have not established why. Under sampler A, then, this solver does not read logographic or
+> logo-syllabic corpora of Indus size even with an identical relative, so its failures on those types
+> say nothing about whether such a corpus could be read with a relative. Sampler B was not tested here;
+> with the corrected sister it does better on logo-syllabic corpora (Section 4.6).
+
+Source: `reports/v2/entry15/p4.md`. The declared reading is the first table there; the floor, revised-rule,
+baseline and language-by-script tables are labelled as not declared. Depends on item 3 for the floor's
+definition.
 
 ## Not proposed
 
