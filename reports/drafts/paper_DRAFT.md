@@ -23,7 +23,7 @@ corpus is: two samplers that the published statistics cannot tell apart differ r
 language is available, and for logo-syllabic corpora only when it is the sole reference. A fifth,
 archaeological result is a prediction, not a measurement. The main solver matches the best published
 accuracy on English substitution ciphers. Because every decipherment condition here is more favourable than
-the Indus case, failures carry over to it and successes do not. A pre-registered follow-up with real related languages (Section 4.11) finds them far less useful
+the Indus case, failures carry over to it and successes do not. A pre-registered follow-up with real related languages (Section 4.9) finds them far less useful
 than the synthetic relative: no real relative reaches a 50% mean recovery on fresh corpora. All
 limitations, including few source languages and post-hoc decisions, are listed.
 
@@ -72,9 +72,9 @@ This work does not decipher the Indus script or say anything about what language
 records language at all? This is the question of Rao et al. (2009), who argued that it does, and of
 Sproat (2010, 2014), who showed that such statistics do not separate writing from non-linguistic
 systems; we ask it of corpora matched to the Indus corpus in size and text length (Tasks A and B;
-Sections 4.1 and 4.10). *Question 2, decipherability:* if a corpus of that size and text length did
+Sections 4.1 and 4.2). *Question 2, decipherability:* if a corpus of that size and text length did
 record a language, could existing methods recover its sign values, with or without a related language
-to compare it with (Tasks C and D; Sections 4.2-4.8 and 4.11)? Question 2 is conditional on a yes to
+to compare it with (Tasks C and D; Sections 4.3-4.11)? Question 2 is conditional on a yes to
 Question 1, which nobody has shown for the Indus corpus. Its answers describe what Indus-sized data
 allows, not whether the Indus script is writing, and they are asymmetric: a failure here carries over
 to the Indus case, a success does not (Section 7).
@@ -104,10 +104,10 @@ one sampler matter less under the frozen rule. So we report a map, not a single 
 2. Without a related language among the candidates, mean recovery stays at or below 4.8% in every
    run. No corpus reaches 50% of tokens; the best reaches 28%.
 3. Under the frozen rule, longer inscriptions help more than more inscriptions in both samplers,
-   logo-syllabic corpora included (Table 6).
+   logo-syllabic corpora included (Table 12).
 4. Published Indus statistics do not fix how decipherable an Indus-scale corpus is. Two samplers
    that the published statistics cannot tell apart differ roughly three- to fivefold when a related language is available
-   (Table 7). For logo-syllabic corpora, the most Indus-relevant type, this contrast appears only
+   (Table 13). For logo-syllabic corpora, the most Indus-relevant type, this contrast appears only
    when the related language is the sole reference; among candidate languages it is unresolved.
 5. Archaeologically defined subsets of the corpus are predicted to sit at different points on the
    map. These are predictions, not measurements.
@@ -155,7 +155,7 @@ Yadav et al. (2010) and Rao (2018).
 **Archaeological context.** Kenoyer & Meadow (2010) and Kenoyer (2020a, 2020b) describe how
 inscribed objects at Harappa differ by type and period: seals are almost all unique, tablets often
 occur as copies or same-mold duplicates, and the script changed over roughly 700 years. We use these
-statements only qualitatively (Section 4.5).
+statements only qualitatively (Section 4.11).
 
 [Reviewer: see `reports/drafts/citation_check_2026-10-05.md`. Sproat (2010) and Sproat (2014) verified;
 Lee, Jonathan & Ziman (2010) verified (volume and pages from the Crossref record, 2026-11-27). Rao (2010) not cited.]
@@ -179,7 +179,8 @@ script is invented. The code is `src/ibdb/generator/`.
 
 1. **Text lengths.** A target length in signs is drawn for each of the 2,906 texts from a discretised
    log-normal distribution whose mean is 4.6 and median 4. Its spread is set so that the longest of
-   2,906 draws is expected to be 17 signs, the longest Indus text (Table 1).
+   2,906 draws is expected to be 17 signs, the longest Indus text (Table 2); the longest text of a
+   language corpus is 15-20 signs (seeds 0-5, both samplers), within the target's tolerance of 4.
 2. **Text windows.** For each text, a run of consecutive words inside one clause of the source is
    chosen whose length, once encoded, equals the target. Windows are weighted towards frequent words,
    frequent final words, varied first words and clause openings, the positions where names and titles
@@ -195,14 +196,14 @@ script is invented. The code is `src/ibdb/generator/`.
    right-to-left order. Signs carry no shape; a corpus is a list of sign identifiers.
 4. **Calibration.** The weights in step 2, the share of copies and the allograph rate are fitted by a
    seeded random search, once per language, script type and calibration regime on seed 0, so that the
-   corpus meets the targets of Table 1; the share of duplicate texts is capped at 0.40. The fitted
+   corpus meets the targets of Table 2; the share of duplicate texts is capped at 0.40. The fitted
    settings are reused for other seeds: the same kind of script, a fresh random instance.
 
 The solver sees only the sign sequences and the reading direction. The answer key, kept hidden,
-records the unit behind every sign token, the plaintext window and the word boundaries. Table 1b shows
+records the unit behind every sign token, the plaintext window and the word boundaries. Table 1 shows
 texts from one Latin corpus per script type (seed 0, sampler A).
 
-*Table 1b. Texts from four synthetic Latin corpora. ‖ marks a word boundary, which is not shown to
+*Table 1. Texts from four synthetic Latin corpora. ‖ marks a word boundary, which is not shown to
 the solver. Sign identifiers are arbitrary integers, relabelled S1, S2, ... within each corpus. The
 two logographic texts write* in *with the same sign (S5), as the two alphabetic texts write* a *(S4).
 The two syllabic texts write* a *with different signs (S1, S6), as allographs and homophony allow.
@@ -226,10 +227,10 @@ field division, its tinctures, a number and a charge.
 ### 3.3 Calibration targets
 
 Each target in `config/indus_targets.yaml` carries its citation, tolerance, reference corpus size and
-verification status (Table 1). Size-dependent statistics are computed on subsamples of the reference
+verification status (Table 2). Size-dependent statistics are computed on subsamples of the reference
 size.
 
-*Table 1. Calibration targets.*
+*Table 2. Calibration targets.*
 
 | Statistic | Target | Source |
 |---|---|---|
@@ -271,7 +272,7 @@ non-linguistic systems* are meaningful and structured but are not language; we b
 bearings with the rule of tincture (one sign per visual element), administrative slot tags and
 sparse Markov emblems. *Attested non-linguistic systems* are Sproat's corpora of real symbol systems
 (Sproat 2014; Wu, Solman, Linehan & Sproat 2012), used with the author's permission as a held-out
-family for Tasks A and B only (Section 4.10). Rao et al. call the i.i.d. random control type 1 and
+family for Tasks A and B only (Section 4.2). Rao et al. call the i.i.d. random control type 1 and
 the rigid one type 2; our internal keys number them the other way round, so we name them by
 behaviour. A fourth kind is a deliberately contaminated control: 10,000 synthetic Japanese blazons
 (descriptions) of kamon, family crests, produced by the grammar released with the Kamon dataset
@@ -292,7 +293,7 @@ The sister is built from the half of the source text not used for the hidden cor
 consonants and of vowels are permuted by a regular, bijective correspondence, and 20% of word types
 are replaced by unrelated words of the same length. **It is therefore much closer to the hidden
 language than any attested relative of an undeciphered script is likely to be,** in three ways
-(Table 2).
+(Table 3).
 
 *Oracle sound correspondences.* The solver's frozen cognate step maps sister units to the hidden
 language with the true table. We score before this step and report its gain only in tables.
@@ -307,7 +308,7 @@ fewer. Every sister-tier result carries this caveat.
 *No structural divergence.* Word order and morphology are untouched; only phonemes and a fifth of
 the vocabulary change. Distance is a free parameter, swept over four settings in the appendix.
 
-*Table 2. How much closer the synthetic sister is than a real relative (Indus point). Overlap is
+*Table 3. How much closer the synthetic sister is than a real relative (Indus point). Overlap is
 measured over 12 corpora per language (4 script types, 3 seeds).*
 
 | Property | Sampler A | Sampler B |
@@ -317,20 +318,33 @@ measured over 12 corpora per language (4 script types, 3 seeds).*
 | Hidden texts found verbatim in the sister's half, corrected sister, range of language means | 30-53% | 43-56% |
 | ... Sanskrit / Old Tamil / Sumerian / Latin / Finnish | 46 / 36 / 30 / 36 / 53% | 56 / 46 / 55 / 43 / 48% |
 | ... range over single corpora | 8-90% (both samplers) | |
-| Stricter sister (Section 4.6): sister clauses removed | 33% | 42% |
+| Stricter sister (Section 4.7): sister clauses removed | 33% | 42% |
 | Hidden-text word pairs still in the sister: corrected / stricter | 31% / 8% | 35% / 7% |
 
-Section 4.6 repeats the key comparisons with a stricter sister that drops every clause containing
+Section 4.7 repeats the key comparisons with a stricter sister that drops every clause containing
 any hidden text's word sequence.
 
 ### 3.7 Methods
 
-Eight method families run on every corpus behind one interface: a plug-in conditional-to-unigram
-entropy ratio and block entropy (after Rao et al. 2009, but not their estimator; Section 4.9), a bigram Markov model (after Yadav et al. 2010), positional histograms,
-segmentation, script-type estimation by rule and by classifier, a two-parameter tree (Lee, Jonathan
-& Ziman 2010), a multi-feature language classifier, Knight-style EM, an EM cognate-matcher and a
-frequency-rank baseline. Method code was frozen before the final runs (Section 6); later changes
-touch only data generation and analysis.
+Eight method families, plus a frequency-rank baseline, run on every corpus behind one interface
+(Table 4). Families 1-3 and 6 decide whether a corpus is language (Question 1); families 7 and 8
+recover sign values (Question 2); families 4 and 5 describe the script and serve neither question
+directly. Method code was frozen before the final runs (Section 6); later changes touch only data
+generation and analysis.
+
+*Table 4. Method families, the task each serves, and what each follows.*
+
+| # | Family | Task (question) | After |
+|---|---|---|---|
+| 1 | Plug-in conditional-to-unigram entropy ratio and block entropy | A (1) | Rao et al. (2009), but not their estimator (Section 3.10) |
+| 2 | Bigram Markov model | A (1) | Yadav et al. (2010) |
+| 3 | Positional histograms | A (1) | Mahadevan (1977) tables |
+| 4 | Segmentation by branching entropy | B | Harris (1955); Tanaka-Ishii (2005) |
+| 5 | Script type, by an inventory rule and by a classifier | B | Chao (1984) estimate of inventory |
+| 6 | Two-parameter tree; multi-feature language classifier | A (1) | Lee, Jonathan & Ziman (2010); classifier in the spirit of Sproat (2014) |
+| 7 | Knight-style EM substitution solver (original and revised rules) | C, D (2) | Knight et al. (2006); Berg-Kirkpatrick & Klein (2013) |
+| 8 | EM cognate-matcher (no neural network) | C, D (2) | assignment idea of Luo, Cao & Barzilay (2019) |
+| - | Frequency-rank baseline | C, D (2) | classical frequency analysis |
 
 EM needs a rule for choosing among reference languages. The **original rule**, written before the
 runs, selects by raw likelihood with learned emissions for a pooled rare-unit state. When it chose
@@ -347,7 +361,7 @@ families), and Task D the value of each sign, scored as the share of sign tokens
 95% cluster-bootstrap intervals that resample source languages (or control families) and then
 corpora within them, because corpora from one source are not independent. As a check that the Task D
 scorer is not generous, permuting a solver's predicted values across signs drops a 93% corpus to
-0.9%. Positive controls against published results are in Section 4.9.
+0.9%. Positive controls against published results are in Section 3.10.
 
 Corpora use seeds 0-2, replicated on fresh seeds 3-5, and two text samplers. Sampler B differs from
 A only in drawing the opening word type first; it was meant to fix a missed text-beginner target, and
@@ -371,9 +385,61 @@ the first 24 records and a count of reachable cells, but before recovery was tab
 committed together with the results (Appendix A). Published values are marked on the map as
 reference points, not targets.
 
+### 3.10 Positive controls: do the methods work where published results exist?
+
+**EM on English letter-substitution ciphers.** Knight et al. (2006, Sec. 3) decipher a 417-letter
+encyclopedia article under a 1:1 letter substitution, with an English letter-bigram model and known
+word boundaries. Their bigram EM/Viterbi baseline gets 83.7% of letters right (68 errors); their best
+configuration reaches 97.6%. We ran the frozen EM at benchmark settings on the same kind of task:
+plaintext models from Pride and Prejudice and Moby Dick at their two data sizes, ciphertext from On
+the Origin of Species, word boundaries given, 10 random passages and keys per length (Table 5).
+
+*Table 5. Frozen EM on English letter-substitution ciphers: letters decoded correctly.*
+
+| Cipher length (letters) | 100 | 200 | 417 | 1,000 | 2,000 | 5,000 |
+|---|---|---|---|---|---|---|
+| Original rule, 1.5M-character model | 58.2% | 92.2% | 97.5% | 99.7% | 99.9% | 99.9% |
+| Original rule, 70,000-character model | 71.7% | 84.6% | 97.4% | 99.8% | 99.9% | 99.9% |
+| Revised rule, 1.5M-character model | 60.9% | 92.7% | 97.7% | 99.6% | 99.7% | 99.8% |
+
+At the published length of 417 letters the frozen EM decodes 97.4-97.7% of letters: above the
+published baseline, level with the best configuration. The settings differ in detail (Viterbi over
+the whole text vs one value per cipher letter; novels and Darwin vs news and an encyclopedia), but
+the solver plainly works on the problem it was built for. Its low recovery on Indus-like corpora is
+not a broken implementation.
+
+**Conditional-entropy values (Rao et al. 2009).** Rao et al. give these values only as a figure,
+which we read by eye. Their supplement describes the estimator: bigram probabilities with modified
+Kneser-Ney smoothing (Chen & Goodman 1998), conditional entropy in nats, and a relative value against
+a uniformly random sequence over the same number of tokens. We implemented it post hoc, separately
+from the frozen method, and applied it to the same kinds of corpus where licences allowed: the Brown
+corpus for English (Francis & Kučera 1964), Rig Veda 1.1-1.100 for Sanskrit, the eight Ettuthokai anthologies for Old Tamil,
+CDLI rather than ETCSL for Sumerian, and their two controls (10,000 lines of 20 signs over 417 signs).
+Table 6 compares the values.
+
+*Table 6. Relative conditional entropy with Rao et al.'s estimator: their Fig. 1B vs our corpora.*
+
+| Corpus | Rao et al., Fig. 1B (by eye) | Ours | Token types used (Rao's) |
+|---|---|---|---|
+| i.i.d. random control (their type 1) | 1.00 | 0.99 | 417 (417) |
+| Sanskrit | 0.66 | 0.55 | 326 (388) |
+| English words | 0.64 | 0.65 | 417 (417) |
+| Sumerian | 0.57 | 0.51 | 417 (417) |
+| Old Tamil | 0.56 | 0.54 | 234 (244) |
+| English characters | 0.51 | 0.54 | 84 (128) |
+| Rigid control (their type 2) | about 0 | 0.01 | 417 (417) |
+
+The values reproduce within about 0.1. The extremes match, and so does the band of languages (ours
+0.51-0.65, Rao's 0.51-0.66). The order among languages does not, and it is not robust to choices the
+supplement leaves open: without space tokens Sanskrit rises to 0.65, Sumerian cut to Rao's corpus size
+(about 10,300 signs) rises to 0.64, and English characters fall to 0.49 when divided by 128 possible
+characters rather than the 84 observed. This is a partial reproduction.
+
 ## 4. Results
 
-*Table 3. Score labels. Every number in this section is primary unless a table row says otherwise.
+Table 7 defines the labels attached to the Task D scores in this section.
+
+*Table 7. Score labels. Every number in this section is primary unless a table row says otherwise.
 Intervals are 95% and resample whole source languages.*
 
 | Label | Meaning |
@@ -383,18 +449,20 @@ Intervals are 95% and resample whole source languages.*
 | Upper bound | Original sister language (known overlap), scored after the cognate step; runs made before the sister split was corrected |
 | Revised rule | The EM selection rule written after the original rule had run; post hoc |
 
-The sensitivity sweep ran with both sister languages; the corrected one supplies Sections 4.4-4.5.
+The sensitivity sweep ran with both sister languages; the corrected one supplies Sections 4.5 and 4.11.
+
+**Part A. Question 1: does a corpus of Indus size record language?** Sections 4.1 and 4.2 test whether the statistics used in the debate can tell language from non-language at this size.
 
 ### 4.1 Entropy statistics at Indus scale: a plug-in ratio fails; a smoothed estimator separates only the i.i.d. random control
 
 This result involves no reference language. At the Indus point the
 plug-in conditional-to-unigram entropy ratio, over the full sign alphabet, is 0.470 for an i.i.d.
-random control (420 signs) and 0.477 for the synthetic languages (Table 4, Figure 1). At this size the
+random control (420 signs) and 0.477 for the synthetic languages (Table 8, Figure 1). At this size the
 statistic cannot tell synthetic languages apart from an i.i.d. random control. After merging all but
 the 100 most frequent signs into one, the i.i.d. random control even scores higher. Structured non-linguistic
-systems are not random, and are tested separately below and in Section 4.10.
+systems are not random, and are tested separately below and in Section 4.2.
 
-*Table 4. Plug-in conditional-to-unigram entropy ratio H(X2|X1)/H(X1) at the Indus point. This is
+*Table 8. Plug-in conditional-to-unigram entropy ratio H(X2|X1)/H(X1) at the Indus point. This is
 not the estimator of Rao et al. (2009).*
 
 | Statistic | i.i.d. random control | Synthetic languages |
@@ -411,15 +479,17 @@ in the entropy classifier's case. Language detection at Indus scale is unresolve
 score is a product of calibration.
 
 Rao et al.'s (2009) own estimator behaves differently. We implemented it post hoc from their
-supplement (Section 4.9); the frozen method is unchanged. It separates synthetic languages from the
+supplement (Section 3.10); the frozen method is unchanged. It separates synthetic languages from the
 i.i.d. random control clearly: in both seed sets and both calibration regimes, every language corpus
-scores below every i.i.d. random-control corpus (Table 4b). But it places most structured non-linguistic
-systems within the range of the languages. All our synthetic structured systems fall inside it, as
-do four of the six attested systems from Sproat's corpora (Section 4.10) and Pictish. Totem poles sit
-just above the languages' range and Vinča signs well above it. Several attested systems are small
+scores below every i.i.d. random-control corpus (Table 9). But it places most structured non-linguistic
+systems within the range of the languages. All our synthetic structured systems fall inside it (minimum to maximum over the language corpora). So
+do three of the six attested systems from Sproat's corpora (Section 4.2), barn stars, weather icons
+and emoticons, in every regime, and Pictish. Kudurrus (0.715) fall inside the languages' range in one
+regime of four and just above it in the other three; totem poles sit just above it and Vinča signs well
+above it. Several attested systems are small
 (Vinča has only 804 signs), so their values are less certain.
 
-*Table 4b. Relative conditional entropy at the Indus point with Rao et al.'s estimator (modified
+*Table 9. Relative conditional entropy at the Indus point with Rao et al.'s estimator (modified
 Kneser-Ney bigrams; conditional entropy divided by that of a uniformly random sequence over the same
 number of signs), all signs. Post hoc. Ranges are minimum to maximum over corpora.*
 
@@ -441,261 +511,7 @@ calibration, seeds 0-2): full sign set (left) and rarer signs merged, top 100 si
 (right). Dots are corpora (60 synthetic-language corpora, 3 i.i.d. random-control corpora); bars are means.
 Score label: not applicable, since Task A uses no reference language.*
 
-### 4.2 Without a related language
-
-The hidden language and its sister are excluded here, so the sister's problems cannot reach this
-result. Mean recovery stays at or below 4.8% in every run, no corpus reaches 50% of tokens, and the
-best reaches 28% (Table 5).
-
-*Table 5. Recovery in the `none` tier.*
-
-| Run | Mean, original rule | Mean, revised rule | Best single corpus (original / revised) | Corpora >= 50% |
-|---|---|---|---|---|
-| Sampler A, seeds 0-2 | 1.8% | 3.3% | 16.4% / 18.1% | 0 of 60 |
-| Sampler A, seeds 3-5 | 2.4% | 3.0% | 19.7% / 23.8% | 0 of 60 |
-| Sampler B, seeds 0-2 | 3.3% | 4.8% | 23.2% / 27.6% | 0 of 60 |
-| Sweep, original-sister hidden split, all valid cells | at most 4.6% per cell | at most 7.1% per cell | 24.6% / 27.9% | 0 of 1,571 |
-| Sweep, corrected-sister hidden split, all valid cells | at most 4.6% per cell | at most 6.3% per cell | 26.5% (either rule) | 0 of 1,451 |
-
-Inside the plausible box the mean is at most 4.3% (fixed-composition panel: the same 10
-language-script combinations in every box cell), and it is never above 7.1% anywhere on the grid.
-The corrected-sister sweep gives 4.3% and 6.3%. At 20 signs per text the tier still stays at or below
-6.5%.
-
-### 4.3 Longer inscriptions vs more inscriptions
-
-Length beats volume. Under the frozen rule, 2,906 texts of 10 signs yield more than 6,317 texts of
-4.6 signs, about 29,000 tokens each, in both samplers (Table 6, Figure 2). The advantage holds from
-10 signs per text in sampler A and from 6 in sampler B, and for logo-syllabic corpora alone. Without
-a relative both conditions stay at or below 6.5%, with a small edge for length.
-
-*Table 6. Longer vs more inscriptions at equal total tokens, `candidates` tier.*
-
-| Sampler | Score | Longer | More | Difference, paired [95% CI] |
-|---|---|---|---|---|
-| A | Primary | 18.0% | 2.6% | 15.4 [5.8, 24.9] |
-| B | Primary | 35.6% | 18.3% | 17.4 [8.5, 25.0] |
-| A | Primary, fresh seeds (size interpolated on log tokens) | 17.7% | 3.4% | no interval |
-| B | Primary, fresh seeds (size interpolated on log tokens) | 32.2% | 11.8% | no interval |
-| A | Primary, logo-syllabic corpora only | 12.7% | 0.2% | |
-| B | Primary, logo-syllabic corpora only | 27.8% | 6.4% | |
-| A | With oracle sound correspondences | 28.6% | 2.7% | 25.9 [10.5, 41.4] |
-| B | With oracle sound correspondences | 54.9% | 27.6% | 27.4 [12.8, 39.0] |
-
-![Figure 2](figures/fig2_length_vs_size.png)
-
-*Figure 2. Longer vs more inscriptions at equal total tokens (about 29,000), `candidates` tier,
-original rule, both samplers. Score label: primary. Bars are means over 60 corpora; whiskers are 95%
-intervals resampling whole source languages.*
-
-### 4.4 Difficulty is not fixed by published Indus statistics
-
-Published Indus statistics do not fix how decipherable an Indus-scale corpus is. Two samplers that the published statistics cannot tell apart (neither meets every target in more than 13% of language corpora) differ roughly three- to fivefold when a related language is available. For
-logo-syllabic corpora, the most Indus-relevant type, this contrast appears only when the related
-language is the sole reference; among candidate languages it is unresolved.
-
-*Table 7. Sampler contrast, `candidates` tier, Indus point.*
-
-| Run | Sampler A | Sampler B | Ratio |
-|---|---|---|---|
-| Primary, seeds 0-2 | 2.4% [1.2, 3.8] | 12.9% [7.8, 17.4] | 5.3x |
-| Primary, seeds 3-5 | 2.7% [1.2, 3.8] | 9.4% [4.7, 14.0] | 3.5x |
-| Primary, stricter sister (Section 4.6) | 2.6% [1.2, 4.2] | 9.3% [5.4, 13.5] | 3.7x |
-| Revised rule (post hoc), seeds 0-2 | 9.1% | 25.1% | |
-| With oracle sound correspondences, seeds 0-2 | 2.8% | 18.9% | |
-| Upper bound, seeds 0-2 | 2.1% | 15.0% | |
-
-No sampler-A corpus reaches 50% of tokens in either seed set; 6 of 120 sampler-B corpora do. The
-logo-syllabic exception has a simple cause, given in Section 4.7. In the `related` tier the contrast
-is smaller in ratio but larger in points: 15.9% against 30.2%.
-
-The samplers differ only in how text windows are drawn, and both meet the size and length targets in
-every corpus. They also respond differently to size: from 500 to 50,000 texts, sampler
-A rises only from 2.5% to 3.7%. Sampler B rises from 3.5% to 18.7%.
-
-Within one sampler, duplicate rate and inventory matter much less (Table 8, Figure 3). Across the
-plausible box, sampler A stays between 2.9% and 4.2% in the box panel (the 10 combinations valid in
-every box cell). The box does not bound recovery across samplers, though. The 37 sampler-B corpora
-whose measured duplicate rate and inventory fall inside it (seeds 0-5) average 11.9%, and the best
-reaches 72.0%.
-
-*Table 8. Sampler A across the plausible box, `candidates` tier.*
-
-| Quantity | Primary | Upper bound, with oracle sound correspondences |
-|---|---|---|
-| Range of cell means (box panel) | 2.9-4.2% | 3.5-5.1% |
-| Median within-combination spread | 2.1 points | 2.1 points |
-| Largest within-combination spread | 7.5 points | 7.6 points |
-| Revised rule (post hoc): range of cell means | 5.6-14.2% | 8.7-21.8% |
-| Revised rule: largest within-combination swing | 44 points | 62 points |
-
-![Figure 3](figures/fig3_sensitivity_map.png)
-
-*Figure 3. Sensitivity map, sampler A, `candidates` tier, original rule: mean % of sign tokens
-recovered over all valid corpora in each cell. Score label: primary (no oracle sound
-correspondences). Orange: the plausible box. Lines: published sign-list sizes (top) and duplicate
-rates (right); solid lines are verified, dotted lines are read via a secondary source or come from an
-unverified preprint. Inventory is raised by allographs only, and no tested method merges them. The
-2.9-4.2% range in the text is the box panel; this figure shows all valid corpora. Upper-bound maps:
-`reports/sensitivity/appendix_sister_v1/`.*
-
-### 4.5 Archaeological predictions (prediction, not measurement)
-
-No seals-only, tablets-only or single-period corpus was tested; the regions below place qualitative
-published statements on sampler A's map. S, seals only, is the column with no duplicates ("almost all
-... unique" seals; Kenoyer & Meadow 2010). That statement is about seals as objects, not
-necessarily seal texts. Each seal text was repeated whenever the seal was pressed into clay, but
-such sealings rarely survive; the main surviving group is 93 from Lothal (Frenez & Tosi 2005, via
-Kenoyer & Meadow 2010, p. 7). T, tablets only, is the columns with duplicates 0.4-0.5, at
-or above the pooled M77 rate of 0.354, a derived lower bound. Both span inventories 400-800.
-
-*Table 9. Predicted regions, `candidates` tier.*
-
-| Region | Primary, all corpora | Revised rule (post hoc) | Upper bound, with oracle sound correspondences |
-|---|---|---|---|
-| S, seals only | 2.8-7.0% | 6.5-24.4% | 3.5-14.5% |
-| T, tablets only | 0.6-3.0% | 2.5-11.7% | 0.4-4.9% |
-
-S beats T at every inventory, under both rules. Because sealings duplicate seal texts, S is a best
-case for seal material: a corpus that includes surviving sealings would sit to the right of S, and
-the predicted seals-only advantage would shrink. The strict panel (7 combinations valid in every
-cell) is less clear-cut: S leads only at 400, 500 and 800 signs, most at 400 (4.3% against 0.6%),
-and is within 0.4 points of T at 600 and 700. Under the frozen rule the seals-only advantage is
-concentrated at small inventories. Without a related language every region stays at or below 6.3%;
-the upper bound is 7.1%. A single-period corpus would use fewer signs than the pooled 400-450
-(Kenoyer 2020b, p. 249), below anything we can build, so the map cannot place it. Every subset also
-holds fewer than 2,906 texts.
-
-### 4.6 Robustness: a stricter sister
-
-The stricter sister drops, for each corpus, every sister clause containing any hidden text's word
-sequence, so verbatim containment is zero by construction (Table 2 shows how much this removes;
-Sumerian keeps the most hidden word pairs, 19-22%). It covers seeds 0-2, both samplers, the Indus
-point and the equal-token comparison: 480 corpora.
-
-*Table 10. Corrected vs stricter sister, Indus point.*
-
-| Quantity | A, corrected | A, stricter | B, corrected | B, stricter |
-|---|---|---|---|---|
-| `related` tier | 15.9% | 12.4% | 30.2% | 27.3% |
-| `candidates` tier | 2.4% | 2.6% | 12.9% | 9.3% |
-| `candidates`, with oracle sound correspondences | 2.8% | 2.6% | 18.9% | 12.3% |
-| Original rule chose the sister (`candidates`) | 20% | 20% | 33% | 28% |
-
-Both headlines survive. The sampler contrast is 2.6% [1.2, 4.2] against 9.3% [5.4, 13.5], 3.7x,
-with non-overlapping intervals. Longer beats more by 13.6 [5.8, 21.3] points in sampler A and 24.1
-[11.9, 35.9] in sampler B. One caution: the filter strips more of the sister from many short texts
-(40-52% of clauses) than from fewer long ones (9-15%), which favours the long-text condition, so the
-stricter sister shows that the length advantage survives without measuring its size better.
-
-The solver picked the sister about as often as before, and `related`-tier scores fell by about 3
-points. Most of what it recovers from the sister does not come from shared exact phrases.
-
-### 4.7 Logo-syllabic corpora (most Indus-relevant script type)
-
-"It is generally agreed that the signs found on seals and pottery represent a logosyllabic
-(morphemic) system" (Kenoyer 2020b, p. 249). Table 11 restricts every headline to logo-syllabic
-corpora (15 per point).
-
-*Table 11. Headlines for logo-syllabic corpora only.*
-
-| Headline | Sampler A | Sampler B | Holds? |
-|---|---|---|---|
-| 4.1 Plug-in entropy ratio, top-100 merge (i.i.d. random control 0.696) | 0.591 (fresh seeds 0.587) | - | Yes: the i.i.d. random control scores higher than the languages |
-| 4.2 No relative: mean, original / revised rule | 0.0% / 0.8% (fresh seeds 0.1% / 0.9%) | 0.3% / 1.1% | Yes: best single corpus 4.1%; none reaches 50% |
-| 4.3 Longer vs more at ~29k tokens, `candidates` | 12.7% vs 0.2% | 27.8% vs 6.4% | Yes |
-| 4.4 `candidates`, seeds 0-2 | 0.6% [0.0, 1.5] | 3.6% [0.2, 9.3] | Not resolved: intervals overlap |
-| 4.4 `candidates`, seeds 3-5 | 0.9% [0.0, 2.6] | 1.6% [0.2, 3.9] | Not resolved |
-| 4.4 `candidates`, stricter sister | 1.1% [0.0, 3.2] | 3.4% [0.2, 9.2] | Not resolved |
-| 4.4 `related`, seeds 0-2 | 3.6% [2.4, 4.7] | 18.8% [6.6, 31.0] | Yes |
-| 4.4 `related`, seeds 3-5 | 3.2% [2.0, 4.4] | 20.4% [8.3, 34.8] | Yes |
-| 4.4 `related`, with oracle sound correspondences | 5.7% | 35.6% | Yes |
-
-In the `candidates` tier logo-syllabic recovery is near zero for both samplers, and the reason is
-mundane. The original rule picks Sumerian for almost every logo-syllabic corpus and chooses the
-sister for only 3 of 15 in sampler A and 4 of 15 in sampler B, mostly when the hidden language is
-Sumerian itself. The sampler contrast shows only when the sister is the sole reference.
-
-### 4.8 Genre check: Sumerian seal inscriptions only
-
-Four of five sources are literary. As a check, we built Sumerian hidden corpora and sisters only
-from the 19,076 Ur III seal inscriptions in the CDLI dump (Indus point, seeds 0-2, four script types,
-12 corpora per sampler) and compared them with full-source Sumerian.
-
-*Table 12. Sumerian, seal-only vs full source.*
-
-| Tier and score | A, seal only | A, full source | B, seal only | B, full source |
-|---|---|---|---|---|
-| `related` | 13.1% | 5.0% | 8.8% | 13.7% |
-| `candidates` | 9.0% | 5.0% | 7.7% | 13.7% |
-| `candidates`, with oracle sound correspondences | 26.1% | 6.8% | 22.8% | 17.2% |
-| `none`, original rule | 1.5% | 2.2% | 3.6% | 2.3% |
-
-Seal-only recovery is of the same order as full-source recovery, with no consistent direction. The
-no-relative tier stays low: means at most 3.6%, best corpus 20.2%. The oracle step adds more on
-seal-only material, 15-17 points. The check is weak: seal texts are far more repetitive and use
-fewer sign types (Table 13), and none meets every calibration target, since the knobs were calibrated
-on the full source. It is consistent with the main conclusions not depending on literary genre for
-Sumerian, but it is not a calibrated Indus-point result and cannot settle the question.
-
-*Table 13. Seal-only Sumerian corpora against the calibration targets.*
-
-| Statistic | Seal-only corpora | Target |
-|---|---|---|
-| Duplicate-text rate | 0.51-0.59 | not a target |
-| Sign types | about 340 | 400-700 |
-| Signs covering 80% of tokens | 37 | 69 |
-
-### 4.9 Positive controls
-
-**EM on English letter-substitution ciphers.** Knight et al. (2006, Sec. 3) decipher a 417-letter
-encyclopedia article under a 1:1 letter substitution, with an English letter-bigram model and known
-word boundaries. Their bigram EM/Viterbi baseline gets 83.7% of letters right (68 errors); their best
-configuration reaches 97.6%. We ran the frozen EM at benchmark settings on the same kind of task:
-plaintext models from Pride and Prejudice and Moby Dick at their two data sizes, ciphertext from On
-the Origin of Species, word boundaries given, 10 random passages and keys per length.
-
-*Table 14. Frozen EM on English letter-substitution ciphers: letters decoded correctly.*
-
-| Cipher length (letters) | 100 | 200 | 417 | 1,000 | 2,000 | 5,000 |
-|---|---|---|---|---|---|---|
-| Original rule, 1.5M-character model | 58.2% | 92.2% | 97.5% | 99.7% | 99.9% | 99.9% |
-| Original rule, 70,000-character model | 71.7% | 84.6% | 97.4% | 99.8% | 99.9% | 99.9% |
-| Revised rule, 1.5M-character model | 60.9% | 92.7% | 97.7% | 99.6% | 99.7% | 99.8% |
-
-At the published length of 417 letters the frozen EM decodes 97.4-97.7% of letters: above the
-published baseline, level with the best configuration. The settings differ in detail (Viterbi over
-the whole text vs one value per cipher letter; novels and Darwin vs news and an encyclopedia), but
-the solver plainly works on the problem it was built for. Its low recovery on Indus-like corpora is
-not a broken implementation.
-
-**Conditional-entropy values (Rao et al. 2009).** Rao et al. give these values only as a figure,
-which we read by eye. Their supplement describes the estimator: bigram probabilities with modified
-Kneser-Ney smoothing (Chen & Goodman 1998), conditional entropy in nats, and a relative value against
-a uniformly random sequence over the same number of tokens. We implemented it post hoc, separately
-from the frozen method, and applied it to the same kinds of corpus where licences allowed: the Brown
-corpus for English, Rig Veda 1.1-1.100 for Sanskrit, the eight Ettuthokai anthologies for Old Tamil,
-CDLI rather than ETCSL for Sumerian, and their two controls (10,000 lines of 20 signs over 417 signs).
-
-*Table 15. Relative conditional entropy with Rao et al.'s estimator: their Fig. 1B vs our corpora.*
-
-| Corpus | Rao et al., Fig. 1B (by eye) | Ours | Token types used (Rao's) |
-|---|---|---|---|
-| i.i.d. random control (their type 1) | 1.00 | 0.99 | 417 (417) |
-| Sanskrit | 0.66 | 0.55 | 326 (388) |
-| English words | 0.64 | 0.65 | 417 (417) |
-| Sumerian | 0.57 | 0.51 | 417 (417) |
-| Old Tamil | 0.56 | 0.54 | 234 (244) |
-| English characters | 0.51 | 0.54 | 84 (128) |
-| Rigid control (their type 2) | about 0 | 0.01 | 417 (417) |
-
-The values reproduce within about 0.1. The extremes match, and so does the band of languages (ours
-0.51-0.65, Rao's 0.51-0.66). The order among languages does not, and it is not robust to choices the
-supplement leaves open: without space tokens Sanskrit rises to 0.65, Sumerian cut to Rao's corpus size
-(about 10,300 signs) rises to 0.64, and English characters fall to 0.49 when divided by 128 possible
-characters rather than the 84 observed. This is a partial reproduction.
-
-### 4.10 Attested non-linguistic systems (Sproat's corpora)
+### 4.2 Attested non-linguistic systems (Sproat's corpora)
 
 Every other control in this paper was built by us. As a held-out test, we ran the frozen Task A and
 B methods on the real non-linguistic symbol systems collected by Sproat (2014; Wu, Solman, Linehan &
@@ -705,9 +521,9 @@ seals in the same collection were excluded, because they are the Indus script it
 symbols are reported separately, because whether they are writing is disputed (Lee, Jonathan & Ziman
 2010). Texts were extracted with Sproat's own settings. Each system was scored at its native size;
 weather icons and emoticons, the only two with more than 2,906 texts, were also scored on three
-samples of 2,906 whole texts each.
+samples of 2,906 whole texts each (Table 10).
 
-*Table 16. Task A on attested non-linguistic systems: the methods that call each system language
+*Table 10. Task A on attested non-linguistic systems: the methods that call each system language
 (rules fit on the main run). Every corpus here is non-linguistic, so every such call is a false
 positive. Plug-in conditional-to-unigram entropy ratio with rarer signs merged (top 100 signs), the statistic
 the entropy rule uses;
@@ -742,7 +558,187 @@ script type. Their outputs on these corpora are not meaningful and are not repor
 These results support the conclusion of Section 4.1 that language detection at Indus scale is
 unresolved. They add no new failure of the plug-in entropy ratio itself.
 
-### 4.11 Real related languages (v2 follow-up)
+**Part B. Question 2: could such a corpus be deciphered if it did record a language?** Sections 4.3-4.11 measure how much of the sign values the solvers recover, first with synthetic relatives (Sections 4.3-4.8), then with real ones (Sections 4.9 and 4.10); Section 4.11 places archaeological subsets of the corpus on the resulting map, as predictions.
+
+### 4.3 Without a related language
+
+The hidden language and its sister are excluded here, so the sister's problems cannot reach this
+result. Mean recovery stays at or below 4.8% in every run, no corpus reaches 50% of tokens, and the
+best reaches 28% (Table 11).
+
+*Table 11. Recovery in the `none` tier.*
+
+| Run | Mean, original rule | Mean, revised rule | Best single corpus (original / revised) | Corpora >= 50% |
+|---|---|---|---|---|
+| Sampler A, seeds 0-2 | 1.8% | 3.3% | 16.4% / 18.1% | 0 of 60 |
+| Sampler A, seeds 3-5 | 2.4% | 3.0% | 19.7% / 23.8% | 0 of 60 |
+| Sampler B, seeds 0-2 | 3.3% | 4.8% | 23.2% / 27.6% | 0 of 60 |
+| Sweep, original-sister hidden split, all valid cells | at most 4.6% per cell | at most 7.1% per cell | 24.6% / 27.9% | 0 of 1,571 |
+| Sweep, corrected-sister hidden split, all valid cells | at most 4.6% per cell | at most 6.3% per cell | 26.5% (either rule) | 0 of 1,451 |
+
+Inside the plausible box the mean is at most 4.3% (fixed-composition panel: the same 10
+language-script combinations in every box cell), and it is never above 7.1% anywhere on the grid.
+The corrected-sister sweep gives 4.3% and 6.3%. At 20 signs per text the tier still stays at or below
+6.5%.
+
+### 4.4 Longer inscriptions vs more inscriptions
+
+Length beats volume. Under the frozen rule, 2,906 texts of 10 signs yield more than 6,317 texts of
+4.6 signs, about 29,000 tokens each, in both samplers (Table 12, Figure 2). The advantage holds from
+10 signs per text in sampler A and from 6 in sampler B, and for logo-syllabic corpora alone. Without
+a relative both conditions stay at or below 6.5%, with a small edge for length.
+
+*Table 12. Longer vs more inscriptions at equal total tokens, `candidates` tier.*
+
+| Sampler | Score | Longer | More | Difference, paired [95% CI] |
+|---|---|---|---|---|
+| A | Primary | 18.0% | 2.6% | 15.4 [5.8, 24.9] |
+| B | Primary | 35.6% | 18.3% | 17.4 [8.5, 25.0] |
+| A | Primary, fresh seeds (size interpolated on log tokens) | 17.7% | 3.4% | no interval |
+| B | Primary, fresh seeds (size interpolated on log tokens) | 32.2% | 11.8% | no interval |
+| A | Primary, logo-syllabic corpora only | 12.7% | 0.2% | |
+| B | Primary, logo-syllabic corpora only | 27.8% | 6.4% | |
+| A | With oracle sound correspondences | 28.6% | 2.7% | 25.9 [10.5, 41.4] |
+| B | With oracle sound correspondences | 54.9% | 27.6% | 27.4 [12.8, 39.0] |
+
+![Figure 2](figures/fig2_length_vs_size.png)
+
+*Figure 2. Longer vs more inscriptions at equal total tokens (about 29,000), `candidates` tier,
+original rule, both samplers. Score label: primary. Bars are means over 60 corpora; whiskers are 95%
+intervals resampling whole source languages.*
+
+### 4.5 Difficulty is not fixed by published Indus statistics
+
+Published Indus statistics do not fix how decipherable an Indus-scale corpus is. Two samplers that the published statistics cannot tell apart (neither meets every target in more than 13% of language corpora) differ roughly three- to fivefold when a related language is available. For
+logo-syllabic corpora, the most Indus-relevant type, this contrast appears only when the related
+language is the sole reference; among candidate languages it is unresolved.
+
+*Table 13. Sampler contrast, `candidates` tier, Indus point.*
+
+| Run | Sampler A | Sampler B | Ratio |
+|---|---|---|---|
+| Primary, seeds 0-2 | 2.4% [1.2, 3.8] | 12.9% [7.8, 17.4] | 5.3x |
+| Primary, seeds 3-5 | 2.7% [1.2, 3.8] | 9.4% [4.7, 14.0] | 3.5x |
+| Primary, stricter sister (Section 4.7) | 2.6% [1.2, 4.2] | 9.3% [5.4, 13.5] | 3.7x |
+| Revised rule (post hoc), seeds 0-2 | 9.1% | 25.1% | |
+| With oracle sound correspondences, seeds 0-2 | 2.8% | 18.9% | |
+| Upper bound, seeds 0-2 | 2.1% | 15.0% | |
+
+No sampler-A corpus reaches 50% of tokens in either seed set; 6 of 120 sampler-B corpora do. The
+logo-syllabic exception has a simple cause, given in Section 4.6. In the `related` tier the contrast
+is smaller in ratio but larger in points: 15.9% against 30.2%.
+
+The samplers differ only in how text windows are drawn, and both meet the size and length targets in
+every corpus. They also respond differently to size: from 500 to 50,000 texts, sampler
+A rises only from 2.5% to 3.7%. Sampler B rises from 3.5% to 18.7%.
+
+Within one sampler, duplicate rate and inventory matter much less (Table 14, Figure 3). Across the
+plausible box, sampler A stays between 2.9% and 4.2% in the box panel (the 10 combinations valid in
+every box cell). The box does not bound recovery across samplers, though. The 37 sampler-B corpora
+whose measured duplicate rate and inventory fall inside it (seeds 0-5) average 11.9%, and the best
+reaches 72.0%.
+
+*Table 14. Sampler A across the plausible box, `candidates` tier.*
+
+| Quantity | Primary | Upper bound, with oracle sound correspondences |
+|---|---|---|
+| Range of cell means (box panel) | 2.9-4.2% | 3.5-5.1% |
+| Median within-combination spread | 2.1 points | 2.1 points |
+| Largest within-combination spread | 7.5 points | 7.6 points |
+| Revised rule (post hoc): range of cell means | 5.6-14.2% | 8.7-21.8% |
+| Revised rule: largest within-combination swing | 44 points | 62 points |
+
+![Figure 3](figures/fig3_sensitivity_map.png)
+
+*Figure 3. Sensitivity map, sampler A, `candidates` tier, original rule: mean % of sign tokens
+recovered over all valid corpora in each cell. Score label: primary (no oracle sound
+correspondences). Orange: the plausible box. Lines: published sign-list sizes (top) and duplicate
+rates (right); solid lines are verified, dotted lines are read via a secondary source or come from an
+unverified preprint. Inventory is raised by allographs only, and no tested method merges them. The
+2.9-4.2% range in the text is the box panel; this figure shows all valid corpora. Upper-bound maps:
+`reports/sensitivity/appendix_sister_v1/`.*
+
+### 4.6 Logo-syllabic corpora (most Indus-relevant script type)
+
+"It is generally agreed that the signs found on seals and pottery represent a logosyllabic
+(morphemic) system" (Kenoyer 2020b, p. 249). Table 15 restricts every headline to logo-syllabic
+corpora (15 per point).
+
+*Table 15. Headlines for logo-syllabic corpora only.*
+
+| Headline | Sampler A | Sampler B | Holds? |
+|---|---|---|---|
+| 4.1 Plug-in entropy ratio, top-100 merge (i.i.d. random control 0.696) | 0.591 (fresh seeds 0.587) | - | Yes: the i.i.d. random control scores higher than the languages |
+| 4.2 No relative: mean, original / revised rule | 0.0% / 0.8% (fresh seeds 0.1% / 0.9%) | 0.3% / 1.1% | Yes: best single corpus 4.1%; none reaches 50% |
+| 4.3 Longer vs more at ~29k tokens, `candidates` | 12.7% vs 0.2% | 27.8% vs 6.4% | Yes |
+| 4.4 `candidates`, seeds 0-2 | 0.6% [0.0, 1.5] | 3.6% [0.2, 9.3] | Not resolved: intervals overlap |
+| 4.4 `candidates`, seeds 3-5 | 0.9% [0.0, 2.6] | 1.6% [0.2, 3.9] | Not resolved |
+| 4.4 `candidates`, stricter sister | 1.1% [0.0, 3.2] | 3.4% [0.2, 9.2] | Not resolved |
+| 4.4 `related`, seeds 0-2 | 3.6% [2.4, 4.7] | 18.8% [6.6, 31.0] | Yes |
+| 4.4 `related`, seeds 3-5 | 3.2% [2.0, 4.4] | 20.4% [8.3, 34.8] | Yes |
+| 4.4 `related`, with oracle sound correspondences | 5.7% | 35.6% | Yes |
+
+In the `candidates` tier logo-syllabic recovery is near zero for both samplers, and the reason is
+mundane. The original rule picks Sumerian for almost every logo-syllabic corpus and chooses the
+sister for only 3 of 15 in sampler A and 4 of 15 in sampler B, mostly when the hidden language is
+Sumerian itself. The sampler contrast shows only when the sister is the sole reference.
+
+### 4.7 Robustness: a stricter sister
+
+The stricter sister drops, for each corpus, every sister clause containing any hidden text's word
+sequence, so verbatim containment is zero by construction (Table 3 shows how much this removes;
+Sumerian keeps the most hidden word pairs, 19-22%). It covers seeds 0-2, both samplers, the Indus
+point and the equal-token comparison: 480 corpora (Table 16).
+
+*Table 16. Corrected vs stricter sister, Indus point.*
+
+| Quantity | A, corrected | A, stricter | B, corrected | B, stricter |
+|---|---|---|---|---|
+| `related` tier | 15.9% | 12.4% | 30.2% | 27.3% |
+| `candidates` tier | 2.4% | 2.6% | 12.9% | 9.3% |
+| `candidates`, with oracle sound correspondences | 2.8% | 2.6% | 18.9% | 12.3% |
+| Original rule chose the sister (`candidates`) | 20% | 20% | 33% | 28% |
+
+Both headlines survive. The sampler contrast is 2.6% [1.2, 4.2] against 9.3% [5.4, 13.5], 3.7x,
+with non-overlapping intervals. Longer beats more by 13.6 [5.8, 21.3] points in sampler A and 24.1
+[11.9, 35.9] in sampler B. One caution: the filter strips more of the sister from many short texts
+(40-52% of clauses) than from fewer long ones (9-15%), which favours the long-text condition, so the
+stricter sister shows that the length advantage survives without measuring its size better.
+
+The solver picked the sister about as often as before, and `related`-tier scores fell by about 3
+points. Most of what it recovers from the sister does not come from shared exact phrases.
+
+### 4.8 Genre check: Sumerian seal inscriptions only
+
+Four of five sources are literary. As a check, we built Sumerian hidden corpora and sisters only
+from the 19,076 Ur III seal inscriptions in the CDLI dump (Indus point, seeds 0-2, four script types,
+12 corpora per sampler) and compared them with full-source Sumerian (Table 17).
+
+*Table 17. Sumerian, seal-only vs full source.*
+
+| Tier and score | A, seal only | A, full source | B, seal only | B, full source |
+|---|---|---|---|---|
+| `related` | 13.1% | 5.0% | 8.8% | 13.7% |
+| `candidates` | 9.0% | 5.0% | 7.7% | 13.7% |
+| `candidates`, with oracle sound correspondences | 26.1% | 6.8% | 22.8% | 17.2% |
+| `none`, original rule | 1.5% | 2.2% | 3.6% | 2.3% |
+
+Seal-only recovery is of the same order as full-source recovery, with no consistent direction. The
+no-relative tier stays low: means at most 3.6%, best corpus 20.2%. The oracle step adds more on
+seal-only material, 15-17 points. The check is weak: seal texts are far more repetitive and use
+fewer sign types (Table 18), and none meets every calibration target, since the knobs were calibrated
+on the full source. It is consistent with the main conclusions not depending on literary genre for
+Sumerian, but it is not a calibrated Indus-point result and cannot settle the question.
+
+*Table 18. Seal-only Sumerian corpora against the calibration targets.*
+
+| Statistic | Seal-only corpora | Target |
+|---|---|---|
+| Duplicate-text rate | 0.51-0.59 | not a target |
+| Sign types | about 340 | 400-700 |
+| Signs covering 80% of tokens | 37 | 69 |
+
+### 4.9 Real related languages (v2 follow-up)
 
 Limitation 2 says the synthetic sister is optimistic. The v2 follow-up replaces it with real relatives
 written in different texts: Dante's Italian for Latin (a descendant), Malayalam (descendant) and
@@ -756,9 +752,9 @@ reading was fixed in advance; the full account is the separate v2 section
 The design had two stages. Seeds 0-5 were the development set, on which the readings were formed;
 seeds 6-11 were a confirmatory run of 240 fresh corpora, with nine readings fixed and frozen with the
 code (tag `frozen-v2.1`) before any of those corpora existed. The run had no errors, and a second run of
-24 corpora matched in 3,904 of 3,904 values.
+24 corpora matched in 3,904 of 3,904 values. Table 19 gives the nine readings.
 
-*Table 17. Confirmatory readings, seeds 6-11 (revised EM, strict score, `related` tier, 12 corpora per
+*Table 19. Confirmatory readings, seeds 6-11 (revised EM, strict score, `related` tier, 12 corpora per
 cell). "Helps" means at least 5 points above the better of two unrelated languages scored against the
 same gold, and ahead of it in at least 9 of the 12 paired corpora.*
 
@@ -769,7 +765,7 @@ same gold, and ahead of it in at least 9 of the 12 paired corpora.*
 | Kannada helps on alphabetic scripts | +23.9 points; 11 of 12 | yes |
 | On syllabic and logo-syllabic scripts, at most 1 of 8 cells helps | 3 of 8 | **no** |
 | Every real relative below the synthetic sister | 12 of 12 non-logographic cells | yes |
-| Old Tamil alphabetic within 10 points of Ugaritic (32.0%) | 27.8% and 40.5% | yes |
+| Old Tamil alphabetic within 10 points of Ugaritic (32.0%, Section 4.10) | 27.8% and 40.5% | yes |
 | Italian below the harsher synthetic sister, alphabetic and syllabic | 16.6% against 26.3%; 3.0% against 16.3% | yes |
 | Real relative chosen in under half of the `candidates` corpora | Italian 12, Malayalam 0, Kannada 23 of 48 | yes |
 | Runs reproduce exactly | 3,904 of 3,904 values | yes |
@@ -780,7 +776,7 @@ alphabetic scripts. Third, the prediction for the script types closest to Indus 
 and logo-syllabic scripts a real relative gave measurable but small help in 3 of 8 cells (two at the
 constant-answer floor), which appears only with the corrected syllable cutter. A post-hoc check,
 declared before it ran, repeated those cells with the earlier cutter on the same corpora and found help
-in 0 of 8. No such cell exceeds 11.0% of signs. The sister-tier results of Sections 4.2-4.7 should
+in 0 of 8. No such cell exceeds 11.0% of signs. The sister-tier results of Sections 4.3-4.7 and 4.11 should
 therefore be read as best cases.
 
 A further pre-registered test (entry 14) asked whether that small help recurs on fresh corpora (seeds
@@ -792,13 +788,67 @@ top of the cutter fix. The one cell that helped again, Malayalam on syllabic scr
 constant-answer floor). The two Estonian cells fell short of the paired-win rule (8 of 12 each) and
 scored below Estonian's constant-answer floor. Kannada again did not help, and no cell exceeded 11.3%.
 
+### 4.10 A real script with a real relative: Ugaritic and Hebrew
+
+Every corpus above is synthetic. As one real check, pre-registered before it ran, the frozen methods
+were applied to an alphabetic script deciphered with the help of a known relative: Ugaritic, with
+Hebrew as the reference language. The hidden text is the Kirta epic (KTU 1.14-1.16) from the EUPT
+edition; the reference is the Hebrew Bible (Westminster Leningrad Codex). Written as on the tablets,
+the epic gives 791 texts and 6,928 sign tokens (mean 8.76 signs); re-cut three times to a mean of 4.6
+signs, it gives about 1,450 texts. The correct values come from a secondary source, the letter table of
+the Wikipedia article "Ugaritic alphabet" (which cites a handbook table we have not read), partly
+corroborated by Merlo (n.d.); every score here carries that caveat. Scores count every token, word
+dividers included, which no method can recover.
+
+**The pre-registered criterion failed.** It required at least 50% of tokens with the frozen EM
+(original rule, one reference, texts as written); the result was 33.9% (revised rule, 32.0%). At Indus
+text length, the three re-cuts gave 27.2-36.8% (mean 31.5%). A reference of the same genre, the poetic
+books of the Hebrew Bible, raised recovery to 39.4% on the texts as written and 39.6-45.4% on the
+re-cuts. Among candidate languages, the original rule chose Sumerian and recovered nothing; the revised
+rule chose Hebrew and matched its single-reference score. With no relative available, recovery was
+0.0% under both rules.
+
+For Question 2, this has two consequences. A real alphabet with a close, known relative is only partly
+recovered by these general-purpose solvers at Indus text length; Snyder, Barzilay & Knight (2010)
+deciphered Ugaritic with a model built for the task, which we did not run. And the result depends on
+the reference text as well as on the language. The Task A rules, fit on synthetic corpora of 400 or
+more signs, call this 30-sign alphabet "not language" in three or four of five cases. That shows the
+rules do not transfer to small alphabets, not that Ugaritic is not language.
+
+### 4.11 Archaeological predictions (prediction, not measurement)
+
+No seals-only, tablets-only or single-period corpus was tested; the regions below place qualitative
+published statements on sampler A's map. S, seals only, is the column with no duplicates ("almost all
+... unique" seals; Kenoyer & Meadow 2010). That statement is about seals as objects, not
+necessarily seal texts. Each seal text was repeated whenever the seal was pressed into clay, but
+such sealings rarely survive; the main surviving group is 93 from Lothal (Frenez & Tosi 2005, via
+Kenoyer & Meadow 2010, p. 7). T, tablets only, is the columns with duplicates 0.4-0.5, at
+or above the pooled M77 rate of 0.354, a derived lower bound. Both span inventories 400-800 (Table 20).
+
+*Table 20. Predicted regions, `candidates` tier.*
+
+| Region | Primary, all corpora | Revised rule (post hoc) | Upper bound, with oracle sound correspondences |
+|---|---|---|---|
+| S, seals only | 2.8-7.0% | 6.5-24.4% | 3.5-14.5% |
+| T, tablets only | 0.6-3.0% | 2.5-11.7% | 0.4-4.9% |
+
+S beats T at every inventory, under both rules. Because sealings duplicate seal texts, S is a best
+case for seal material: a corpus that includes surviving sealings would sit to the right of S, and
+the predicted seals-only advantage would shrink. The strict panel (7 combinations valid in every
+cell) is less clear-cut: S leads only at 400, 500 and 800 signs, most at 400 (4.3% against 0.6%),
+and is within 0.4 points of T at 600 and 700. Under the frozen rule the seals-only advantage is
+concentrated at small inventories. Without a related language every region stays at or below 6.3%;
+the upper bound is 7.1%. A single-period corpus would use fewer signs than the pooled 400-450
+(Kenoyer 2020b, p. 249), below anything we can build, so the map cannot place it. Every subset also
+holds fewer than 2,906 texts.
+
 ## 5. Limitations
 
 1. **Allograph merging.** Inventory rises only through allographs, which no tested method merges.
 2. **Sister language.** The sister keeps word order and morphology, shares source text with the
    hidden corpus (verbatim overlap 30-56% by language, corrected sister) and comes with oracle sound
    correspondences. Its distance is a free parameter. Sister tiers are optimistic: real relatives
-   score below the sister in every syllabic, logo-syllabic and alphabetic cell (Section 4.11).
+   score below the sister in every syllabic, logo-syllabic and alphabetic cell (Section 4.9).
 3. **Oracle script type and unit level in Task D.** Real decipherers are not told the script type.
 4. **Positive controls are partial.** The frozen EM matches the best published cipher accuracy. Rao et
    al.'s estimator, implemented post hoc, reproduces their values within about 0.1, including the
@@ -820,7 +870,7 @@ scored below Estonian's constant-answer floor. Kannada again did not help, and n
 8. **Text-beginner calibration.** Most corpora miss this target (32-37% meet it, corrected-sister
    runs), and sampler B did not fix it.
 9. **Median length is derived, not published.** The target of 4 comes from Yadav et al. 2010, Fig. 2,
-   which is not like-for-like with our corpora (Table 1), and was originally unsourced. It also sets the spread of generated lengths, through
+   which is not like-for-like with our corpora (Table 2), and was originally unsourced. It also sets the spread of generated lengths, through
    sigma = (ln 17 - ln 4) / z. Dropping it from the calibration objective would change nothing, since
    every corpus meets it and only unmet targets count; dropping it from the sampler would need another
    assumption for the spread, with effects unknown without rerunning.
@@ -841,7 +891,7 @@ scored below Estonian's constant-answer floor. Kannada again did not help, and n
 19. **Old Tamil text not pinned.** The Project Madurai files behind Old Tamil were not checksummed
     when fetched (3 Oct) and have since changed upstream. A rerun of the v2 final run on the November text
     (17-18 Nov) reproduced every value that does not use Old Tamil exactly (0 of 340,867 differ), and
-    each of the nine readings was met or not met as in Section 4.11. The Old Tamil effect sizes moved,
+    each of the nine readings was met or not met as in Section 4.9. The Old Tamil effect sizes moved,
     however: Kannada's help on alphabetic scripts fell from +23.9 to +10.5 points (10 of 12 corpora),
     and Malayalam on syllabic scripts sat exactly at the help threshold (+5.1 points, 9 of 12). Effect
     sizes involving Old Tamil therefore depend on the version of the text and are approximate.
@@ -922,14 +972,14 @@ taken before any result are marked "pre-results". Dates are 2026, UTC.
 | 24 | 5 Oct | Sensitivity sweep aggregated with before-cognate scores. Seals-only and tablets-only regions defined as duplicates 0.0 and 0.4-0.5 at all inventories, for both sweeps; an earlier tablets-only range (1.4-4.9%) had used the 0.4 column only | Post-results | this revision |
 | 25 | 5 Oct | Nair (2026) availability checked: on request only, no public repository or licence | - | this revision |
 | 26 | 8 Oct | Sproat's attested non-linguistic corpora added, with the author's permission, as a held-out control family for Tasks A and B: frozen methods, rules fit on existing Indus-point runs, no retraining. Indus bar seals excluded; Pictish reported separately. Non-linguistic systems no longer described as random; scope sentence extended to whether the script records a language at all | Post-results | 2401ca1, this revision |
-| 27 | 8 Oct | After expert comment: scope narrowed to automated methods that compare a script with known languages (Section 1, limitation 18); seals-only prediction weakened because sealings duplicate seal texts (Section 4.5); ICIT corpus size added as an unpublished reference point, not a target (Section 3.3) | Post-results | this revision |
+| 27 | 8 Oct | After expert comment: scope narrowed to automated methods that compare a script with known languages (Section 1, limitation 18); seals-only prediction weakened because sealings duplicate seal texts (Section 4.11); ICIT corpus size added as an unpublished reference point, not a target (Section 3.3) | Post-results | this revision |
 | 28 | 8 Oct | After the authors' supplement was pointed out: Rao et al.'s (2009) estimator implemented from it (modified Kneser-Ney bigrams, relative to a uniformly random sequence over the same number of tokens) as a separate post-hoc analysis; the entropy positive control and headline 1 re-run with it (Indus point, both calibration regimes, both seed sets, Sproat's corpora). Our statistic renamed "plug-in conditional-to-unigram entropy ratio" throughout; Rao's Indus dataset added as a reference point. Methods unchanged; headline 1 reworded after review | Post-results | this revision |
 | 29 | 11-27 Oct | v2: real related languages (Italian, Malayalam, Kannada, Estonian) on development seeds 0-5, pre-registration entries 4-10 | Pre-registered, several analyses post hoc | v2 branch |
 | 30 | 27-31 Oct | Entry 11 (syllable cutter; reachable ceiling) and entry 12 (readings for seeds 6-11) frozen at `frozen-v2.1`; final run on 240 fresh corpora; one of nine readings not met | Pre-registered | c5ad0ad, c5b071e |
 | 31 | 31 Oct | Entry 13: the earlier cutter on the final-run corpora, explaining the failed reading | Post-results | 2217fb8 |
 | 32 | 17-18 Nov | Rerun of the v2 final run and C4 on `frozen-v2.1` (reproducibility check): non-Tamil values identical; Old Tamil text had changed upstream, same verdicts, smaller Kannada effect (limitation 19) | Post-results | 132ad0f |
 | 33 | 18 Nov | Entry 14: prospective test of the entry-13 explanation on fresh seeds 12-17 (48 corpora); X1 not met (1 of 3 cells helped again), X2 and X3 met | Pre-registered (declared after entry 13, before its own run) | 12b4adf, 58e5324 |
-| 34 | 28 Nov | Revision after R. Sproat's comments on the draft: the two questions (language detection; decipherability) separated in the abstract, introduction and conclusion; Section 3.2 expanded with the construction steps and real generated examples (Table 1b); the kamon control described, cited (Sproat 2026) and its result stated; "write five languages" reworded. No number changed; the kamon result was already in the run reports | Post-results (presentation only) | this revision |
+| 34 | 28 Nov | Revision after R. Sproat's comments on the draft, and a full audit that followed: the two questions (language detection; decipherability) separated in the abstract, introduction and conclusion, and Section 4 reordered into Part A (Question 1) and Part B (Question 2), with the positive controls moved to Section 3.10 and tables renumbered; Section 3.2 expanded with the construction steps and real generated examples (Table 1); a methods table by question (Table 4); the kamon control described, cited (Sproat 2026) and its result stated; the pre-registered Ugaritic-Hebrew check (plan b05772d and run 7fc7187, both 9 Oct; previously only in a project report) added as Section 4.10, its failed criterion first; missing data sources and licences added (Dante, Brown Corpus, three Wikisource texts, EUPT, Open Scriptures Hebrew Bible); "four of six" attested systems corrected to three in every regime; the target-attainment shares (Section 3.8) recomputed from the frozen generator and given a source report. No result changed | Post-results (presentation; one statement corrected) | this revision |
 
 ---
 
@@ -966,6 +1016,10 @@ Chen, S. F., & Goodman, J. (1998). Harvard University Computer Science Technical
 
 Farmer, S., Sproat, R., & Witzel, M. (2004). The collapse of the Indus-script thesis: The myth of a
 literate Harappan civilization. *Electronic Journal of Vedic Studies*, 11(2) [pp. 19-57, not verified].
+
+Francis, W. N., & Kučera, H. (1964). *A Standard Corpus of Present-Day Edited American English, for
+use with Digital Computers* (the Brown Corpus). Providence, RI: Department of Linguistics, Brown
+University. Revised 1971; revised and amplified 1979. Read via the NLTK data package README.
 
 Frenez, D., & Tosi, M. (2005). The Lothal sealings: Records from an Indus civilization town at the
 eastern end of the maritime trade circuits across the Arabian Sea. In M. Perna (Ed.), *Studi in Onore
@@ -1005,6 +1059,9 @@ Linguistics* (pp. 3146-3155).
 Mahadevan, I. (1977). *The Indus Script: Texts, Concordance and Tables* (Memoirs of the Archaeological
 Survey of India 77). New Delhi: Archaeological Survey of India. (not read; figures read via Yadav
 et al. 2010 and Rao 2018)
+
+Merlo, P. (n.d.). Ugaritic. In *Mnamon: Ancient Writing Systems in the Mediterranean*. Scuola Normale
+Superiore. doi:10.25429/sns.it/lettere/mnamon000 (read 9 October 2026).
 
 Nair, A. (2026). How non-linguistic is the Indus sign system? A synthetic-baseline scorecard.
 arXiv:2604.17828 (preprint, not peer reviewed).
@@ -1065,7 +1122,15 @@ Statistical analysis of the Indus script using n-grams. *PLoS ONE*. arXiv:0901.3
 https://cdli.earth (reused under CDLI terms: academic reuse with citation). Digital Corpus of Sanskrit,
 O. Hellwig, https://github.com/OliverHellwig/sanskrit (CC BY 4.0). Project Madurai,
 https://www.projectmadurai.org. Project Gutenberg, https://www.gutenberg.org (texts 218, 229, 231,
-1228, 1342, 2701, 7000). Non-linguistic symbol corpora, R. Sproat,
+1000, 1228, 1342, 2701, 7000). Brown Corpus (Francis & Kučera 1964), NLTK data package. Estonian,
+Malayalam and Kannada Wikisource (CC BY-SA 4.0), revisions current on 15 October 2026: F. R.
+Kreutzwald, *Kalevipoeg*, cantos I-XX; Ezhuthachan, *Adhyatma Ramayanam Kilippattu*;
+Kumaravyasa, *Karnata Bharata Kathamanjari*. EUPT, Edition des ugaritischen poetischen Textkorpus,
+https://eupt.uni-goettingen.de, Draft 3.2 (2025-07-18), KTU 1.14-1.16 (CC BY-SA 4.0). Westminster
+Leningrad Codex 4.20 (public domain) via the Open Scriptures Hebrew Bible (CC BY 4.0): original work of
+the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb. Ugaritic-Hebrew
+letter correspondences: Wikipedia, "Ugaritic alphabet", letters table (CC BY-SA 4.0; read 9 October
+2026). Non-linguistic symbol corpora, R. Sproat,
 https://richardsproat.com/data/non-linguistic-symbols (used with the author's permission). Kamon dataset, Sakana AI,
 https://huggingface.co/datasets/SakanaAI/Kamon, synthetic examples (CC BY-SA 4.0; Sproat 2026).
 
