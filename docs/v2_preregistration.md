@@ -709,3 +709,9 @@ at about 8-9 hours. The order of P5 is changed so that the plausible-box cells (
 0.2-0.4, inventory 400-700; 720 corpora) run first and the rest of the grid after them. The grid,
 the reading and every other part are unchanged; the box reading is reported as soon as the box is
 complete.
+
+**Entry 15, amendment 2 (2026-11-28, before P5 started and before any P5 corpus existed).** Measured
+throughput on P3a (101 corpora in about 2 hours with four workers) puts the full P5 grid at about 20
+hours. P5 is reduced to the plausible box (duplicate rate 0.2-0.4 by inventory 400-700: 720 corpora,
+about 8 hours), which is all its declared reading uses. The cells outside the box are not run; that
+is a reduction in scope, recorded here, not a result.

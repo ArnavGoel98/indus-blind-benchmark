@@ -121,7 +121,7 @@ def jobs_for(part: str) -> list:
               for inv in prof["inventory_grid"]]
         (d0, d1), (i0, i1) = prof["plausible_box"]["dup"], prof["plausible_box"]["inventory"]
         in_box = lambda j: d0 <= j[3] <= d1 and i0 <= j[4] <= i1  # noqa: E731
-        return [j for j in js if in_box(j)] + [j for j in js if not in_box(j)]   # amendment 1: box first
+        return [j for j in js if in_box(j)]   # amendment 2: the plausible box only (the reading uses only the box)
     raise SystemExit(f"unknown part {part}")
 
 
