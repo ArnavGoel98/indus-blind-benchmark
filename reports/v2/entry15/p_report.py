@@ -287,48 +287,103 @@ def p3(a, b):
 
 
 def p4(recs):
+    bc = lambda r: r["CD"][ORIG]["token_acc_before_cognate"] if r["CD"][ORIG].get("token_acc_before_cognate") is not None \
+        else r["CD"][ORIG]["token_acc"]  # noqa: E731
+    gap = max(abs(r["CD"][ORIG]["token_acc"] - bc(r)) for r in recs)
     L = ["# Entry 15, P4 (post hoc): a zero-distance sister as a positive control", "",
-         "Sampler A, original split, seeds 0-2, Indus point, the sister built from the other half of the same source "
-         "with no sound change and no word replacement, as the only reference. Original rule; scores after the cognate "
-         "step equal those before it here.", "", "| Script type | Calibrated writing system | No homophony, polyvalence or allographs | Floor (calibrated) |",
-         "|---|---|---|---|"]
+         "Sampler A, original split, seeds 0-2, Indus point. The only reference is the sister built from the other half of "
+         "the same source with no sound change and no word replacement. Original rule, primary score (before the cognate "
+         f"step; the largest difference from the score after it is {100 * gap:.2f} points). The original split lets "
+         "identical clauses sit in both halves, so this control is generous. Old Tamil corpora are new draws.", "",
+         "| Script type | Calibrated: mean | Calibrated: corpora >= 50% | No homophony, polyvalence or allographs: mean | "
+         "Same: corpora >= 50% | Floor (calibrated) |", "|---|---|---|---|---|---|"]
+    below = []
     for s in SCRIPTS:
-        v = {var: [r["CD"][ORIG]["token_acc"] for r in recs if r["script_type"] == s and r["variant"] == var] for var in ("calibrated", "plain")}
+        v = {var: [bc(r) for r in recs if r["script_type"] == s and r["variant"] == var] for var in ("calibrated", "plain")}
         fl = [r["floor"] for r in recs if r["script_type"] == s and r["variant"] == "calibrated"]
-        L.append(f"| {s} | {pct(mean(v['calibrated']))} | {pct(mean(v['plain']))} | {pct(mean(fl))} |")
-    L += ["", "Per language, calibrated: " + "; ".join(
-        f"{l} {pct(mean([r['CD'][ORIG]['token_acc'] for r in recs if r['source'] == l and r['variant'] == 'calibrated']))}"
-        for l in LANGS) + " (Old Tamil a new draw)."]
+        if mean(v["plain"]) < 0.5:
+            below.append(s)
+        L.append(f"| {s} | {pct(mean(v['calibrated']))} | {sum(x >= 0.5 for x in v['calibrated'])} of {len(v['calibrated'])} | "
+                 f"{pct(mean(v['plain']))} | {sum(x >= 0.5 for x in v['plain'])} of {len(v['plain'])} | {pct(mean(fl))} |")
+    L += ["", "| Variant | " + " | ".join("Old Tamil (new draws)" if l == "tamil" else l.capitalize() for l in LANGS) + " |",
+          "|---|" + "---|" * len(LANGS)]
+    for var in ("calibrated", "plain"):
+        L.append(f"| {var} | " + " | ".join(pct(mean([bc(r) for r in recs if r["source"] == l and r["variant"] == var]))
+                                             for l in LANGS) + " |")
+    L += ["", "**Declared reading** (mean primary recovery by script type, variant without homophony, polyvalence or "
+          "allographs, below 50%): " + (", ".join(below) if below else "no script type") + "."]
     (OUT / "p4.md").write_text("\n".join(L) + "\n")
 
 
+A_B_CONTRAST = {"seeds 0-2": 12.9 - 2.4, "seeds 3-5": 9.4 - 2.7}   # draft Table 17, primary, points
+
+
 def p5(recs):
-    from ibdb import config
-    prof = config.experiment()["profiles"]["sensitivity_sister_v2"]
-    (d0, d1), (i0, i1) = prof["plausible_box"]["dup"], prof["plausible_box"]["inventory"]
-    ok = [r for r in recs if r.get("status") in ("ok", "tolerance_miss") and "candidates" in r.get("CD", {})]
-    box = defaultdict(list)
-    allc = defaultdict(list)
-    for r in ok:
-        j = r["job"]
-        v = r["CD"]["candidates"][ORIG]
-        val = v.get("token_acc_before_cognate", v["token_acc"])
-        allc[(j["dup"], j["inventory"])].append(val)
-        if d0 <= j["dup"] <= d1 and i0 <= j["inventory"] <= i1:
-            box[(j["dup"], j["inventory"])].append(val)
-    L = ["# Entry 15, P5 (post hoc): sensitivity sweep, sampler B, corrected split", "",
-         f"{len(ok)} valid corpora of {len(recs)} (cells whose inventory target was reachable). `candidates`, primary.", "",
-         "| Duplicate rate \\ inventory | " + " | ".join(str(i) for i in prof["inventory_grid"]) + " |",
-         "|---|" + "---|" * len(prof["inventory_grid"])]
-    for d in prof["dup_grid"]:
-        L.append(f"| {d} | " + " | ".join(pct(mean(allc[(float(d), int(i))])) if allc[(float(d), int(i))] else "-"
-                                          for i in prof["inventory_grid"]) + " |")
-    means = {k: mean(v) for k, v in box.items() if v}
-    if means:
-        L += ["", f"Inside the plausible box: cell means {pct(min(means.values()))} to {pct(max(means.values()))} "
-              f"(spread {100 * (max(means.values()) - min(means.values())):.1f} points; all language-script combinations "
-              "that reached each cell, not a fixed panel)."]
+    """Sampler B's box, read by the frozen ibdb.sensitivity.aggregate (the function behind Table 18), beside sampler A's
+    archived aggregate of the same profile (reports/sensitivity/aggregate.json)."""
+    from ibdb import sensitivity as S
+    name = "sensitivity_sister_v2"
+    orig = S.load_records
+    S.load_records = lambda n="sensitivity": [dict(r) for r in recs]     # aggregate() marks status on its copies
+    try:
+        B = S.aggregate(name, before_cognate=True)
+    finally:
+        S.load_records = orig
+    A = json.loads((ROOT / "reports/sensitivity/aggregate.json").read_text())
+    assert A["profile"] == name and A["before_cognate"] is True
+    ok = [r for r in recs if r["status"] == "ok" and S.valid(r)]
+    a_combos = {tuple(c) for c in A["box_combos"]}
+    b_combos = {tuple(c) for c in B["box_combos"]}
+    box_cells = [(c["dup"], c["inventory"]) for c in A["panels"]["box"]]
+
+    def rng_cells(cells, key):
+        v = [c[key]["mean"] for c in cells if c.get("n") and key in c]
+        return (min(v), max(v)) if v else (float("nan"), float("nan"))
+
+    def on_combos(key, combos):
+        t, m = key.split(":")
+        v = []
+        for d, i in box_cells:
+            xs = [S._acc(r["CD"][t][m], True) for r in ok if (r["job"]["source"], r["job"]["script_type"]) in combos
+                  and r["job"]["dup"] == d and r["job"]["inventory"] == i]
+            v.append(mean(xs) if xs else float("nan"))
+        return min(v), max(v)
+    missing = sorted(c for c in a_combos if c not in b_combos)
+    L = ["# Entry 15, P5 (post hoc): the plausible box with sampler B (corrected split)", "",
+         f"{len(recs)} corpora (box only, amendment 2); status {B['status_counts']}; valid for the map (frozen "
+         f"`sensitivity.valid`): {len(ok)}. Box panel (combinations valid in all {len(box_cells)} box cells): sampler B "
+         f"{len(b_combos)}, sampler A {len(a_combos)}; A's combinations not in B's panel: "
+         f"{', '.join('/'.join(c) for c in missing) or 'none'}. Primary score (before the cognate step).", "",
+         "| Tier, rule | Quantity | Sampler A (archived) | Sampler B | Sampler B on A's combinations (where valid) |",
+         "|---|---|---|---|---|"]
+    res = {}
+    for key, lab in (("candidates:" + ORIG, "`candidates`, original"), ("candidates:" + REV, "`candidates`, revised"),
+                     ("none:" + ORIG, "`none`, original"), ("none:" + REV, "`none`, revised")):
+        ra, rb = rng_cells(A["panels"]["box"], key), rng_cells(B["panels"]["box"], key)
+        rc = on_combos(key, a_combos)
+        sa, sb = A["box_spread"].get(key, {}), B["box_spread"].get(key, {})
+        res[key] = {"A": ra, "B": rb, "B_on_A": rc}
+        L.append(f"| {lab} | range of box-panel cell means | {pct(ra[0])}-{pct(ra[1])} ({100 * (ra[1] - ra[0]):.1f} points) | "
+                 f"{pct(rb[0])}-{pct(rb[1])} ({100 * (rb[1] - rb[0]):.1f} points) | {pct(rc[0])}-{pct(rc[1])} "
+                 f"({100 * (rc[1] - rc[0]):.1f} points) |")
+        if sa and sb:
+            ma, mb = max(r["spread"] for r in sa["rows"]), max(r["spread"] for r in sb["rows"])
+            L.append(f"| {lab} | within one combination: median / largest spread; combinations >= 10 points | "
+                     f"{100 * sa['median_spread']:.1f} / {100 * ma:.1f}; {round(sa['share_spread_ge_10pts'] * sa['n_combos'])} of {sa['n_combos']} | "
+                     f"{100 * sb['median_spread']:.1f} / {100 * mb:.1f}; {round(sb['share_spread_ge_10pts'] * sb['n_combos'])} of {sb['n_combos']} | - |")
+    sp = 100 * (res["candidates:" + ORIG]["B"][1] - res["candidates:" + ORIG]["B"][0])
+    L += ["", "**Declared reading.** Sampler B's spread of box-panel cell means (`candidates`, original rule, primary): "
+          f"{sp:.1f} points, against sampler A's {100 * (res['candidates:' + ORIG]['A'][1] - res['candidates:' + ORIG]['A'][0]):.1f}. "
+          "The A-B contrast at the Indus point in the draft (Table 17, primary) is "
+          + " and ".join(f"{v:.1f} points ({k})" for k, v in A_B_CONTRAST.items())
+          + "; the declared threshold is the contrast, \"about 10 points\". B's spread "
+          + ("exceeds 10 points: duplicate rate and inventory matter at least as much as the sampler for B, and the "
+             "draft's statement must change." if sp > 10 else
+             "does not exceed 10 points: the draft's statement stands for B.")
+          + f" (Against the smaller contrast, {min(A_B_CONTRAST.values()):.1f} points, it "
+          + ("also exceeds it" if sp > min(A_B_CONTRAST.values()) else "does not exceed it either") + "; information only.)"]
     (OUT / "p5.md").write_text("\n".join(L) + "\n")
+    return res
 
 
 def main() -> None:
