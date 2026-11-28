@@ -286,6 +286,118 @@
     "sumerian": 0.15182885367318213,
     "latin": 0.12792506143377594,
     "finnish": 0.10851840131064548
+   },
+   "A 0-2 corrected candidates original primary": {
+    "sanskrit": 0.027695084556314406,
+    "tamil": 0.025382807508605828,
+    "sumerian": 0.049973508959484984,
+    "latin": 0.0026330752133817375,
+    "finnish": 0.0144985566084196
+   },
+   "A 3-5 corrected candidates original primary": {
+    "sanskrit": 0.0368547756580048,
+    "tamil": 0.012653236030561387,
+    "sumerian": 0.04621055369995578,
+    "latin": 0.00040663249691598734,
+    "finnish": 0.02304206044430628
+   },
+   "B 0-2 corrected candidates original primary": {
+    "sanskrit": 0.20178706753944323,
+    "tamil": 0.03348442670098739,
+    "sumerian": 0.13732394461624722,
+    "latin": 0.12537232709031004,
+    "finnish": 0.03575575878985099
+   },
+   "B 3-5 corrected candidates original primary": {
+    "sanskrit": 0.16191820432631307,
+    "tamil": 0.09647581424757168,
+    "sumerian": 0.1301797141100983,
+    "latin": 0.11662648629517508,
+    "finnish": 0.020657341291178844
+   },
+   "A 0-2 corrected candidates revised primary": {
+    "sanskrit": 0.14346037693830513,
+    "tamil": 0.062333361515083945,
+    "sumerian": 0.01482445773941792,
+    "latin": 0.11316257824179397,
+    "finnish": 0.16299763230852285
+   },
+   "A 3-5 corrected candidates revised primary": {
+    "sanskrit": 0.08888466339254021,
+    "tamil": 0.06363026774673601,
+    "sumerian": 0.01299396064091829,
+    "latin": 0.12326280434351744,
+    "finnish": 0.13226615504708536
+   },
+   "B 0-2 corrected candidates revised primary": {
+    "sanskrit": 0.20428528833830872,
+    "tamil": 0.2219624510787608,
+    "sumerian": 0.028645352242915163,
+    "latin": 0.32795567744964155,
+    "finnish": 0.42613329986401
+   },
+   "B 3-5 corrected candidates revised primary": {
+    "sanskrit": 0.17148169871110228,
+    "tamil": 0.24140654496986028,
+    "sumerian": 0.02480309591361886,
+    "latin": 0.29758672434751543,
+    "finnish": 0.39292547364597924
+   },
+   "A 0-2 corrected candidates original oracle": {
+    "sanskrit": 0.027695084556314406,
+    "tamil": 0.025382807508605828,
+    "sumerian": 0.06839645893825408,
+    "latin": 0.0026330752133817375,
+    "finnish": 0.0144985566084196
+   },
+   "A 3-5 corrected candidates original oracle": {
+    "sanskrit": 0.0368547756580048,
+    "tamil": 0.012653236030561387,
+    "sumerian": 0.050215411801748516,
+    "latin": 0.00040663249691598734,
+    "finnish": 0.02304206044430628
+   },
+   "B 0-2 corrected candidates original oracle": {
+    "sanskrit": 0.2693541157647556,
+    "tamil": 0.03348442670098739,
+    "sumerian": 0.17208576280951862,
+    "latin": 0.2064957013530865,
+    "finnish": 0.03575575878985099
+   },
+   "B 3-5 corrected candidates original oracle": {
+    "sanskrit": 0.26934591330794705,
+    "tamil": 0.1722250946732332,
+    "sumerian": 0.15259568524873562,
+    "latin": 0.2021744792498943,
+    "finnish": 0.020657341291178844
+   },
+   "A 0-2 corrected related original primary": {
+    "sanskrit": 0.26766898613753815,
+    "tamil": 0.11565502974105173,
+    "sumerian": 0.049973508959484984,
+    "latin": 0.09954361583540607,
+    "finnish": 0.23937671357993096
+   },
+   "A 3-5 corrected related original primary": {
+    "sanskrit": 0.22269878195134893,
+    "tamil": 0.13431356121370655,
+    "sumerian": 0.04621055369995578,
+    "latin": 0.12178894186958485,
+    "finnish": 0.2386087166846542
+   },
+   "B 0-2 corrected related original primary": {
+    "sanskrit": 0.3137133522505458,
+    "tamil": 0.2860366980687923,
+    "sumerian": 0.13732394461624722,
+    "latin": 0.32416103058696033,
+    "finnish": 0.4254250177435163
+   },
+   "B 3-5 corrected related original primary": {
+    "sanskrit": 0.28109190940323103,
+    "tamil": 0.34985528479349687,
+    "sumerian": 0.1301797141100983,
+    "latin": 0.2943885423126702,
+    "finnish": 0.38874899600817314
    }
   },
   "floor": {
@@ -336,7 +448,238 @@
     0.12849265037497506,
     6,
     15
+   ],
+   "corrected A candidates logographic": [
+    0.008446578549119227,
+    0.13664755494387595,
+    0,
+    30
+   ],
+   "corrected A candidates syllabic": [
+    0.005761839746658195,
+    0.10857166478680554,
+    0,
+    30
+   ],
+   "corrected A candidates logosyllabic": [
+    0.007188366868887463,
+    0.11422213582880496,
+    0,
+    30
+   ],
+   "corrected A candidates alphabetic": [
+    0.07434333130571542,
+    0.14522453185523032,
+    7,
+    30
+   ],
+   "corrected B candidates logographic": [
+    0.0020984981721919515,
+    0.13653137259959472,
+    0,
+    30
+   ],
+   "corrected B candidates syllabic": [
+    0.19603198686461096,
+    0.06929432078790997,
+    11,
+    30
+   ],
+   "corrected B candidates logosyllabic": [
+    0.02455096644351163,
+    0.06027496004815774,
+    3,
+    30
+   ],
+   "corrected B candidates alphabetic": [
+    0.2011509825225558,
+    0.12802115289216953,
+    22,
+    30
+   ],
+   "corrected A related logographic": [
+    0.009600259355833142,
+    0.13664755494387595,
+    0,
+    30
+   ],
+   "corrected A related syllabic": [
+    0.18274294331504565,
+    0.10857166478680554,
+    17,
+    30
+   ],
+   "corrected A related logosyllabic": [
+    0.032205116475441144,
+    0.11422213582880496,
+    0,
+    30
+   ],
+   "corrected A related alphabetic": [
+    0.38978704472274495,
+    0.14522453185523032,
+    24,
+    30
+   ],
+   "corrected B related logographic": [
+    0.002469895433544077,
+    0.13653137259959472,
+    0,
+    30
+   ],
+   "corrected B related syllabic": [
+    0.42537438068339994,
+    0.06929432078790997,
+    24,
+    30
+   ],
+   "corrected B related logosyllabic": [
+    0.19615065900652812,
+    0.06027496004815774,
+    19,
+    30
+   ],
+   "corrected B related alphabetic": [
+    0.5483748608340204,
+    0.12802115289216953,
+    30,
+    30
    ]
+  },
+  "decomposition": {
+   "A 0-2 knight2006_em_original": [
+    12,
+    60,
+    0.049973508959484984,
+    0.017552380971680392
+   ],
+   "A 0-2 knight2006_em": [
+    24,
+    60,
+    0.19006388568134822,
+    0.03888354512680912
+   ],
+   "A 3-5 knight2006_em_original": [
+    12,
+    60,
+    0.04621055369995578,
+    0.018239176157447114
+   ],
+   "A 3-5 knight2006_em": [
+    19,
+    60,
+    0.18326111582420979,
+    0.038304707643648336
+   ],
+   "B 0-2 knight2006_em_original": [
+    17,
+    60,
+    0.2595493714590186,
+    0.046333557721831405
+   ],
+   "B 0-2 knight2006_em": [
+    33,
+    60,
+    0.409169091449115,
+    0.03722980777269781
+   ],
+   "B 3-5 knight2006_em_original": [
+    19,
+    60,
+    0.24978108803577062,
+    0.03815731830644881
+   ],
+   "B 3-5 knight2006_em": [
+    32,
+    60,
+    0.3880791432086373,
+    0.039996781013590006
+   ]
+  },
+  "references_by_language": {
+   "A knight2006_em_original sanskrit": {
+    "sumerian": 24
+   },
+   "A knight2006_em_original tamil": {
+    "sumerian": 24
+   },
+   "A knight2006_em_original sumerian": {
+    "sumerian-sister": 24
+   },
+   "A knight2006_em_original latin": {
+    "sumerian": 24
+   },
+   "A knight2006_em_original finnish": {
+    "sumerian": 24
+   },
+   "A knight2006_em sanskrit": {
+    "finnish": 7,
+    "latin": 11,
+    "sanskrit-sister": 6
+   },
+   "A knight2006_em tamil": {
+    "latin": 11,
+    "finnish": 10,
+    "tamil-sister": 3
+   },
+   "A knight2006_em sumerian": {
+    "tamil": 3,
+    "finnish": 9,
+    "latin": 11,
+    "sanskrit": 1
+   },
+   "A knight2006_em latin": {
+    "latin-sister": 23,
+    "finnish": 1
+   },
+   "A knight2006_em finnish": {
+    "latin": 12,
+    "finnish-sister": 11,
+    "sanskrit": 1
+   },
+   "B knight2006_em_original sanskrit": {
+    "sumerian": 18,
+    "sanskrit-sister": 6
+   },
+   "B knight2006_em_original tamil": {
+    "sumerian": 22,
+    "tamil-sister": 2
+   },
+   "B knight2006_em_original sumerian": {
+    "sumerian-sister": 24
+   },
+   "B knight2006_em_original latin": {
+    "sumerian": 20,
+    "latin-sister": 4
+   },
+   "B knight2006_em_original finnish": {
+    "sumerian": 24
+   },
+   "B knight2006_em sanskrit": {
+    "finnish": 6,
+    "latin": 11,
+    "sanskrit-sister": 7
+   },
+   "B knight2006_em tamil": {
+    "latin": 8,
+    "tamil-sister": 13,
+    "finnish": 1,
+    "sanskrit": 2
+   },
+   "B knight2006_em sumerian": {
+    "finnish": 10,
+    "sumerian-sister": 2,
+    "latin": 10,
+    "sanskrit": 2
+   },
+   "B knight2006_em latin": {
+    "latin-sister": 21,
+    "finnish": 3
+   },
+   "B knight2006_em finnish": {
+    "finnish-sister": 22,
+    "tamil": 2
+   }
   }
  }
 }

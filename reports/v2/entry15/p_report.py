@@ -282,6 +282,24 @@ def p3(a, b):
                              f"{pct(mean(f(ch))) if ch else '-'} | {pct(mean(f(no))) if no else '-'} | {pct(mean(f(cs)))} |")
                     dec[f"{SAMPLER[gv]} {lab} {rule}"] = [len(ch), len(cs), mean(f(ch)), mean(f(no))]
         out["decomposition"] = dec
+        # Not declared in entry 15: added after reading the item-6 table, to show which corpora make up "sister chosen".
+        L += ["", "### References chosen, by hidden language (not declared in entry 15; added after reading item 6)", "",
+              "`candidates`, corrected split, seeds 0-5 (4 script types x 6 seeds = 24 corpora per row). Old Tamil corpora "
+              "are new draws.", "",
+              "| Sampler | Rule | Hidden | References chosen |", "|---|---|---|---|"]
+        refs_by = {}
+        for gv in ("v1", "v2"):
+            for rule in (ORIG, REV):
+                for l in LANGS:
+                    cs = [r for r in b if r["generator_version"] == gv and r["job"]["source"] == l and "candidates" in r["CD"]]
+                    refs = defaultdict(int)
+                    for r in cs:
+                        refs[r["CD"]["candidates"][rule]["reference"]] += 1
+                    refs_by[f"{SAMPLER[gv]} {rule} {l}"] = dict(refs)
+                    L.append(f"| {SAMPLER[gv]} | {RULE[rule]} | {'Old Tamil (new draws)' if l == 'tamil' else l.capitalize()} | "
+                             + ", ".join(f"{k} {n}" for k, n in sorted(refs.items(), key=lambda kv: (-kv[1], kv[0])))
+                             + f" (of {len(cs)}) |")
+        out["references_by_language"] = refs_by
     (OUT / "p3.md").write_text("\n".join(L) + "\n")
     return out
 
