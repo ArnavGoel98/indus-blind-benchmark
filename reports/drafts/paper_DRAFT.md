@@ -1,6 +1,6 @@
 # DRAFT (for review; not for deposit)
 
-**A Blind Benchmark of Decipherment Methods on Synthetic Scripts Calibrated to Indus Statistics**
+**Can Statistics Detect or Decipher an Indus-Sized Script? A Benchmark on Synthetic Corpora Matched to Indus Statistics**
 
 Arnav Goel, Woodstock School, Mussoorie, India
 
@@ -330,7 +330,9 @@ language than any attested relative of an undeciphered script is likely to be,**
 (Table 3).
 
 *Oracle sound correspondences.* The solver's frozen cognate step maps sister units to the hidden
-language with the true table. We score before this step and report its gain only in tables.
+language with the true table. Because the step belongs to the frozen method, the method itself
+contains an oracle. We score before this step and report its gain only in tables; "blind" in this
+paper means only that the answer keys are hidden from the solver and from challenge entrants.
 
 *Shared text.* The original sister split clauses between the halves by position, so a repeated
 clause could land in both. The corrected sister splits by a hash of clause content, so no clause
@@ -385,8 +387,12 @@ generation and analysis.
 EM needs a rule for choosing among reference languages. The **original rule**, written before the
 runs, selects by raw likelihood with learned emissions for a pooled rare-unit state. When it chose
 Sumerian for almost every corpus, we wrote a **revised rule**: uniform emissions for that state, and
-selection by bigram gain normalised by the reference's own mutual information. The original rule is
-primary throughout; the revised rule is post hoc.
+selection by bigram gain normalised by the reference's own mutual information. Both rules are in the
+frozen code. The original rule was made primary on 4 October, after the first results had been seen
+(Appendix A, row 12), so that choice is itself post hoc; it was made because the original rule was
+the one written before any run. It often picks the wrong reference: among candidate languages it
+chooses the sister in only 20-33% of corpora (Table 20), so scores in the `candidates` tier measure the
+choice of reference as much as recovery. Revised-rule scores are given beside it throughout.
 
 ### 3.8 Tasks and scoring
 
@@ -1156,6 +1162,24 @@ taken before any result are marked "pre-results". Dates are 2026, UTC.
 | 32 | 17-18 Nov | Rerun of the v2 final run and C4 on `frozen-v2.1` (reproducibility check): non-Tamil values identical; Old Tamil text had changed upstream, same verdicts, smaller Kannada effect (limitation 19) | Post-results | 132ad0f |
 | 33 | 18 Nov | Entry 14: prospective test of the entry-13 explanation on fresh seeds 12-17 (48 corpora); X1 not met (1 of 3 cells helped again), X2 and X3 met | Pre-registered (declared after entry 13, before its own run) | 12b4adf, 58e5324 |
 | 34 | 28 Nov | Revision after R. Sproat's comments on the draft, then an independent referee-style review of the whole draft and a check of each point against the repository. Structure: the two questions (language detection; decipherability) separated throughout; Section 4 in Part A and Part B; positive controls moved to 3.10; runs and terms tabulated (3.11); methods by question (Table 4); Section 4.9 rewritten for readers outside the project; tables renumbered. Added from existing reports: construction steps with real generated examples (Table 1); all five Task A methods and Task B by regime (Table 11); Task C and the frequency-rank baseline (Table 14); the kamon result; the pre-registered Ugaritic-Hebrew check (plan b05772d and run 7fc7187, both 9 Oct; failed criterion first; Section 4.10). Corrected statements: the conclusion's 4.8% (the `none` tier only, and a revised-rule figure; primary 3.3%); "four of six" attested systems inside the language range (three in every regime); Finding 1 limited to the full sign set; the claim that the published statistics cannot tell the samplers apart (they differ, Section 3.8); the EM positive control's reach; the asymmetry argument scoped to these methods; "seal-like clauses" (most windows are ordinary verse or prose); the log-normal's parameters; the solver is told the script type; the Rao normaliser (sign types); "upper bound" renamed "original sister". Added: data sources and licences, citations of Sproat (2026), Rao et al. (2010), Francis & Kučera (1964), Merlo (n.d.), completed entries. Target-attainment shares recomputed from the frozen generator with a committed source. No result changed | Post-results (presentation; several statements corrected) | this revision |
+| 35 | 28 Nov | Entry 15 declared before any of its analyses ran (post hoc in design): Rao et al.'s estimator after deduplication at their corpus size and by script type; the entropy rule's band and the rigid control; Task D rerun at the Indus point with per-corpus records (per-language means, constant-answer floor, sign-type accuracy, Indo-European pairs, choice of reference); a zero-distance sister as a positive control; the sensitivity sweep for sampler B. Results reported to the owner before any enters the paper | Post-results | 33bde92 |
+
+## Appendix B. Pre-registered tests
+
+Each test below was written down and committed before any of its corpora existed (or, for the
+Ugaritic check, before it ran). The full texts, with dates, are in `docs/v2_preregistration.md` and
+`docs/v2_ugaritic_plan.md`; the commits are in the repository. Post-hoc analyses are listed in
+Appendix A and labelled there. Table 25 lists the tests.
+
+*Table 25. Pre-registered tests, their declaring commits and outcomes.*
+
+| Test | Declared | Prediction | Outcome |
+|---|---|---|---|
+| Ugaritic with Hebrew (Section 4.10) | 9 Oct; plan b05772d, amendment 0081b77, both before the run | At least 50% of sign tokens, frozen EM (original rule), Hebrew alone, texts as written | Not met: 33.9% |
+| Real relatives, confirmatory run on seeds 6-11 (Section 4.9) | 27 Oct, c5ad0ad, before any seed 6-11 corpus; code frozen at `frozen-v2.1` | Nine predictions with thresholds (Table 23), formed on development seeds 0-5 | 8 of 9 met; the prediction of help in at most 1 of 8 syllabic and logo-syllabic cells not met (3 of 8) |
+| Old syllable cutter on the confirmatory corpora (Section 4.9) | 31 Oct, 748168b, before it ran; post hoc in design | Fixed reading rules for whether the change in help came from the cutter | The change attributed to the cutter |
+| Help on fresh seeds 12-17 (Section 4.9) | 18 Nov, 12b4adf, before any seed 12-17 corpus | At least 2 of the 3 cells that helped help again; neither Kannada cell helps; every cell below 15% | First not met (1 of 3); second and third met |
+| Analyses answering the referee-style review | 28 Nov, 33bde92, before any was run; post hoc in design | Descriptive analyses with fixed definitions (Appendix A, row 35) | Reported separately |
 
 ---
 
