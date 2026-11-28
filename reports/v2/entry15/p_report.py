@@ -330,6 +330,33 @@ def p4(recs):
                                              for l in LANGS) + " |")
     L += ["", "**Declared reading** (mean primary recovery by script type, variant without homophony, polyvalence or "
           "allographs, below 50%): " + (", ".join(below) if below else "no script type") + "."]
+    reach = {s: sum(bc(r) >= 0.5 for r in recs if r["script_type"] == s and r["variant"] == "plain") for s in below}
+    if any(reach.values()):
+        L += ["", "The reading is about the mean. Corpora of these types that still reach 50% in that variant: "
+              + ", ".join(f"{s} {k} of 15" for s, k in reach.items()) + "."]
+    # Not declared in entry 15: added after reading the declared table.
+    L += ["", "## Not declared in entry 15 (added after reading the declared table)", "",
+          "Original rule, primary, by script type: corpora above their own constant-answer floor (token share of the most "
+          "frequent unit value), beside the revised rule and the frequency-rank baseline (means; one reference, so the two "
+          "rules differ only in the pooled rare-unit state, not in selection).", "",
+          "| Variant | Script type | Original rule | Above floor | Floor | Revised rule | Frequency-rank baseline |",
+          "|---|---|---|---|---|---|---|"]
+    rv = lambda r, m: r["CD"][m]["token_acc_before_cognate"] if r["CD"][m].get("token_acc_before_cognate") is not None \
+        else r["CD"][m]["token_acc"]  # noqa: E731
+    for var in ("calibrated", "plain"):
+        for s in SCRIPTS:
+            cs = [r for r in recs if r["script_type"] == s and r["variant"] == var]
+            L.append(f"| {var} | {s} | {pct(mean([bc(r) for r in cs]))} | {sum(bc(r) > r['floor'] for r in cs)} of {len(cs)} | "
+                     f"{pct(mean([r['floor'] for r in cs]))} | {pct(mean([rv(r, REV) for r in cs]))} | "
+                     f"{pct(mean([rv(r, 'baseline_frequency_rank') for r in cs]))} |")
+    L += ["", "Original rule, primary, by language and script type (mean of 3 seeds; floor in brackets):", "",
+          "| Variant | Script type | " + " | ".join("Old Tamil (new draws)" if l == "tamil" else l.capitalize() for l in LANGS)
+          + " |", "|---|---|" + "---|" * len(LANGS)]
+    for var in ("calibrated", "plain"):
+        for s in SCRIPTS:
+            cell = lambda l: [r for r in recs if r["script_type"] == s and r["variant"] == var and r["source"] == l]  # noqa: E731
+            L.append(f"| {var} | {s} | " + " | ".join(f"{pct(mean([bc(r) for r in cell(l)]))} [{pct(mean([r['floor'] for r in cell(l)]))}]"
+                                                    for l in LANGS) + " |")
     (OUT / "p4.md").write_text("\n".join(L) + "\n")
 
 
