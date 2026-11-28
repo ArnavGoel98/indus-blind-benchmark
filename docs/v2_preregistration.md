@@ -637,3 +637,68 @@ changes the entry-12 readings, and H3 stays "not met" whatever this entry shows.
 `runs/results/v2_e14/records.jsonl` and `reports/v2/extension/entry14.{md,json}`. Reported to the owner
 failures first, before anything enters the paper. A pipeline check on development seed 90 (sampler A,
 1 restart; `--dev`) was run before this entry; its numbers are not results and are not reported.
+
+## 15. POST HOC: analyses answering the referee-style review of the paper draft
+
+Declared 2026-11-28, on the project owner's instruction ("do everything"), after an internal
+referee-style review (`docs/paper_review_response_2026-11-28.md`) and before any of these analyses
+is run. **Post hoc in motivation and design**; every result is labelled post hoc and reported to the
+owner before anything enters the paper. Code is `frozen-v2.1`, unchanged (the guard must pass);
+drivers live in `reports/v2/entry15/` and only choose corpora and settings.
+
+**Exactness and Old Tamil.** The original v1 run records are not in this environment, but the
+per-corpus values archived in `reports/rao_kn/records.jsonl` are. Before any new number is read,
+every regenerated non-Tamil language corpus and every built control must reproduce its archived
+plug-in ratio (frozen `rao2009_entropy` score) and Rao relative entropy exactly. Old Tamil corpora
+come from the 2026-11-17 text (the 2026-10-03 text is lost) and are new draws; every table marks or
+separates them. The controls' calibrations are recreated first (`calibrate_all`, regime `full`,
+sampler A) and checked against `reports/calibration_report.md`; the adversarial control's target
+depends on all language corpora, Old Tamil included, so it may not reproduce and is flagged if not.
+
+**P1 (item 12). Rao et al.'s estimator at their corpus size and by script type.** Corpora: the main
+run's Indus-point corpora (sampler A, original split, regime `full`, seeds 0-2: 60 language corpora,
+9 synthetic structured systems, 6 statistical baselines) and Sproat's systems. (a) Deduplicate each
+corpus (drop repeated texts), then draw 1,548 texts (Rao et al.'s corpus size) three times (sample
+seeds 0-2) and compute the relative conditional entropy (`ibdb.rao_kn`, all signs). Systems with
+fewer than 1,548 distinct texts are scored whole. (b) At the Indus point, the language range (minimum
+to maximum, and 10th-90th percentile) separately for each script type. Reading, for each structured
+or attested system: inside or outside the language minimum-maximum range and the 10th-90th band, (i)
+over all language corpora and (ii) within each script type; counts only.
+
+**P2 (item 31). The entropy rule and the rigid control.** From the regenerated main-run records (P3a,
+seeds 0-2): the plug-in ratio of every corpus, including the rigid and i.i.d. controls; the entropy
+rule's band (`ml.fit_band` on all Indus-point corpora, as fitted for Sproat's corpora), with its
+interval and orientation; which corpora fall inside it.
+
+**P3 (items 6, 8, 15, 33, 34). Task D rerun at the Indus point, with per-corpus records.**
+(a) Main runs, original split: sampler A seeds 0-2 (with the controls, for P2) and 3-5, sampler B
+seeds 0-2; tiers `related`, `candidates`, `none`; `ibdb.evaluate.run_job` unchanged. (b) Corrected
+split: samplers A and B, seeds 0-2 and 3-5; tiers `related`, `candidates`. Reported, all descriptive:
+- per-language means for every tier, rule and score in Tables 15 and 17 of the draft (item 15);
+- the constant-answer floor of each corpus (token share of its most frequent unit value: the best a
+  single constant answer can score under exact matching) and sign-type accuracy, by tier and script
+  type (items 8, 34);
+- the `none` tier for hidden Latin and Sanskrit, with the reference chosen (item 33);
+- for `candidates` (corrected split): the share of corpora in which each rule chooses the sister,
+  and mean primary recovery when it does and when it does not, for each sampler (item 6).
+Check: pooled means are compared with the draft's reported values; differences are expected only
+through Old Tamil and are reported.
+
+**P4 (item 11). Positive control at benchmark conditions: a zero-distance sister.** Sampler A,
+original split, seeds 0-2, five languages by four script types, Indus point, `related` tier, sister
+distance (sound change 0, lexical replacement 0): (i) with the calibrated writing-system settings;
+(ii) with homophony, polyvalence and allographs set to zero (the driver replaces these settings only).
+Reading: mean primary recovery by script type. If a script type stays below 50% in (ii), the solver
+cannot reach the success threshold at Indus size for that script type even with a perfect relative.
+
+**P5 (item 17). Sensitivity sweep for sampler B.** The `sensitivity_sister_v2` grid and box (duplicate
+rate 0-0.5 by inventory 400-800; five languages by four script types; seeds 0-2; tiers `candidates`
+and `none`; corrected split), with sampler B. `ibdb.sensitivity` has no sampler argument, so the driver
+binds sampler B's settings (`load_knobs(..., "v2")` and `make_corpus(..., generator_version="v2")`)
+in the sensitivity module's namespace; nothing else changes. Reading: the spread of cell means inside
+the plausible box (maximum minus minimum, primary, `candidates`) for sampler B, beside sampler A's;
+if B's spread exceeds the A-B contrast at the Indus point (about 10 points), duplicate rate and
+inventory matter at least as much as the sampler for B, and the draft's statement must change.
+
+**Order.** Control calibration and its check; P3a and P2 (with the exactness check); P1; P3b; P4; P5.
+Each part is committed with its records before the next is reported.
