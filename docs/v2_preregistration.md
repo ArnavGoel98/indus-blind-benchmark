@@ -702,3 +702,10 @@ inventory matter at least as much as the sampler for B, and the draft's statemen
 
 **Order.** Control calibration and its check; P3a and P2 (with the exactness check); P1; P3b; P4; P5.
 Each part is committed with its records before the next is reported.
+
+**Entry 15, amendment 1 (2026-11-28, before P5 started and before any P5 corpus existed).** Timing on
+the first P3a corpora (Sanskrit about 4 minutes per corpus with four workers) puts the full P5 grid
+at about 8-9 hours. The order of P5 is changed so that the plausible-box cells (duplicate rate
+0.2-0.4, inventory 400-700; 720 corpora) run first and the rest of the grid after them. The grid,
+the reading and every other part are unchanged; the box reading is reported as soon as the box is
+complete.
