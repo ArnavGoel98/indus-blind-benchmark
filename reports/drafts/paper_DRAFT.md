@@ -686,7 +686,7 @@ The hidden language and its sister are excluded from the references here, so the
 cannot help; the sister version still decides which half of each source becomes the hidden corpus.
 Under the primary rule, mean recovery stays at or below 3.3% of sign tokens in each of the three main
 runs (4.8% under the revised rule); no corpus reaches 50% of tokens, and the best reaches 28% (Table
-11). Because the solver's values are units of another language, a token can be right only where the
+15). Because the solver's values are units of another language, a token can be right only where the
 two transcriptions share a unit (Section 3.8), so these scores bound what a substitution solver
 without a relative can do here, not what decipherment without a relative could do. Table 14 gives the
 other methods, the frequency-rank baseline and Task C, the language family chosen.
