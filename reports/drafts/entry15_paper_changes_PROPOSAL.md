@@ -1,8 +1,8 @@
-# Entry 15: proposed paper changes (P1, P2, P3a), for the owner's approval
+# Entry 15: proposed paper changes (P1, P2, P3a, P3b), for the owner's approval
 
 **Status: proposal only. Nothing below is in the paper.** All results are post hoc (pre-registration entry
-15, declared 28 Nov before any of these analyses ran). P3b, P4 and P5 are still running; their changes
-will be proposed when they are reported. Records and reports: `reports/v2/entry15/`.
+15, declared 28 Nov before any of these analyses ran). P4 and P5 are still running; their changes will be
+proposed when they are reported. Records and reports: `reports/v2/entry15/`.
 
 ## What was checked before any number was read
 
@@ -20,6 +20,11 @@ will be proposed when they are reported. Records and reports: `reports/v2/entry1
   of 288, the cognate matcher in 139 of 288. Every `related`-tier check and every original-rule check passes.
 - **P2** reproduces the paper's Task A entropy-rule calls exactly from the archived values (42 of 60
   languages, rigid control 3 of 3, every other control 0 of 3).
+- **P3b, corrected split** (`p3b_sister_check.md`). 72 of 72 checks pass. Every non-Tamil per-language
+  mean (`candidates`, original rule, before and after the cognate step, samplers A and B, seeds 0-2 and
+  3-5) equals the archived one at the reported decimal, 32 of 32. 176 records were written at `f0051d3`
+  and 64 at `9ecd4c5`, after the container restarted and the driver resumed; the two commits differ
+  only under `reports/`.
 
 ## Proposed changes
 
@@ -96,9 +101,55 @@ Replace "Old Tamil values regenerate only as new draws." with:
 
 ### 6. Appendix A, row 35, and Appendix B
 
-Add to row 35: the results above, with the commits `b88d3ab`, `c2178d2` and the P3b, P4 and P5 commits
-when they exist. Appendix B (Table 25): add entry 15 as "post hoc, reported separately", with its two
-scope amendments (P5 box first, then box only).
+Add to row 35: the results above, with the commits `b88d3ab`, `c2178d2`, `2bfb682` and the P4 and P5
+commits when they exist. Appendix B (Table 25): add entry 15 as "post hoc, reported separately", with its
+two scope amendments (P5 box first, then box only).
+
+### 7. Section 3: what the original rule's sister choices are (P3b, item 6)
+
+After "... so scores in the `candidates` tier measure the choice of reference as much as recovery." insert:
+
+> In sampler A it picks a Sumerian text for every corpus whose hidden language is not Old Tamil (96 of
+> 96; also for all 24 new Old Tamil draws): the sister when the hidden language is Sumerian, Sumerian
+> itself otherwise. Its 20% is therefore exactly the hidden-Sumerian corpora. In sampler B it also picks
+> the sister for 10 of the 72 other original corpora, all syllabic (Sanskrit 6, Latin 4) (post hoc, entry
+> 15; corrected split, seeds 0-5).
+
+Source: `reports/v2/entry15/p3.md`, "References chosen, by hidden language" (a table not declared in entry
+15, added after reading the item-6 table and labelled so).
+
+### 8. Section 4.4: where `candidates` recovery comes from (P3b, item 6)
+
+After the paragraph under Table 17 (ending "... is smaller in ratio but larger in points: 15.9% against
+30.2%.") insert a new paragraph:
+
+> `candidates` recovery depends on which reference the rule picks (post hoc, entry 15; corrected split,
+> original corpora). Under the original rule, sampler-B corpora score 23-26% when the sister is chosen
+> and 4.0-5.1% when it is not; in sampler A the chosen corpora are the hidden-Sumerian ones, at 4.6-5.0%,
+> against 1.5-2.0% for the rest. All six sampler-B corpora at or above 50% were read through
+> their sister: five Sanskrit syllabic corpora and one Sumerian alphabetic corpus. Finnish, the
+> best-recovered language in `related` under sampler B (38.9-42.5%), scores 2.1-3.6% in `candidates`,
+> because the original rule never picks its sister.
+
+Source: `p3.md` (item 6 table; per-language table). The ranges above exclude Old Tamil; the report's item-6
+table includes the new Old Tamil draws (sampler B, not chosen: 3.8-4.6%).
+
+### 9. Sections 4.4 and 4.6: the constant-answer floor with a relative (P3b, items 8 and 34)
+
+In Section 4.4, after the paragraph of item 8, insert:
+
+> Under the original rule no logographic corpus beats its constant-answer floor (Section 4.3) in either
+> tier or sampler, even with the relative as the sole reference (0 of 48 original corpora; best 6.5%,
+> floors 6-19%). In `related`, 19 of 24 alphabetic corpora beat it in sampler A and 24 of 24 in sampler B
+> (post hoc, entry 15; corrected split, seeds 0-5).
+
+In Section 4.6, after "The sampler contrast shows only when the sister is the sole reference." insert:
+
+> Under sampler A no logo-syllabic corpus beats its constant-answer floor even then (0 of 24 original
+> corpora in `related`, seeds 0-5; best 9.4%); under sampler B 13 of 24 do (post hoc, entry 15).
+
+Source: `p3.md` floor table (which includes the new Old Tamil draws); the counts above exclude them.
+Depends on item 3, which defines the floor in Section 4.3; without item 3, the definition moves here.
 
 ## Not proposed
 
