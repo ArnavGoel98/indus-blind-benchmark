@@ -715,3 +715,19 @@ throughput on P3a (101 corpora in about 2 hours with four workers) puts the full
 hours. P5 is reduced to the plausible box (duplicate rate 0.2-0.4 by inventory 400-700: 720 corpora,
 about 8 hours), which is all its declared reading uses. The cells outside the box are not run; that
 is a reduction in scope, recorded here, not a result.
+
+**Entry 15, amendment 3 (2026-11-29, owner-approved; declared before it runs). P4-S: why Sumerian fails
+with a zero-distance sister.** Post hoc: motivated by P4, where Sumerian stays below 10% in every script
+type. No solver is run. For P4's corpora (sampler A, original split, Indus point, seeds 0-2, five
+languages by four script types; the variants differ only in signs, not in unit values, so one is
+built) and their zero-distance sisters (sound change 0, word replacement 0), rebuilt with the frozen
+code, the driver reports per language and script type: (a) identity, the share of the sister's unit
+tokens that equal the same tokens of the same clauses written without the sister step (with zero
+distance every share should be 1); (b) coverage, the share of hidden-corpus tokens whose true unit
+occurs among the sister's units, and the same against the clauses without the sister step; (c) the
+Jensen-Shannon divergence (bits) between the hidden corpus's unit distribution and the sister's; and
+(d), from the P4 records, the score after the cognate step beside the primary one. Reading: if (a) or
+(b) is below 0.9 for Sumerian while at least 0.99 for every other language, the sister step changes
+Sumerian's transcription even at zero distance, and that explains the failure; if (a) and (b) are near 1
+for Sumerian too and (c) is largest for Sumerian in every script type, its two halves differ in content;
+otherwise this check does not establish the cause. Driver: `reports/v2/entry15/p4s_sumerian.py`.
