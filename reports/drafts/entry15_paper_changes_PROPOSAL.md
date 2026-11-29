@@ -1,8 +1,10 @@
-# Entry 15: proposed paper changes (P1, P2, P3a, P3b, P4), for the owner's approval
+# Entry 15: proposed paper changes (P1, P2, P3a, P3b, P4, P4-S), for the owner's approval
 
-**Status: proposal only. Nothing below is in the paper.** All results are post hoc (pre-registration entry
-15, declared 28 Nov before any of these analyses ran). P5 is still running; its changes will be proposed
-when it is reported. Records and reports: `reports/v2/entry15/`.
+**Status: items 1-10 approved by the owner on 29 Nov and applied (commit `cb1daeb`). Items 11-12 (P4-S,
+at the end) are proposals only and are not in the paper.** All results are post hoc (pre-registration
+entry 15, declared 28 Nov before any of these analyses ran; P4-S declared as amendment 3 on 29 Nov
+before it ran). P5 is still running; its changes will be proposed when it is reported. Records and
+reports: `reports/v2/entry15/`.
 
 ## What was checked before any number was read
 
@@ -175,6 +177,44 @@ After "... which we have not explained." insert a new paragraph:
 Source: `reports/v2/entry15/p4.md`. The declared reading is the first table there; the floor, revised-rule,
 baseline and language-by-script tables are labelled as not declared. Depends on item 3 for the floor's
 definition.
+
+## Follow-up proposals from P4-S (not approved; not in the paper)
+
+P4-S (`reports/v2/entry15/p4s_sumerian.md`, amendment 3) rebuilt P4's corpora and zero-distance sisters
+without running the solver. Its declared reading: neither declared pattern holds, so the check does not
+establish why Sumerian fails. Outside that reading it shows that the sister step re-spells every unit
+through the language's phoneme list and drops other characters, even at zero distance. The same step
+runs for every sister in every run. Checked on today's Old Tamil text only.
+
+| Cell | Sister tokens unchanged | Hidden tokens whose unit the sister has (without the sister step) |
+|---|---|---|
+| Old Tamil, logographic | 0.000 | 0.000 (1.000) |
+| Old Tamil, logo-syllabic | 0.948 | 0.528 (0.857) |
+| Sumerian, logographic | 0.536 | 0.607 (1.000) |
+| Sumerian, logo-syllabic | 0.862 | 0.858 (0.994) |
+| Sumerian, syllabic / alphabetic | 0.999 / 1.000 | 1.000 / 0.966 |
+
+### 11. Section 3.10: replace "we have not established why." in the item-10 paragraph with
+
+> Part of the cause is how the sister is written. Even with no sound change, the sister step splits each
+> unit into the language's phonemes and drops any other character, so Sumerian logograms lose their
+> sign-index digits and hyphens (`sila3` becomes `sila`): 46% of the sister's tokens change in
+> logographic corpora and 14% in logo-syllabic ones, and those units cannot be right before the cognate
+> step. In syllabic and alphabetic corpora the Sumerian sister is effectively unchanged (at least 99.9% of
+> tokens identical), yet recovery stays at 1.5% and 6.2%; there Sumerian's two halves differ more in
+> unit frequencies than any other language's, but we have not established that this is the cause (post
+> hoc, entry 15, amendment 3).
+
+### 12. Section 3.8: a limitation, after "... except the cognate step with the true correspondences (Section 3.6)."
+
+> The sister step also rewrites some units where no sound changes, because it re-spells each unit through
+> the language's phoneme list: Old Tamil logograms move from Tamil script into transliteration, and
+> Sumerian logograms lose sign-index digits and hyphens. Those units can never be right before the
+> cognate step in the `related` and `candidates` tiers. With a zero-distance sister this caps primary
+> recovery at 0% for Old Tamil logographic corpora and at about 53% for Old Tamil logo-syllabic ones (61%
+> and 86% for Sumerian). The same rewriting happens in every run, so Old Tamil and Sumerian values in
+> those two script types are held down by it, not only by the solver (post hoc, entry 15, amendment 3;
+> checked on today's Old Tamil text).
 
 ## Not proposed
 
