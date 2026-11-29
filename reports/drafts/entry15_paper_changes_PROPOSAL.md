@@ -1,10 +1,10 @@
 # Entry 15: proposed paper changes (P1, P2, P3a, P3b, P4, P4-S), for the owner's approval
 
-**Status: items 1-10 approved by the owner on 29 Nov and applied (commit `cb1daeb`). Items 11-12 (P4-S,
-at the end) are proposals only and are not in the paper.** All results are post hoc (pre-registration
-entry 15, declared 28 Nov before any of these analyses ran; P4-S declared as amendment 3 on 29 Nov
-before it ran). P5 is still running; its changes will be proposed when it is reported. Records and
-reports: `reports/v2/entry15/`.
+**Status: items 1-10 approved by the owner on 29 Nov and applied (commits `cb1daeb`, `5423b15`). Items
+11-12 (P4-S) and 13-15 (P5), at the end, are proposals only and are not in the paper.** All results are
+post hoc (pre-registration entry 15, declared 28 Nov before any of these analyses ran; P4-S declared as
+amendment 3 on 29 Nov before it ran). Every entry-15 part is now complete. Records and reports:
+`reports/v2/entry15/`.
 
 ## What was checked before any number was read
 
@@ -215,6 +215,46 @@ runs for every sister in every run. Checked on today's Old Tamil text only.
 > and 86% for Sumerian). The same rewriting happens in every run, so Old Tamil and Sumerian values in
 > those two script types are held down by it, not only by the solver (post hoc, entry 15, amendment 3;
 > checked on today's Old Tamil text).
+
+## Proposals from P5 (not approved; not in the paper)
+
+P5 (`reports/v2/entry15/p5.md`, commit `ae97f18`): sampler B over the plausible box, corrected split, seeds
+0-2, 720 corpora, 656 valid. **Declared reading:** sampler B's spread of box-panel cell means (`candidates`,
+original rule, primary) is 16.3 points (6.0%-22.3%), against sampler A's 1.3 and the A-B contrast of about
+10 points, so duplicate rate and inventory matter at least as much as the sampler for B and the draft's
+statement must change. The spread is not an artefact of B's larger panel: on A's 10 combinations B
+spans 21.1 points. A per-cell table, labelled as not declared, shows where it comes from.
+
+### 13. Section 4.5: replace "Within one sampler, duplicate rate and inventory matter much less (Table 18, Figure 3). Across the plausible box, sampler A stays between 2.9% and 4.2% in the box panel (the 10 combinations valid in every box cell). The box does not bound recovery across samplers, though." with
+
+> Within sampler A, duplicate rate and inventory matter much less (Table 18, Figure 3): across the
+> plausible box it stays between 2.9% and 4.2% in the box panel (the 10 combinations valid in every box
+> cell). Within sampler B they matter at least as much as the sampler (post hoc, entry 15; corrected
+> split, seeds 0-2, plausible box only). Its box-panel cell means (15 combinations valid in every box
+> cell) range from 6.0% to 22.3%, a spread of 16.3 points, larger than the A-B contrast at the Indus
+> point (Table 17), and fall steadily as either setting rises, from 22.3% at duplicate rate 0.2 and 400
+> sign types to 6.0% at 0.4 and 700 (inventory counts unmerged variants, Section 3.9). Both parts of
+> `candidates` recovery move: the share of corpora in which the original rule picks the sister falls
+> from 0.50 to 0.22, and recovery when it does from 41.9% to 21.7%. Under the revised rule, which picks
+> the sister in 53-64% of corpora throughout, cell means range from 18.6% to 25.5%. The box therefore
+> bounds recovery neither across samplers nor within sampler B.
+
+The next sentence ("The 37 sampler-B corpora whose measured duplicate rate and inventory fall inside it
+...") stays.
+
+### 14. Summary (Section 1): replace "Within sampler A, duplicate rate and inventory change recovery less under the primary rule, but recovery there sits near its floor (Section 4.5)." with
+
+> Within sampler A, duplicate rate and inventory change recovery less under the primary rule, but
+> recovery there sits near its floor; within sampler B they change it at least as much as the sampler
+> does (post hoc; Section 4.5).
+
+### 15. Finding 4 (optional): after "with the relative as the only reference, 15.9% against 30.2%." insert
+
+> Within sampler B, duplicate rate and inventory inside the plausible box move it from 6.0% to 22.3%
+> (post hoc; Section 4.5).
+
+Source for 13-15: `p5.md` (declared table and the not-declared per-cell table). Steady fall: every row and
+column of the 3 x 4 box decreases as duplicate rate or inventory rises.
 
 ## Not proposed
 
