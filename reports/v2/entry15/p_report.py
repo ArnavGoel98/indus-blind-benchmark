@@ -427,6 +427,29 @@ def p5(recs):
              "does not exceed 10 points: the draft's statement stands for B.")
           + f" (Against the smaller contrast, {min(A_B_CONTRAST.values()):.1f} points, it "
           + ("also exceeds it" if sp > min(A_B_CONTRAST.values()) else "does not exceed it either") + "; information only.)"]
+    # Not declared in entry 15: added after reading the declared table, to show where B's spread comes from.
+    L += ["", "## Not declared in entry 15 (added after reading the declared table)", "",
+          "Sampler B, box panel, `candidates`, primary score, each box cell: the mean, the share of corpora in which "
+          "the rule picks the sister, and the mean when it does and when it does not.", "",
+          "| Duplicate rate | Inventory | Corpora | Original rule: mean | Sister chosen | Mean, chosen | Mean, not chosen | "
+          "Revised rule: mean | Sister chosen |", "|---|---|---|---|---|---|---|---|---|"]
+    sis = lambda r, m: r["CD"]["candidates"][m]["reference"] == f"{r['job']['source']}-sister"  # noqa: E731
+    acc = lambda r, m: S._acc(r["CD"]["candidates"][m], True)  # noqa: E731
+    cm, cs = [], []
+    for d, i in box_cells:
+        rs = [r for r in ok if (r["job"]["source"], r["job"]["script_type"]) in b_combos
+              and r["job"]["dup"] == d and r["job"]["inventory"] == i]
+        ch, no = [acc(r, ORIG) for r in rs if sis(r, ORIG)], [acc(r, ORIG) for r in rs if not sis(r, ORIG)]
+        cm.append(mean([acc(r, ORIG) for r in rs]))
+        cs.append(mean([sis(r, ORIG) for r in rs]))
+        L.append(f"| {d} | {i} | {len(rs)} | {pct(cm[-1])} | {cs[-1]:.2f} | {pct(mean(ch)) if ch else '-'} | "
+                 f"{pct(mean(no)) if no else '-'} | {pct(mean([acc(r, REV) for r in rs]))} | "
+                 f"{mean([sis(r, REV) for r in rs]):.2f} |")
+    mx, my = mean(cm), mean(cs)
+    cov = sum((a - mx) * (b - my) for a, b in zip(cm, cs))
+    corr = cov / (sum((a - mx) ** 2 for a in cm) * sum((b - my) ** 2 for b in cs)) ** 0.5
+    L += ["", f"Correlation across the box cells between the original rule's cell mean and its share choosing the sister: "
+          f"{corr:.3f}."]
     (OUT / "p5.md").write_text("\n".join(L) + "\n")
     return res
 
