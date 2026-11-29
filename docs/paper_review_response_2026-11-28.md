@@ -71,6 +71,25 @@ repository. This file records what was done with each. Item numbers are the revi
 | 31 | The entropy rule's thresholds and the rigid control's plug-in values | Minutes |
 | 33, 34 | `none` tier for the Indo-European pairs separately; recovery by sign type | Needs the main-run records, which are not in this environment: rerun |
 
+## Update 2026-11-29: entry 15 run, and what entered the paper
+
+All analyses above except the permutation tests were declared as pre-registration entry 15 (post hoc,
+28 Nov) and run; reports and records are in `reports/v2/entry15/`. The owner approved proposed changes
+1-10 (`reports/drafts/entry15_paper_changes_PROPOSAL.md`) on 29 Nov, and they are in the draft.
+
+| Items | Outcome | In the draft |
+|---|---|---|
+| 31 | P2: the entropy rule's interval fitted on all Indus-point corpora excludes every control; under leave-one-source-out it reverses when the rigid control is held out, so the rigid control is called language | Section 4.1 |
+| 12 | P1: at 1,548 distinct texts all nine structured corpora stay inside the language range and the controls far outside; within a script type the answer depends on size | Section 4.1 |
+| 8, 34 | P3: constant-answer floor and sign-type accuracy by tier and script type | Sections 4.3, 4.5, 4.6 |
+| 33 | P3a: the Indo-European pairs in `none` | Section 4.3 |
+| 6 | P3b: the original rule's choice of reference, and recovery when it picks the sister and when not | Sections 3.7, 4.5 |
+| 15 | Per-language means for Tables 15 and 17 (`p3.md`); the permutation tests were not run | Report only |
+| 11 | P4: a zero-distance sister as a positive control at benchmark conditions | Section 3.10 |
+| 17 | P5: sampler-B sweep of the plausible box | Running |
+| - | Reproducibility statement: Old Tamil reference picks also change other languages' `candidates` and `none` values | Section 6 |
+| - | P4-S (amendment 3, 29 Nov): why Sumerian fails with a zero-distance sister; the declared reading does not establish the cause | Report only; a follow-up wording is proposed separately |
+
 ## Not changed, with reason
 
 - **Item 46 (process history in the main text).** Reduced where it confused, but some history stays
