@@ -1,0 +1,1064 @@
+[
+ {
+  "source": "sanskrit",
+  "script_type": "logographic",
+  "seed": 0,
+  "identity": 1.0,
+  "coverage_sister": 1.0,
+  "coverage_raw": 1.0,
+  "js_bits": 0.5323298660527005,
+  "hidden_tokens": 13203,
+  "sister_tokens": 145849,
+  "top_changes": []
+ },
+ {
+  "source": "sanskrit",
+  "script_type": "logographic",
+  "seed": 1,
+  "identity": 1.0,
+  "coverage_sister": 1.0,
+  "coverage_raw": 1.0,
+  "js_bits": 0.5365175482581273,
+  "hidden_tokens": 12976,
+  "sister_tokens": 145849,
+  "top_changes": []
+ },
+ {
+  "source": "sanskrit",
+  "script_type": "logographic",
+  "seed": 2,
+  "identity": 1.0,
+  "coverage_sister": 1.0,
+  "coverage_raw": 1.0,
+  "js_bits": 0.5388276292944656,
+  "hidden_tokens": 13172,
+  "sister_tokens": 145849,
+  "top_changes": []
+ },
+ {
+  "source": "sanskrit",
+  "script_type": "syllabic",
+  "seed": 0,
+  "identity": 1.0,
+  "coverage_sister": 0.9995491094912452,
+  "coverage_raw": 0.9995491094912452,
+  "js_bits": 0.05375141487702799,
+  "hidden_tokens": 13307,
+  "sister_tokens": 527002,
+  "top_changes": []
+ },
+ {
+  "source": "sanskrit",
+  "script_type": "syllabic",
+  "seed": 1,
+  "identity": 1.0,
+  "coverage_sister": 0.9998476654733796,
+  "coverage_raw": 0.9998476654733796,
+  "js_bits": 0.058633447934128884,
+  "hidden_tokens": 13129,
+  "sister_tokens": 527002,
+  "top_changes": []
+ },
+ {
+  "source": "sanskrit",
+  "script_type": "syllabic",
+  "seed": 2,
+  "identity": 1.0,
+  "coverage_sister": 0.9999245112100853,
+  "coverage_raw": 0.9999245112100853,
+  "js_bits": 0.05609820550477255,
+  "hidden_tokens": 13247,
+  "sister_tokens": 527002,
+  "top_changes": []
+ },
+ {
+  "source": "sanskrit",
+  "script_type": "logosyllabic",
+  "seed": 0,
+  "identity": 1.0,
+  "coverage_sister": 0.7421957472477756,
+  "coverage_raw": 0.7421957472477756,
+  "js_bits": 0.32766685424559283,
+  "hidden_tokens": 13262,
+  "sister_tokens": 454805,
+  "top_changes": []
+ },
+ {
+  "source": "sanskrit",
+  "script_type": "logosyllabic",
+  "seed": 1,
+  "identity": 1.0,
+  "coverage_sister": 0.7861064511209395,
+  "coverage_raw": 0.7861064511209395,
+  "js_bits": 0.29605220968160556,
+  "hidden_tokens": 13114,
+  "sister_tokens": 454805,
+  "top_changes": []
+ },
+ {
+  "source": "sanskrit",
+  "script_type": "logosyllabic",
+  "seed": 2,
+  "identity": 1.0,
+  "coverage_sister": 0.6624227813771282,
+  "coverage_raw": 0.6624227813771282,
+  "js_bits": 0.4011959064986556,
+  "hidden_tokens": 13274,
+  "sister_tokens": 454805,
+  "top_changes": []
+ },
+ {
+  "source": "sanskrit",
+  "script_type": "alphabetic",
+  "seed": 0,
+  "identity": 1.0,
+  "coverage_sister": 1.0,
+  "coverage_raw": 1.0,
+  "js_bits": 0.03149028868732989,
+  "hidden_tokens": 13365,
+  "sister_tokens": 872338,
+  "top_changes": []
+ },
+ {
+  "source": "sanskrit",
+  "script_type": "alphabetic",
+  "seed": 1,
+  "identity": 1.0,
+  "coverage_sister": 1.0,
+  "coverage_raw": 1.0,
+  "js_bits": 0.029884964601186864,
+  "hidden_tokens": 13307,
+  "sister_tokens": 872338,
+  "top_changes": []
+ },
+ {
+  "source": "sanskrit",
+  "script_type": "alphabetic",
+  "seed": 2,
+  "identity": 1.0,
+  "coverage_sister": 1.0,
+  "coverage_raw": 1.0,
+  "js_bits": 0.028283880318195464,
+  "hidden_tokens": 13353,
+  "sister_tokens": 872338,
+  "top_changes": []
+ },
+ {
+  "source": "tamil",
+  "script_type": "logographic",
+  "seed": 0,
+  "identity": 0.0,
+  "coverage_sister": 0.0,
+  "coverage_raw": 1.0,
+  "js_bits": 1.0000000000002884,
+  "hidden_tokens": 13241,
+  "sister_tokens": 81685,
+  "top_changes": [
+   [
+    "\u0ba4\u0bcb\u0bb4\u0bbf -> t\u014d\u1e3bi",
+    442
+   ],
+   [
+    "\u0b95\u0bc2\u0bb1\u0bcd\u0bb1\u0bc1 -> k\u016b\u1e5f\u1e5fu",
+    308
+   ],
+   [
+    "\u0b8e\u0ba9 -> e\u1e49a",
+    279
+   ],
+   [
+    "\u0ba8\u0bbf\u0ba9\u0bcd -> ni\u1e49",
+    265
+   ],
+   [
+    "\u0ba4\u0bc1\u0bb1\u0bc8 -> tu\u1e5fai",
+    256
+   ]
+  ]
+ },
+ {
+  "source": "tamil",
+  "script_type": "logographic",
+  "seed": 1,
+  "identity": 0.0,
+  "coverage_sister": 0.0,
+  "coverage_raw": 1.0,
+  "js_bits": 1.000000000000288,
+  "hidden_tokens": 13149,
+  "sister_tokens": 81685,
+  "top_changes": [
+   [
+    "\u0ba4\u0bcb\u0bb4\u0bbf -> t\u014d\u1e3bi",
+    442
+   ],
+   [
+    "\u0b95\u0bc2\u0bb1\u0bcd\u0bb1\u0bc1 -> k\u016b\u1e5f\u1e5fu",
+    308
+   ],
+   [
+    "\u0b8e\u0ba9 -> e\u1e49a",
+    279
+   ],
+   [
+    "\u0ba8\u0bbf\u0ba9\u0bcd -> ni\u1e49",
+    265
+   ],
+   [
+    "\u0ba4\u0bc1\u0bb1\u0bc8 -> tu\u1e5fai",
+    256
+   ]
+  ]
+ },
+ {
+  "source": "tamil",
+  "script_type": "logographic",
+  "seed": 2,
+  "identity": 0.0,
+  "coverage_sister": 0.0,
+  "coverage_raw": 1.0,
+  "js_bits": 1.0000000000002887,
+  "hidden_tokens": 13252,
+  "sister_tokens": 81685,
+  "top_changes": [
+   [
+    "\u0ba4\u0bcb\u0bb4\u0bbf -> t\u014d\u1e3bi",
+    442
+   ],
+   [
+    "\u0b95\u0bc2\u0bb1\u0bcd\u0bb1\u0bc1 -> k\u016b\u1e5f\u1e5fu",
+    308
+   ],
+   [
+    "\u0b8e\u0ba9 -> e\u1e49a",
+    279
+   ],
+   [
+    "\u0ba8\u0bbf\u0ba9\u0bcd -> ni\u1e49",
+    265
+   ],
+   [
+    "\u0ba4\u0bc1\u0bb1\u0bc8 -> tu\u1e5fai",
+    256
+   ]
+  ]
+ },
+ {
+  "source": "tamil",
+  "script_type": "syllabic",
+  "seed": 0,
+  "identity": 1.0,
+  "coverage_sister": 1.0,
+  "coverage_raw": 1.0,
+  "js_bits": 0.10187487750992445,
+  "hidden_tokens": 13290,
+  "sister_tokens": 306571,
+  "top_changes": []
+ },
+ {
+  "source": "tamil",
+  "script_type": "syllabic",
+  "seed": 1,
+  "identity": 1.0,
+  "coverage_sister": 1.0,
+  "coverage_raw": 1.0,
+  "js_bits": 0.10083609089093973,
+  "hidden_tokens": 13348,
+  "sister_tokens": 306571,
+  "top_changes": []
+ },
+ {
+  "source": "tamil",
+  "script_type": "syllabic",
+  "seed": 2,
+  "identity": 1.0,
+  "coverage_sister": 1.0,
+  "coverage_raw": 1.0,
+  "js_bits": 0.09919164480437388,
+  "hidden_tokens": 13389,
+  "sister_tokens": 306571,
+  "top_changes": []
+ },
+ {
+  "source": "tamil",
+  "script_type": "logosyllabic",
+  "seed": 0,
+  "identity": 0.9478454664690389,
+  "coverage_sister": 0.5803759398496241,
+  "coverage_raw": 0.9144360902255639,
+  "js_bits": 0.30942329325907825,
+  "hidden_tokens": 13300,
+  "sister_tokens": 281337,
+  "top_changes": [
+   [
+    "\u0ba4\u0bcb\u0bb4\u0bbf -> t\u014d\u1e3bi",
+    442
+   ],
+   [
+    "\u0b95\u0bc2\u0bb1\u0bcd\u0bb1\u0bc1 -> k\u016b\u1e5f\u1e5fu",
+    308
+   ],
+   [
+    "\u0b8e\u0ba9 -> e\u1e49a",
+    279
+   ],
+   [
+    "\u0ba8\u0bbf\u0ba9\u0bcd -> ni\u1e49",
+    265
+   ],
+   [
+    "\u0ba4\u0bc1\u0bb1\u0bc8 -> tu\u1e5fai",
+    256
+   ]
+  ]
+ },
+ {
+  "source": "tamil",
+  "script_type": "logosyllabic",
+  "seed": 1,
+  "identity": 0.9478454664690389,
+  "coverage_sister": 0.4931329162215779,
+  "coverage_raw": 0.8161147566000305,
+  "js_bits": 0.3660506309284568,
+  "hidden_tokens": 13106,
+  "sister_tokens": 281337,
+  "top_changes": [
+   [
+    "\u0ba4\u0bcb\u0bb4\u0bbf -> t\u014d\u1e3bi",
+    442
+   ],
+   [
+    "\u0b95\u0bc2\u0bb1\u0bcd\u0bb1\u0bc1 -> k\u016b\u1e5f\u1e5fu",
+    308
+   ],
+   [
+    "\u0b8e\u0ba9 -> e\u1e49a",
+    279
+   ],
+   [
+    "\u0ba8\u0bbf\u0ba9\u0bcd -> ni\u1e49",
+    265
+   ],
+   [
+    "\u0ba4\u0bc1\u0bb1\u0bc8 -> tu\u1e5fai",
+    256
+   ]
+  ]
+ },
+ {
+  "source": "tamil",
+  "script_type": "logosyllabic",
+  "seed": 2,
+  "identity": 0.9478454664690389,
+  "coverage_sister": 0.509187145557656,
+  "coverage_raw": 0.8414366729678638,
+  "js_bits": 0.3485540087627436,
+  "hidden_tokens": 13225,
+  "sister_tokens": 281337,
+  "top_changes": [
+   [
+    "\u0ba4\u0bcb\u0bb4\u0bbf -> t\u014d\u1e3bi",
+    442
+   ],
+   [
+    "\u0b95\u0bc2\u0bb1\u0bcd\u0bb1\u0bc1 -> k\u016b\u1e5f\u1e5fu",
+    308
+   ],
+   [
+    "\u0b8e\u0ba9 -> e\u1e49a",
+    279
+   ],
+   [
+    "\u0ba8\u0bbf\u0ba9\u0bcd -> ni\u1e49",
+    265
+   ],
+   [
+    "\u0ba4\u0bc1\u0bb1\u0bc8 -> tu\u1e5fai",
+    256
+   ]
+  ]
+ },
+ {
+  "source": "tamil",
+  "script_type": "alphabetic",
+  "seed": 0,
+  "identity": 1.0,
+  "coverage_sister": 1.0,
+  "coverage_raw": 1.0,
+  "js_bits": 0.0773275817721184,
+  "hidden_tokens": 13302,
+  "sister_tokens": 504696,
+  "top_changes": []
+ },
+ {
+  "source": "tamil",
+  "script_type": "alphabetic",
+  "seed": 1,
+  "identity": 1.0,
+  "coverage_sister": 1.0,
+  "coverage_raw": 1.0,
+  "js_bits": 0.08271067627424192,
+  "hidden_tokens": 13323,
+  "sister_tokens": 504696,
+  "top_changes": []
+ },
+ {
+  "source": "tamil",
+  "script_type": "alphabetic",
+  "seed": 2,
+  "identity": 1.0,
+  "coverage_sister": 1.0,
+  "coverage_raw": 1.0,
+  "js_bits": 0.07920041348538859,
+  "hidden_tokens": 13355,
+  "sister_tokens": 504696,
+  "top_changes": []
+ },
+ {
+  "source": "sumerian",
+  "script_type": "logographic",
+  "seed": 0,
+  "identity": 0.5355976307672711,
+  "coverage_sister": 0.6080949162724337,
+  "coverage_raw": 0.9995494480738906,
+  "js_bits": 0.6160278437143247,
+  "hidden_tokens": 13317,
+  "sister_tokens": 109909,
+  "top_changes": [
+   [
+    "sila3 -> sila",
+    1508
+   ],
+   [
+    "u4 -> u",
+    1436
+   ],
+   [
+    "gan2 -> gan",
+    1037
+   ],
+   [
+    "ba-\u1e2bul -> ba\u1e2bul",
+    779
+   ],
+   [
+    "gu4 -> gu",
+    740
+   ]
+  ]
+ },
+ {
+  "source": "sumerian",
+  "script_type": "logographic",
+  "seed": 1,
+  "identity": 0.5355976307672711,
+  "coverage_sister": 0.6046265497429695,
+  "coverage_raw": 0.9999244027819776,
+  "js_bits": 0.6149784211173528,
+  "hidden_tokens": 13228,
+  "sister_tokens": 109909,
+  "top_changes": [
+   [
+    "sila3 -> sila",
+    1508
+   ],
+   [
+    "u4 -> u",
+    1436
+   ],
+   [
+    "gan2 -> gan",
+    1037
+   ],
+   [
+    "ba-\u1e2bul -> ba\u1e2bul",
+    779
+   ],
+   [
+    "gu4 -> gu",
+    740
+   ]
+  ]
+ },
+ {
+  "source": "sumerian",
+  "script_type": "logographic",
+  "seed": 2,
+  "identity": 0.5355976307672711,
+  "coverage_sister": 0.6085291688565208,
+  "coverage_raw": 0.9997747578647046,
+  "js_bits": 0.6119030192790732,
+  "hidden_tokens": 13319,
+  "sister_tokens": 109909,
+  "top_changes": [
+   [
+    "sila3 -> sila",
+    1508
+   ],
+   [
+    "u4 -> u",
+    1436
+   ],
+   [
+    "gan2 -> gan",
+    1037
+   ],
+   [
+    "ba-\u1e2bul -> ba\u1e2bul",
+    779
+   ],
+   [
+    "gu4 -> gu",
+    740
+   ]
+  ]
+ },
+ {
+  "source": "sumerian",
+  "script_type": "syllabic",
+  "seed": 0,
+  "identity": 0.999114621242572,
+  "coverage_sister": 0.9996985000376875,
+  "coverage_raw": 0.9997738750282656,
+  "js_bits": 0.3035384849897644,
+  "hidden_tokens": 13267,
+  "sister_tokens": 184102,
+  "top_changes": [
+   [
+    "ga'ar -> gaar",
+    54
+   ],
+   [
+    "iq -> i",
+    29
+   ],
+   [
+    "wa -> a",
+    25
+   ],
+   [
+    "we -> e",
+    23
+   ],
+   [
+    "qar -> ar",
+    9
+   ]
+  ]
+ },
+ {
+  "source": "sumerian",
+  "script_type": "syllabic",
+  "seed": 1,
+  "identity": 0.999114621242572,
+  "coverage_sister": 0.9998501199040767,
+  "coverage_raw": 0.9999250599520384,
+  "js_bits": 0.30205668948222225,
+  "hidden_tokens": 13344,
+  "sister_tokens": 184102,
+  "top_changes": [
+   [
+    "ga'ar -> gaar",
+    54
+   ],
+   [
+    "iq -> i",
+    29
+   ],
+   [
+    "wa -> a",
+    25
+   ],
+   [
+    "we -> e",
+    23
+   ],
+   [
+    "qar -> ar",
+    9
+   ]
+  ]
+ },
+ {
+  "source": "sumerian",
+  "script_type": "syllabic",
+  "seed": 2,
+  "identity": 0.999114621242572,
+  "coverage_sister": 0.9993275552898984,
+  "coverage_raw": 0.9998505678421996,
+  "js_bits": 0.30439341965056327,
+  "hidden_tokens": 13384,
+  "sister_tokens": 184102,
+  "top_changes": [
+   [
+    "ga'ar -> gaar",
+    54
+   ],
+   [
+    "iq -> i",
+    29
+   ],
+   [
+    "wa -> a",
+    25
+   ],
+   [
+    "we -> e",
+    23
+   ],
+   [
+    "qar -> ar",
+    9
+   ]
+  ]
+ },
+ {
+  "source": "sumerian",
+  "script_type": "logosyllabic",
+  "seed": 0,
+  "identity": 0.862167294721364,
+  "coverage_sister": 0.8557750301568154,
+  "coverage_raw": 0.9945717732207479,
+  "js_bits": 0.29924709669824157,
+  "hidden_tokens": 13264,
+  "sister_tokens": 167979,
+  "top_changes": [
+   [
+    "sila3 -> sila",
+    1508
+   ],
+   [
+    "u4 -> u",
+    1436
+   ],
+   [
+    "gan2 -> gan",
+    1037
+   ],
+   [
+    "ba-\u1e2bul -> ba\u1e2bul",
+    779
+   ],
+   [
+    "gu4 -> gu",
+    740
+   ]
+  ]
+ },
+ {
+  "source": "sumerian",
+  "script_type": "logosyllabic",
+  "seed": 1,
+  "identity": 0.862167294721364,
+  "coverage_sister": 0.8567115652577798,
+  "coverage_raw": 0.9935748567889766,
+  "js_bits": 0.30991603827494524,
+  "hidden_tokens": 12918,
+  "sister_tokens": 167979,
+  "top_changes": [
+   [
+    "sila3 -> sila",
+    1508
+   ],
+   [
+    "u4 -> u",
+    1436
+   ],
+   [
+    "gan2 -> gan",
+    1037
+   ],
+   [
+    "ba-\u1e2bul -> ba\u1e2bul",
+    779
+   ],
+   [
+    "gu4 -> gu",
+    740
+   ]
+  ]
+ },
+ {
+  "source": "sumerian",
+  "script_type": "logosyllabic",
+  "seed": 2,
+  "identity": 0.862167294721364,
+  "coverage_sister": 0.8604279296428844,
+  "coverage_raw": 0.994060762963527,
+  "js_bits": 0.30000783116432445,
+  "hidden_tokens": 13133,
+  "sister_tokens": 167979,
+  "top_changes": [
+   [
+    "sila3 -> sila",
+    1508
+   ],
+   [
+    "u4 -> u",
+    1436
+   ],
+   [
+    "gan2 -> gan",
+    1037
+   ],
+   [
+    "ba-\u1e2bul -> ba\u1e2bul",
+    779
+   ],
+   [
+    "gu4 -> gu",
+    740
+   ]
+  ]
+ },
+ {
+  "source": "sumerian",
+  "script_type": "alphabetic",
+  "seed": 0,
+  "identity": 1.0,
+  "coverage_sister": 0.9661478011183315,
+  "coverage_raw": 0.9661478011183315,
+  "js_bits": 0.15315141127909018,
+  "hidden_tokens": 13234,
+  "sister_tokens": 415308,
+  "top_changes": []
+ },
+ {
+  "source": "sumerian",
+  "script_type": "alphabetic",
+  "seed": 1,
+  "identity": 1.0,
+  "coverage_sister": 0.9638187899057464,
+  "coverage_raw": 0.9638187899057464,
+  "js_bits": 0.15820371929503377,
+  "hidden_tokens": 13156,
+  "sister_tokens": 415308,
+  "top_changes": []
+ },
+ {
+  "source": "sumerian",
+  "script_type": "alphabetic",
+  "seed": 2,
+  "identity": 1.0,
+  "coverage_sister": 0.9673937655672126,
+  "coverage_raw": 0.9673937655672126,
+  "js_bits": 0.15309498349519615,
+  "hidden_tokens": 13249,
+  "sister_tokens": 415308,
+  "top_changes": []
+ },
+ {
+  "source": "latin",
+  "script_type": "logographic",
+  "seed": 0,
+  "identity": 1.0,
+  "coverage_sister": 1.0,
+  "coverage_raw": 1.0,
+  "js_bits": 0.5586025000182453,
+  "hidden_tokens": 13285,
+  "sister_tokens": 20922,
+  "top_changes": []
+ },
+ {
+  "source": "latin",
+  "script_type": "logographic",
+  "seed": 1,
+  "identity": 1.0,
+  "coverage_sister": 1.0,
+  "coverage_raw": 1.0,
+  "js_bits": 0.5659717630479417,
+  "hidden_tokens": 13370,
+  "sister_tokens": 20922,
+  "top_changes": []
+ },
+ {
+  "source": "latin",
+  "script_type": "logographic",
+  "seed": 2,
+  "identity": 1.0,
+  "coverage_sister": 1.0,
+  "coverage_raw": 1.0,
+  "js_bits": 0.5741635614984838,
+  "hidden_tokens": 13392,
+  "sister_tokens": 20922,
+  "top_changes": []
+ },
+ {
+  "source": "latin",
+  "script_type": "syllabic",
+  "seed": 0,
+  "identity": 1.0,
+  "coverage_sister": 0.999850007499625,
+  "coverage_raw": 0.999850007499625,
+  "js_bits": 0.08853210136005493,
+  "hidden_tokens": 13334,
+  "sister_tokens": 77520,
+  "top_changes": []
+ },
+ {
+  "source": "latin",
+  "script_type": "syllabic",
+  "seed": 1,
+  "identity": 1.0,
+  "coverage_sister": 1.0,
+  "coverage_raw": 1.0,
+  "js_bits": 0.09181479739603012,
+  "hidden_tokens": 13079,
+  "sister_tokens": 77520,
+  "top_changes": []
+ },
+ {
+  "source": "latin",
+  "script_type": "syllabic",
+  "seed": 2,
+  "identity": 1.0,
+  "coverage_sister": 1.0,
+  "coverage_raw": 1.0,
+  "js_bits": 0.09385116199017478,
+  "hidden_tokens": 13120,
+  "sister_tokens": 77520,
+  "top_changes": []
+ },
+ {
+  "source": "latin",
+  "script_type": "logosyllabic",
+  "seed": 0,
+  "identity": 1.0,
+  "coverage_sister": 0.9165475205056814,
+  "coverage_raw": 0.9165475205056814,
+  "js_bits": 0.13142772993412788,
+  "hidden_tokens": 13289,
+  "sister_tokens": 65327,
+  "top_changes": []
+ },
+ {
+  "source": "latin",
+  "script_type": "logosyllabic",
+  "seed": 1,
+  "identity": 1.0,
+  "coverage_sister": 0.9282219844060541,
+  "coverage_raw": 0.9282219844060541,
+  "js_bits": 0.13882751386137457,
+  "hidden_tokens": 13082,
+  "sister_tokens": 65327,
+  "top_changes": []
+ },
+ {
+  "source": "latin",
+  "script_type": "logosyllabic",
+  "seed": 2,
+  "identity": 1.0,
+  "coverage_sister": 0.9494169316977131,
+  "coverage_raw": 0.9494169316977131,
+  "js_bits": 0.11881734019038673,
+  "hidden_tokens": 13206,
+  "sister_tokens": 65327,
+  "top_changes": []
+ },
+ {
+  "source": "latin",
+  "script_type": "alphabetic",
+  "seed": 0,
+  "identity": 1.0,
+  "coverage_sister": 1.0,
+  "coverage_raw": 1.0,
+  "js_bits": 0.033720888933457364,
+  "hidden_tokens": 13223,
+  "sister_tokens": 118647,
+  "top_changes": []
+ },
+ {
+  "source": "latin",
+  "script_type": "alphabetic",
+  "seed": 1,
+  "identity": 1.0,
+  "coverage_sister": 1.0,
+  "coverage_raw": 1.0,
+  "js_bits": 0.03287599604696846,
+  "hidden_tokens": 13031,
+  "sister_tokens": 118647,
+  "top_changes": []
+ },
+ {
+  "source": "latin",
+  "script_type": "alphabetic",
+  "seed": 2,
+  "identity": 1.0,
+  "coverage_sister": 1.0,
+  "coverage_raw": 1.0,
+  "js_bits": 0.03695078964928741,
+  "hidden_tokens": 13116,
+  "sister_tokens": 118647,
+  "top_changes": []
+ },
+ {
+  "source": "finnish",
+  "script_type": "logographic",
+  "seed": 0,
+  "identity": 0.9999393074985585,
+  "coverage_sister": 0.977267595031991,
+  "coverage_raw": 0.977267595031991,
+  "js_bits": 0.6810634281634513,
+  "hidden_tokens": 13285,
+  "sister_tokens": 32953,
+  "top_changes": [
+   [
+    "httpwwwfinlitfikalevalaindexhtml -> httpfinlitfikalevalaindehtml",
+    1
+   ],
+   [
+    "text -> tet",
+    1
+   ]
+  ]
+ },
+ {
+  "source": "finnish",
+  "script_type": "logographic",
+  "seed": 1,
+  "identity": 0.9999393074985585,
+  "coverage_sister": 0.9795063575168287,
+  "coverage_raw": 0.9795063575168287,
+  "js_bits": 0.6816601887922945,
+  "hidden_tokens": 13370,
+  "sister_tokens": 32953,
+  "top_changes": [
+   [
+    "httpwwwfinlitfikalevalaindexhtml -> httpfinlitfikalevalaindehtml",
+    1
+   ],
+   [
+    "text -> tet",
+    1
+   ]
+  ]
+ },
+ {
+  "source": "finnish",
+  "script_type": "logographic",
+  "seed": 2,
+  "identity": 0.9999393074985585,
+  "coverage_sister": 0.9811081242532855,
+  "coverage_raw": 0.9811081242532855,
+  "js_bits": 0.6832127881079544,
+  "hidden_tokens": 13392,
+  "sister_tokens": 32953,
+  "top_changes": [
+   [
+    "httpwwwfinlitfikalevalaindexhtml -> httpfinlitfikalevalaindehtml",
+    1
+   ],
+   [
+    "text -> tet",
+    1
+   ]
+  ]
+ },
+ {
+  "source": "finnish",
+  "script_type": "syllabic",
+  "seed": 0,
+  "identity": 1.0,
+  "coverage_sister": 0.999698772497929,
+  "coverage_raw": 0.999698772497929,
+  "js_bits": 0.13338697310593686,
+  "hidden_tokens": 13279,
+  "sister_tokens": 141195,
+  "top_changes": []
+ },
+ {
+  "source": "finnish",
+  "script_type": "syllabic",
+  "seed": 1,
+  "identity": 1.0,
+  "coverage_sister": 0.9999252056843679,
+  "coverage_raw": 0.9999252056843679,
+  "js_bits": 0.12958715444589416,
+  "hidden_tokens": 13370,
+  "sister_tokens": 141195,
+  "top_changes": []
+ },
+ {
+  "source": "finnish",
+  "script_type": "syllabic",
+  "seed": 2,
+  "identity": 1.0,
+  "coverage_sister": 0.9999253619943275,
+  "coverage_raw": 0.9999253619943275,
+  "js_bits": 0.12905375060752325,
+  "hidden_tokens": 13398,
+  "sister_tokens": 141195,
+  "top_changes": []
+ },
+ {
+  "source": "finnish",
+  "script_type": "logosyllabic",
+  "seed": 0,
+  "identity": 1.0,
+  "coverage_sister": 0.8614002246349681,
+  "coverage_raw": 0.8614002246349681,
+  "js_bits": 0.28104971818218666,
+  "hidden_tokens": 13355,
+  "sister_tokens": 121408,
+  "top_changes": []
+ },
+ {
+  "source": "finnish",
+  "script_type": "logosyllabic",
+  "seed": 1,
+  "identity": 1.0,
+  "coverage_sister": 0.8305916088137639,
+  "coverage_raw": 0.8305916088137639,
+  "js_bits": 0.31896146151562044,
+  "hidden_tokens": 13252,
+  "sister_tokens": 121408,
+  "top_changes": []
+ },
+ {
+  "source": "finnish",
+  "script_type": "logosyllabic",
+  "seed": 2,
+  "identity": 1.0,
+  "coverage_sister": 0.8130190796857464,
+  "coverage_raw": 0.8130190796857464,
+  "js_bits": 0.3382609428267704,
+  "hidden_tokens": 13365,
+  "sister_tokens": 121408,
+  "top_changes": []
+ },
+ {
+  "source": "finnish",
+  "script_type": "alphabetic",
+  "seed": 0,
+  "identity": 1.0,
+  "coverage_sister": 1.0,
+  "coverage_raw": 1.0,
+  "js_bits": 0.03135546619900402,
+  "hidden_tokens": 13306,
+  "sister_tokens": 222028,
+  "top_changes": []
+ },
+ {
+  "source": "finnish",
+  "script_type": "alphabetic",
+  "seed": 1,
+  "identity": 1.0,
+  "coverage_sister": 1.0,
+  "coverage_raw": 1.0,
+  "js_bits": 0.02912578415619307,
+  "hidden_tokens": 13351,
+  "sister_tokens": 222028,
+  "top_changes": []
+ },
+ {
+  "source": "finnish",
+  "script_type": "alphabetic",
+  "seed": 2,
+  "identity": 1.0,
+  "coverage_sister": 1.0,
+  "coverage_raw": 1.0,
+  "js_bits": 0.03465633443278846,
+  "hidden_tokens": 13401,
+  "sister_tokens": 222028,
+  "top_changes": []
+ }
+]
