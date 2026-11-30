@@ -1,7 +1,7 @@
 # Entry 15: proposed paper changes (P1, P2, P3a, P3b, P4, P4-S), for the owner's approval
 
-**Status: items 1-10 approved by the owner on 29 Nov and applied (commits `cb1daeb`, `5423b15`). Items
-11-12 (P4-S) and 13-15 (P5), at the end, are proposals only and are not in the paper.** All results are
+**Status: items 1-10 approved by the owner on 29 Nov and applied (commits `cb1daeb`, `5423b15`); items
+11-15 approved on 30 Nov and applied (the next commit). Every item is now in the paper.** All results are
 post hoc (pre-registration entry 15, declared 28 Nov before any of these analyses ran; P4-S declared as
 amendment 3 on 29 Nov before it ran). Every entry-15 part is now complete. Records and reports:
 `reports/v2/entry15/`.
@@ -178,7 +178,7 @@ Source: `reports/v2/entry15/p4.md`. The declared reading is the first table ther
 baseline and language-by-script tables are labelled as not declared. Depends on item 3 for the floor's
 definition.
 
-## Follow-up proposals from P4-S (not approved; not in the paper)
+## Follow-up proposals from P4-S (approved 30 Nov; applied)
 
 P4-S (`reports/v2/entry15/p4s_sumerian.md`, amendment 3) rebuilt P4's corpora and zero-distance sisters
 without running the solver. Its declared reading: neither declared pattern holds, so the check does not
@@ -216,7 +216,7 @@ runs for every sister in every run. Checked on today's Old Tamil text only.
 > those two script types are held down by it, not only by the solver (post hoc, entry 15, amendment 3;
 > checked on today's Old Tamil text).
 
-## Proposals from P5 (not approved; not in the paper)
+## Proposals from P5 (approved 30 Nov; applied)
 
 P5 (`reports/v2/entry15/p5.md`, commit `ae97f18`): sampler B over the plausible box, corrected split, seeds
 0-2, 720 corpora, 656 valid. **Declared reading:** sampler B's spread of box-panel cell means (`candidates`,

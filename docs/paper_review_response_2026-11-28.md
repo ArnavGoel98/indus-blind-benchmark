@@ -75,7 +75,7 @@ repository. This file records what was done with each. Item numbers are the revi
 
 All analyses above except the permutation tests were declared as pre-registration entry 15 (post hoc,
 28 Nov) and run; reports and records are in `reports/v2/entry15/`. The owner approved proposed changes
-1-10 (`reports/drafts/entry15_paper_changes_PROPOSAL.md`) on 29 Nov, and they are in the draft.
+1-10 (`reports/drafts/entry15_paper_changes_PROPOSAL.md`) on 29 Nov and 11-15 on 30 Nov, and all are in the draft.
 
 | Items | Outcome | In the draft |
 |---|---|---|
@@ -86,9 +86,9 @@ All analyses above except the permutation tests were declared as pre-registratio
 | 6 | P3b: the original rule's choice of reference, and recovery when it picks the sister and when not | Sections 3.7, 4.5 |
 | 15 | Per-language means for Tables 15 and 17 (`p3.md`); the permutation tests were not run | Report only |
 | 11 | P4: a zero-distance sister as a positive control at benchmark conditions | Section 3.10 |
-| 17 | P5: sampler-B sweep of the plausible box | Running |
+| 17 | P5: within sampler B, duplicate rate and inventory move box-panel recovery by 16.3 points, more than the A-B contrast, so the draft's statement changed (declared reading) | Section 1, Finding 4, Section 4.5 |
 | - | Reproducibility statement: Old Tamil reference picks also change other languages' `candidates` and `none` values | Section 6 |
-| - | P4-S (amendment 3, 29 Nov): why Sumerian fails with a zero-distance sister; the declared reading does not establish the cause | Report only; a follow-up wording is proposed separately |
+| - | P4-S (amendment 3, 29 Nov): why Sumerian fails with a zero-distance sister; the declared reading does not establish the cause, and the sister step rewrites Old Tamil and Sumerian logograms even at zero distance | Sections 3.8, 3.10 |
 
 ## Not changed, with reason
 

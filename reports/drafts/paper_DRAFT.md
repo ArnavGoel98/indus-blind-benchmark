@@ -100,8 +100,7 @@ their length, the sign inventory and several frequency and positional measures. 
 often texts repeat or how many sign types are variants of one another, and our samplers meet the
 frequency and positional measures only in some corpora. Two ways of sampling text, differing only in
 how a text's first word is drawn, change recovery roughly three- to fivefold when a close synthetic
-relative is available. Within sampler A, duplicate rate and inventory change recovery less under the
-primary rule, but recovery there sits near its floor (Section 4.5). So we report a map, not a single
+relative is available. Within sampler A, duplicate rate and inventory change recovery less under the primary rule, but recovery there sits near its floor; within sampler B they change it at least as much as the sampler does (post hoc; Section 4.5). So we report a map, not a single
 Indus number.
 
 **Findings.** Finding 1 answers Question 1; findings 2-4 answer Question 2.
@@ -125,6 +124,8 @@ Indus number.
    length targets in every corpus and the other targets only in some (Section 3.8). When the
    synthetic relative is among the candidates, their recovery differs three- to fivefold, 2.4%
    against 12.9% of tokens (Table 17); with the relative as the only reference, 15.9% against 30.2%.
+   Within sampler B, duplicate rate and inventory inside the plausible box move it from 6.0% to 22.3%
+   (post hoc; Section 4.5).
    For logo-syllabic corpora, the most Indus-relevant type, the contrast appears only when the
    relative is the sole reference; among candidate languages it is unresolved.
 5. Archaeologically defined subsets of the corpus are predicted to sit at different points on the
@@ -410,7 +411,16 @@ is identical to the token's true unit, written in the hidden language's own tran
 gives one value per sign, so a polyvalent sign can be right on only some of its tokens, and
 determinatives are never right. When the solver uses another language as reference, its values are
 units of that language, so they score only where the two transcriptions share a unit; no step maps
-one language's units to another's except the cognate step with the true correspondences (Section 3.6). Rules for Tasks A and B are learned leave-one-source-out. Means carry
+one language's units to another's except the cognate step with the true correspondences (Section 3.6).
+The sister step also rewrites some units where no sound changes, because it re-spells each unit through
+the language's phoneme list: Old Tamil logograms move from Tamil script into transliteration, and
+Sumerian logograms lose sign-index digits and hyphens. Those units can never be right before the cognate
+step in the `related` and `candidates` tiers. With a zero-distance sister this caps primary recovery at
+0% for Old Tamil logographic corpora and at about 53% for Old Tamil logo-syllabic ones (61% and 86% for
+Sumerian). The same rewriting happens in every run, so Old Tamil and Sumerian values in those two script
+types are held down by it, not only by the solver (post hoc, entry 15, amendment 3; checked on today's
+Old Tamil text).
+Rules for Tasks A and B are learned leave-one-source-out. Means carry
 95% cluster-bootstrap intervals that resample source languages (or control families) and then
 corpora within them, because corpora from one source are not independent. As a check that the Task D
 scorer is not generous, permuting a solver's predicted values across signs drops a 93% corpus to
@@ -479,7 +489,7 @@ reach the 50% success threshold, 6 of 15 syllabic corpora reach it individually,
 logo-syllabic corpus does in either variant. Logographic and logo-syllabic means stay below the
 constant-answer floor (12.8% and 11.9%; Section 4.3). The revised rule lifts logographic corpora to
 about the floor (12-14%) and changes the other types by at most 2 points. Sumerian stays below 10% in
-every script type, even alphabetic without homophony (6.2%, floor 19.9%); we have not established why.
+every script type, even alphabetic without homophony (6.2%, floor 19.9%). Part of the cause is how the sister is written. Even with no sound change, the sister step splits each unit into the language's phonemes and drops any other character, so Sumerian logograms lose their sign-index digits and hyphens (`sila3` becomes `sila`): 46% of the sister's tokens change in logographic corpora and 14% in logo-syllabic ones, and those units cannot be right before the cognate step. In syllabic and alphabetic corpora the Sumerian sister is effectively unchanged (at least 99.9% of tokens identical), yet recovery stays at 1.5% and 6.2%; there Sumerian's two halves differ more in unit frequencies than any other language's, but we have not established that this is the cause (post hoc, entry 15, amendment 3).
 Under sampler A, then, this solver does not read logographic or logo-syllabic corpora of Indus size even
 with an identical relative, so its failures on those types say nothing about whether such a corpus could
 be read with a relative. Sampler B was not tested here; with the corrected sister it does better on
@@ -854,9 +864,17 @@ The samplers differ only in how text windows are drawn, and both meet the size a
 every corpus. They also respond differently to size: from 500 to 50,000 texts, sampler
 A rises only from 2.5% to 3.7%. Sampler B rises from 3.5% to 18.7%.
 
-Within one sampler, duplicate rate and inventory matter much less (Table 18, Figure 3). Across the
-plausible box, sampler A stays between 2.9% and 4.2% in the box panel (the 10 combinations valid in
-every box cell). The box does not bound recovery across samplers, though. The 37 sampler-B corpora
+Within sampler A, duplicate rate and inventory matter much less (Table 18, Figure 3): across the
+plausible box it stays between 2.9% and 4.2% in the box panel (the 10 combinations valid in every box
+cell). Within sampler B they matter at least as much as the sampler (post hoc, entry 15; corrected
+split, seeds 0-2, plausible box only). Its box-panel cell means (15 combinations valid in every box
+cell) range from 6.0% to 22.3%, a spread of 16.3 points, larger than the A-B contrast at the Indus point
+(Table 17), and fall steadily as either setting rises, from 22.3% at duplicate rate 0.2 and 400 sign
+types to 6.0% at 0.4 and 700 (inventory counts unmerged variants, Section 3.9). Both parts of
+`candidates` recovery move: the share of corpora in which the original rule picks the sister falls from
+0.50 to 0.22, and recovery when it does from 41.9% to 21.7%. Under the revised rule, which picks the
+sister in 53-64% of corpora throughout, cell means range from 18.6% to 25.5%. The box therefore bounds
+recovery neither across samplers nor within sampler B. The 37 sampler-B corpora
 whose measured duplicate rate and inventory fall inside it (seeds 0-5) average 11.9%, and the best
 reaches 72.0%.
 
@@ -1239,7 +1257,7 @@ taken before any result are marked "pre-results". Dates are 2026, UTC.
 | 32 | 17-18 Nov | Rerun of the v2 final run and C4 on `frozen-v2.1` (reproducibility check): non-Tamil values identical; Old Tamil text had changed upstream, same verdicts, smaller Kannada effect (limitation 19) | Post-results | 132ad0f |
 | 33 | 18 Nov | Entry 14: prospective test of the entry-13 explanation on fresh seeds 12-17 (48 corpora); X1 not met (1 of 3 cells helped again), X2 and X3 met | Pre-registered (declared after entry 13, before its own run) | 12b4adf, 58e5324 |
 | 34 | 28 Nov | Revision after R. Sproat's comments on the draft, then an independent referee-style review of the whole draft and a check of each point against the repository. Structure: the two questions (language detection; decipherability) separated throughout; Section 4 in Part A and Part B; positive controls moved to 3.10; runs and terms tabulated (3.11); methods by question (Table 4); Section 4.9 rewritten for readers outside the project; tables renumbered. Added from existing reports: construction steps with real generated examples (Table 1); all five Task A methods and Task B by regime (Table 11); Task C and the frequency-rank baseline (Table 14); the kamon result; the pre-registered Ugaritic-Hebrew check (plan b05772d and run 7fc7187, both 9 Oct; failed criterion first; Section 4.10). Corrected statements: the conclusion's 4.8% (the `none` tier only, and a revised-rule figure; primary 3.3%); "four of six" attested systems inside the language range (three in every regime); Finding 1 limited to the full sign set; the claim that the published statistics cannot tell the samplers apart (they differ, Section 3.8); the EM positive control's reach; the asymmetry argument scoped to these methods; "seal-like clauses" (most windows are ordinary verse or prose); the log-normal's parameters; the solver is told the script type; the Rao normaliser (sign types); "upper bound" renamed "original sister". Added: data sources and licences, citations of Sproat (2026), Rao et al. (2010), Francis & Kučera (1964), Merlo (n.d.), completed entries. Target-attainment shares recomputed from the frozen generator with a committed source. No result changed | Post-results (presentation; several statements corrected) | this revision |
-| 35 | 28 Nov | Entry 15 declared before any of its analyses ran (post hoc in design): Rao et al.'s estimator after deduplication at their corpus size and by script type; the entropy rule's band and the rigid control; Task D rerun at the Indus point with per-corpus records (per-language means, constant-answer floor, sign-type accuracy, Indo-European pairs, choice of reference); a zero-distance sister as a positive control; the sensitivity sweep for sampler B. Results reported to the owner before any entered the paper; amendments 1 and 2 (P5: the plausible box first, then the box only) before any P5 corpus. Results approved by the owner on 29 Nov and added: the entropy rule's interval and the rigid control, and Rao et al.'s estimator at 1,548 distinct texts and by script type (4.1); the constant-answer floor (4.3, 4.5, 4.6); Indo-European pairs in `none` (4.3); the original rule's choice of reference and where `candidates` recovery comes from (3.7, 4.5); the solver with an identical relative (3.10); the reproducibility statement corrected (6). The sampler-B sweep (P5) is reported separately | Post-results | 33bde92, ea9d8b9, f0051d3, b88d3ab, c2178d2, 2bfb682, 850c00d, ae97f18 |
+| 35 | 28 Nov | Entry 15 declared before any of its analyses ran (post hoc in design): Rao et al.'s estimator after deduplication at their corpus size and by script type; the entropy rule's band and the rigid control; Task D rerun at the Indus point with per-corpus records (per-language means, constant-answer floor, sign-type accuracy, Indo-European pairs, choice of reference); a zero-distance sister as a positive control; the sensitivity sweep for sampler B. Results reported to the owner before any entered the paper; amendments 1 and 2 (P5: the plausible box first, then the box only) before any P5 corpus. Results approved by the owner on 29 Nov and added: the entropy rule's interval and the rigid control, and Rao et al.'s estimator at 1,548 distinct texts and by script type (4.1); the constant-answer floor (4.3, 4.5, 4.6); Indo-European pairs in `none` (4.3); the original rule's choice of reference and where `candidates` recovery comes from (3.7, 4.5); the solver with an identical relative (3.10); the reproducibility statement corrected (6). Amendment 3 (29 Nov, before it ran): why Sumerian fails with an identical relative. Approved on 30 Nov and added: the sister step's rewriting of Old Tamil and Sumerian logograms (3.8, 3.10); duplicate rate and inventory within sampler B (Section 1, Finding 4, 4.5) | Post-results | 33bde92, ea9d8b9, f0051d3, b88d3ab, c2178d2, 2bfb682, 850c00d, 722a220, 48f1c7f, ae97f18 |
 
 ## Appendix B. Pre-registered tests
 
@@ -1256,7 +1274,7 @@ Appendix A and labelled there. Table 25 lists the tests.
 | Real relatives, confirmatory run on seeds 6-11 (Section 4.9) | 27 Oct, c5ad0ad, before any seed 6-11 corpus; code frozen at `frozen-v2.1` | Nine predictions with thresholds (Table 23), formed on development seeds 0-5 | 8 of 9 met; the prediction of help in at most 1 of 8 syllabic and logo-syllabic cells not met (3 of 8) |
 | Old syllable cutter on the confirmatory corpora (Section 4.9) | 31 Oct, 748168b, before it ran; post hoc in design | Fixed reading rules for whether the change in help came from the cutter | The change attributed to the cutter |
 | Help on fresh seeds 12-17 (Section 4.9) | 18 Nov, 12b4adf, before any seed 12-17 corpus | At least 2 of the 3 cells that helped help again; neither Kannada cell helps; every cell below 15% | First not met (1 of 3); second and third met |
-| Analyses answering the referee-style review | 28 Nov, 33bde92, before any was run; amendments 1 and 2 (ea9d8b9, f0051d3) before any P5 corpus; post hoc in design | Descriptive analyses with fixed definitions (Appendix A, row 35) | Reported separately |
+| Analyses answering the referee-style review | 28 Nov, 33bde92, before any was run; amendments 1 and 2 (ea9d8b9, f0051d3) before any P5 corpus, amendment 3 (722a220) before it ran; post hoc in design | Descriptive analyses with fixed definitions (Appendix A, row 35) | Reported separately |
 
 ---
 
