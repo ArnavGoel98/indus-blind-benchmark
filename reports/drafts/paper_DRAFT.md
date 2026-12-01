@@ -473,8 +473,8 @@ the Origin of Species, word boundaries given, 10 random passages and keys per le
 At the published length of 417 letters the frozen EM decodes 97.4-97.7% of letters: above the
 published baseline, level with the best configuration. The settings differ in detail (Viterbi over
 the whole text vs one value per cipher letter; novels and Darwin vs news and an encyclopedia), but
-the substitution solver works on the problem it was built for, so its low recovery on Indus-like
-corpora is not a failure of that core. The control does not test the selection rule, the
+the substitution solver works on the problem it was built for, so its low recovery on Indus-like corpora is not a failure of that core on letter-like units; on
+logographic and logo-syllabic corpora it fails even with an identical relative (below). The control does not test the selection rule, the
 cognate-matcher, multi-character units or hidden word boundaries, and at 100 letters the smaller
 plaintext model scores higher than the larger one (71.7% against 58.2%), which we have not explained.
 
@@ -544,6 +544,10 @@ run settings are in `config/experiment.yaml`.
 | Real relatives | A and B | - | 0-5, 6-11, 12-17 | four relatives, four script types | one relative; candidates | 4.9 |
 | Ugaritic | - | - | - | Kirta epic: as written, by line, three re-cuts to 4.6 signs | all | 4.10 |
 | Positive controls | - | - | - | English ciphers; Rao et al.'s corpora | - | 3.10 |
+| Entry 15 rerun (post hoc) | A and B | original; corrected | A: 0-2 and 3-5; B: 0-2 (original), 0-5 (corrected) | Indus point, per-corpus records | all (original); `related`, `candidates` (corrected) | 3.7, 4.1, 4.3, 4.5, 4.6 |
+| Rao et al.'s estimator at 1,548 distinct texts (post hoc) | A | original | 0-2 | duplicate texts dropped, three draws of 1,548 texts | Task A statistic only | 4.1 |
+| Identical relative (post hoc) | A | original | 0-2 | sister with no sound change or word replacement; with and without homophony, polyvalence and allographs | `related` | 3.8, 3.10 |
+| Sensitivity sweep, sampler B (post hoc) | B | corrected | 0-2 | plausible box only | `candidates`, `none` | 4.5 |
 
 *Table 8. Terms.*
 
@@ -560,7 +564,8 @@ run settings are in `config/experiment.yaml`.
 | Plug-in entropy ratio | conditional over unigram entropy of signs, H(X2\|X1)/H(X1), from raw counts (Section 4.1) |
 | Rao et al.'s estimator | conditional entropy with Kneser-Ney smoothing, divided by ln N for N sign types (Section 3.10) |
 | Plausible box | duplicate rate 0.2-0.4 and inventory 400-700 (Section 3.9) |
-| Strict score, help, constant-answer floor | used for the real relatives (Section 4.9) |
+| Strict score, help | used for the real relatives (Section 4.9) |
+| Constant-answer floor | the score of giving every sign one value, the most frequent one (Section 4.3; for the real relatives, Section 4.9) |
 | CDLI, ATF, ETCSL | Cuneiform Digital Library Initiative; its ASCII Transliteration Format; the Electronic Text Corpus of Sumerian Literature |
 | ICIT | the electronic Indus corpus used by Nair (2026) |
 

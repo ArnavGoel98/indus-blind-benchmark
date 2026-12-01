@@ -644,8 +644,8 @@ the Origin of Species, word boundaries given, 10 random passages and keys per le
 <p>At the published length of 417 letters the frozen EM decodes 97.4-97.7% of letters: above the
 published baseline, level with the best configuration. The settings differ in detail (Viterbi over
 the whole text vs one value per cipher letter; novels and Darwin vs news and an encyclopedia), but
-the substitution solver works on the problem it was built for, so its low recovery on Indus-like
-corpora is not a failure of that core. The control does not test the selection rule, the
+the substitution solver works on the problem it was built for, so its low recovery on Indus-like corpora is not a failure of that core on letter-like units; on
+logographic and logo-syllabic corpora it fails even with an identical relative (below). The control does not test the selection rule, the
 cognate-matcher, multi-character units or hidden word boundaries, and at 100 letters the smaller
 plaintext model scores higher than the larger one (71.7% against 58.2%), which we have not explained.</p>
 <p><strong>EM with an identical relative at benchmark conditions (post hoc, entry 15).</strong> To test the solver on
@@ -858,6 +858,42 @@ run settings are in <code>config/experiment.yaml</code>.</p>
 <td>-</td>
 <td>3.10</td>
 </tr>
+<tr>
+<td>Entry 15 rerun (post hoc)</td>
+<td>A and B</td>
+<td>original; corrected</td>
+<td>A: 0-2 and 3-5; B: 0-2 (original), 0-5 (corrected)</td>
+<td>Indus point, per-corpus records</td>
+<td>all (original); <code>related</code>, <code>candidates</code> (corrected)</td>
+<td>3.7, 4.1, 4.3, 4.5, 4.6</td>
+</tr>
+<tr>
+<td>Rao et al.'s estimator at 1,548 distinct texts (post hoc)</td>
+<td>A</td>
+<td>original</td>
+<td>0-2</td>
+<td>duplicate texts dropped, three draws of 1,548 texts</td>
+<td>Task A statistic only</td>
+<td>4.1</td>
+</tr>
+<tr>
+<td>Identical relative (post hoc)</td>
+<td>A</td>
+<td>original</td>
+<td>0-2</td>
+<td>sister with no sound change or word replacement; with and without homophony, polyvalence and allographs</td>
+<td><code>related</code></td>
+<td>3.8, 3.10</td>
+</tr>
+<tr>
+<td>Sensitivity sweep, sampler B (post hoc)</td>
+<td>B</td>
+<td>corrected</td>
+<td>0-2</td>
+<td>plausible box only</td>
+<td><code>candidates</code>, <code>none</code></td>
+<td>4.5</td>
+</tr>
 </tbody>
 </table>
 <p><em>Table 8. Terms.</em></p>
@@ -914,8 +950,12 @@ run settings are in <code>config/experiment.yaml</code>.</p>
 <td>duplicate rate 0.2-0.4 and inventory 400-700 (Section 3.9)</td>
 </tr>
 <tr>
-<td>Strict score, help, constant-answer floor</td>
+<td>Strict score, help</td>
 <td>used for the real relatives (Section 4.9)</td>
+</tr>
+<tr>
+<td>Constant-answer floor</td>
+<td>the score of giving every sign one value, the most frequent one (Section 4.3; for the real relatives, Section 4.9)</td>
 </tr>
 <tr>
 <td>CDLI, ATF, ETCSL</td>
