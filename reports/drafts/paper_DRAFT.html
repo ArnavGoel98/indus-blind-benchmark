@@ -10,6 +10,10 @@ p:has(> img) + p em, p > em:only-child { font-size: 9pt; }
 code { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.8pt; } li { margin: 2pt 0; }
 
 p:has(+ table) { break-after: avoid-page; page-break-after: avoid; }
+p:has(> em:only-child) { break-inside: avoid; page-break-inside: avoid; }
+p:has(> img) { break-after: avoid-page; page-break-after: avoid; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+h1, h2, h3 { break-after: avoid-page; page-break-after: avoid; }
 </style></head><body><h1>DRAFT (for review; not for deposit)</h1>
 <p><strong>Can Statistics Detect or Decipher an Indus-Sized Script? A Benchmark on Synthetic Corpora Matched to Indus Statistics</strong></p>
 <p>Arnav Goel, Woodstock School, Mussoorie, India</p>
@@ -84,11 +88,11 @@ to compare it with (Tasks C and D; Sections 4.3-4.11)? Question 2 is conditional
 Question 1, which nobody has shown for the Indus corpus. Its answers describe what Indus-sized data
 allows, not whether the Indus script is writing. A failure of these methods here bears on the Indus
 case more directly than a success would (Section 7).</p>
-<p>Three scope statements apply throughout. "Decipherment" here means substitution-style recovery of sign
-values only, not grammar, meaning or the identity of an unknown language. And the benchmark
+<p>Three scope statements apply throughout. First, "decipherment" here means substitution-style recovery of sign
+values only, not grammar, meaning or the identity of an unknown language. Second, the benchmark
 languages (Sanskrit, Old Tamil, Sumerian, Latin, Finnish) were chosen for licences and for spread
 across families and script types; they imply nothing about the language of the Indus inscriptions,
-and how well any of them is recovered says nothing about Harappan. Finally, the benchmark tests only
+and how well any of them is recovered says nothing about Harappan. Third, the benchmark tests only
 automated methods, and its decipherment tasks only methods that compare an unknown script with known
 languages. Decipherment that analyses the script itself while reconstructing the language is not
 measured.</p>
@@ -97,7 +101,7 @@ their length, the sign inventory and several frequency and positional measures. 
 often texts repeat or how many sign types are variants of one another, and our samplers meet the
 frequency and positional measures only in some corpora. Two ways of sampling text, differing only in
 how a text's first word is drawn, change recovery roughly three- to fivefold when a close synthetic
-relative is available. Within sampler A, duplicate rate and inventory change recovery less under the primary rule, but recovery there sits near its floor; within sampler B they change it at least as much as the sampler does (post hoc; Section 4.5). So we report a map, not a single
+relative is available. Within sampler A, duplicate rate and inventory change recovery less under the primary rule, but recovery there stays low (2.9-4.2% across the plausible box); within sampler B they change it at least as much as the sampler does (post hoc; Section 4.5). So we report a map, not a single
 Indus number.</p>
 <p><strong>Findings.</strong> Finding 1 answers Question 1; findings 2-4 answer Question 2.</p>
 <ol>
@@ -120,7 +124,8 @@ Indus number.</p>
    length targets in every corpus and the other targets only in some (Section 3.8). When the
    synthetic relative is among the candidates, their recovery differs three- to fivefold, 2.4%
    against 12.9% of tokens (Table 17); with the relative as the only reference, 15.9% against 30.2%.
-   Within sampler B, duplicate rate and inventory inside the plausible box move it from 6.0% to 22.3%
+   Within sampler B, duplicate rate and inventory inside the plausible box move recovery among
+   candidate languages from 6.0% to 22.3%
    (post hoc; Section 4.5).
    For logo-syllabic corpora, the most Indus-relevant type, the contrast appears only when the
    relative is the sole reference; among candidate languages it is unresolved.</li>
@@ -360,7 +365,7 @@ only; the calibration target stays Mahadevan's 2,906 texts.</p>
 method is rewarded for frequency or positional statistics we injected. <code>wrong_prior</code> imposes
 deliberately wrong targets. Results lead with <code>holdout</code> wherever calibration could be exploited.</p>
 <h3>3.5 Non-linguistic controls</h3>
-<p>The controls encode no language, and they are of three kinds. <em>Statistical baselines</em> have no
+<p>The controls are of four kinds; the first three encode no language. <em>Statistical baselines</em> have no
 meaningful structure: the i.i.d. random control of Rao et al. (2009), in which every sign is drawn
 independently and with equal probability; their rigid control, in which each sign has one fixed
 successor; and an adversarial Markov chain whose conditional entropy ratio is tuned to that of the
@@ -542,7 +547,7 @@ choice of reference as much as recovery.
 In sampler A it picks a Sumerian text for every corpus whose hidden language is not Old Tamil (96 of 96;
 also for all 24 new Old Tamil draws): the sister when the hidden language is Sumerian, Sumerian itself
 otherwise. Its 20% is therefore exactly the hidden-Sumerian corpora. In sampler B it also picks the
-sister for 10 of the 72 other original corpora, all syllabic (Sanskrit 6, Latin 4) (post hoc, entry 15;
+sister for 10 of the 72 other original corpora, all syllabic (Sanskrit 6, Latin 4) (post hoc, entry 15, Table 8;
 corrected split, seeds 0-5).
 Revised-rule scores are given beside it throughout.</p>
 <h3>3.8 Tasks and scoring</h3>
@@ -554,20 +559,20 @@ is identical to the token's true unit, written in the hidden language's own tran
 gives one value per sign, so a polyvalent sign can be right on only some of its tokens, and
 determinatives are never right. When the solver uses another language as reference, its values are
 units of that language, so they score only where the two transcriptions share a unit; no step maps
-one language's units to another's except the cognate step with the true correspondences (Section 3.6).
-The sister step also rewrites some units where no sound changes, because it re-spells each unit through
+one language's units to another's except the cognate step with the true correspondences (Section 3.6).</p>
+<p>The sister step also rewrites some units where no sound changes, because it re-spells each unit through
 the language's phoneme list: Old Tamil logograms move from Tamil script into transliteration, and
-Sumerian logograms lose sign-index digits and hyphens. Those units can never be right before the cognate
-step in the <code>related</code> and <code>candidates</code> tiers. With a zero-distance sister this caps primary recovery at
+Sumerian logograms lose sign-index digits and hyphens (<code>sila3</code> becomes <code>sila</code>). Those units can never be right before the cognate
+step in the <code>related</code> and <code>candidates</code> tiers. With a zero-distance sister (Section 3.10) this caps primary recovery at
 0% for Old Tamil logographic corpora and at about 53% for Old Tamil logo-syllabic ones (61% and 86% for
 Sumerian). The same rewriting happens in every run, so Old Tamil and Sumerian values in those two script
 types are held down by it, not only by the solver (post hoc, entry 15, amendment 3; checked on today's
-Old Tamil text).
-Rules for Tasks A and B are learned leave-one-source-out. Means carry
+Old Tamil text, limitation 19).</p>
+<p>Rules for Tasks A and B are learned leave-one-source-out. Means carry
 95% cluster-bootstrap intervals that resample source languages (or control families) and then
 corpora within them, because corpora from one source are not independent. As a check that the Task D
 scorer is not generous, permuting a solver's predicted values across signs drops a 93% corpus to
-0.9%. Positive controls against published results are in Section 3.10.</p>
+0.9%. Positive controls are in Section 3.10.</p>
 <p>Corpora use seeds 0-2, repeated on a second seed set (3-5) drawn from the same source texts with the
 same fitted settings, and two text samplers. A second seed set tests robustness to the random draw,
 not to the choice of source texts. Sampler B differs from
@@ -586,12 +591,11 @@ bisection. Because no tested method merges allographs, the inventory axis measur
 unmerged variants, not to a larger sign system, and every map says so. A cell counts only if its
 corpora hit both settings without distorting text lengths.</p>
 <p>The plausible box (duplicates 0.2-0.4, inventory 400-700) brackets the published duplicate rates and
-most published sign-list sizes (386 to about 700; Section 1); the inventory axis counts unmerged
-variants (Section 3.9). It entered the run profile after the sweep had started, after a test rendering of
+most published sign-list sizes (386 to about 700; Section 1). It entered the run profile after the sweep had started, after a test rendering of
 the first 24 records and a count of reachable cells, but before recovery was tabulated, and was first
 committed together with the results (Appendix A). Published values are marked on the map as
 reference points, not targets.</p>
-<h3>3.10 Positive controls: do the methods work where published results exist?</h3>
+<h3>3.10 Positive controls: do the methods work where they should?</h3>
 <p><strong>EM on English letter-substitution ciphers.</strong> Knight et al. (2006, Sec. 3) decipher a 417-letter
 encyclopedia article under a 1:1 letter substitution, with an English letter-bigram model and known
 word boundaries. Their bigram EM/Viterbi baseline gets 83.7% of letters right (68 errors); their best
@@ -659,8 +663,11 @@ reach the 50% success threshold, 6 of 15 syllabic corpora reach it individually,
 logo-syllabic corpus does in either variant. Logographic and logo-syllabic means stay below the
 constant-answer floor (12.8% and 11.9%; Section 4.3). The revised rule lifts logographic corpora to
 about the floor (12-14%) and changes the other types by at most 2 points. Sumerian stays below 10% in
-every script type, even alphabetic without homophony (6.2%, floor 19.9%). Part of the cause is how the sister is written. Even with no sound change, the sister step splits each unit into the language's phonemes and drops any other character, so Sumerian logograms lose their sign-index digits and hyphens (<code>sila3</code> becomes <code>sila</code>): 46% of the sister's tokens change in logographic corpora and 14% in logo-syllabic ones, and those units cannot be right before the cognate step. In syllabic and alphabetic corpora the Sumerian sister is effectively unchanged (at least 99.9% of tokens identical), yet recovery stays at 1.5% and 6.2%; there Sumerian's two halves differ more in unit frequencies than any other language's, but we have not established that this is the cause (post hoc, entry 15, amendment 3).
-Under sampler A, then, this solver does not read logographic or logo-syllabic corpora of Indus size even
+every script type, even alphabetic without homophony (6.2%, floor 19.9%). Part of the cause is the rewriting described in Section 3.8:
+even with no sound change it changes 46% of the Sumerian sister's tokens in logographic corpora and 14% in
+logo-syllabic ones, and those units cannot be right before the cognate step. In syllabic and alphabetic corpora the Sumerian sister is effectively unchanged (at least 99.9% of tokens identical), yet recovery stays at 1.5% and 6.2%;
+there Sumerian's two halves differ more in unit frequencies than any other language's, but we have not
+established that this is the cause (post hoc, entry 15, amendment 3). Under sampler A, then, this solver does not read logographic or logo-syllabic corpora of Indus size even
 with an identical relative, so its failures on those types say nothing about whether such a corpus could
 be read with a relative. Sampler B was not tested here; with the corrected sister it does better on
 logo-syllabic corpora (Section 4.6).</p>
@@ -954,6 +961,10 @@ run settings are in <code>config/experiment.yaml</code>.</p>
 <td>used for the real relatives (Section 4.9)</td>
 </tr>
 <tr>
+<td>Entry 15</td>
+<td>analyses declared on 28 November 2026 as entry 15 of the pre-registration record (<code>docs/v2_preregistration.md</code>), after a review of an earlier draft and before any of them ran; post hoc in design and labelled "post hoc, entry 15" where reported (Appendix A, row 35)</td>
+</tr>
+<tr>
 <td>Constant-answer floor</td>
 <td>the score of giving every sign one value, the most frequent one (Section 4.3; for the real relatives, Section 4.9)</td>
 </tr>
@@ -1040,8 +1051,8 @@ not the estimator of Rao et al. (2009).</em></p>
 is calibrated to every target (<code>full</code>). Under <code>holdout</code> it falls to 0.57 [0.32, 0.81], and on fresh
 seeds to 0.49 [0.25, 0.75]; both include chance. Under <code>full</code>, every Task A method labels at least
 one structurally non-linguistic control family as language in all its corpora, the rigid control
-in the entropy classifier's case.
-The rule's interval explains this (post hoc, entry 15). Fitted on all 78 Indus-point corpora, as for
+in the entropy classifier's case.</p>
+<p>The rule's interval explains this (post hoc, entry 15). Fitted on all 78 Indus-point corpora, as for
 Sproat's corpora in Section 4.2, it calls a corpus language if its ratio lies in [0.385, 0.677]. That
 interval excludes all 18 control corpora, the rigid control below it (0.20-0.22) and the other five
 above it (0.68-0.72), and includes 44 of the 60 language corpora. In Task A, however, each source is
@@ -1049,8 +1060,8 @@ judged by an interval fitted without that source. Without the rigid control no n
 corpus has a low ratio, and the best interval reverses: language is anything outside [0.673, 0.729],
 where the other five controls lie. The rigid control is therefore called language, although its ratio is
 below every language corpus (0.31-0.80). The failure belongs to a single interval learnt from the
-controls at hand, not to the statistic.
-Language detection at Indus scale is unresolved, and the <code>full</code>
+controls at hand, not to the statistic.</p>
+<p>Language detection at Indus scale is unresolved, and the <code>full</code>
 score is a product of calibration. Table 11 gives all five Task A methods: none is clearly above chance
 under <code>holdout</code>, and the order of the methods changes with the regime (Kendall's tau between the
 rankings under <code>full</code> and <code>holdout</code>: 0.00 on seeds 0-2, -0.60 on seeds 3-5; under <code>wrong_prior</code>,
@@ -1336,16 +1347,15 @@ Under the primary rule, mean recovery stays at or below 3.3% of sign tokens in e
 runs (4.8% under the revised rule); no corpus reaches 50% of tokens, and the best reaches 28% (Table
 15). Because the solver's values are units of another language, a token can be right only where the
 two transcriptions share a unit (Section 3.8), so these scores bound what a substitution solver
-without a relative can do here, not what decipherment without a relative could do.
-These scores are also below what a constant answer gets. Giving every sign the corpus's most frequent
+without a relative can do here, not what decipherment without a relative could do.</p>
+<p>These scores are also below what a constant answer gets. Giving every sign the corpus's most frequent
 unit value scores 6-20% of tokens (the constant-answer floor; means of 7-16% by script type and
 sampler). Under the primary rule, no logographic, syllabic or logo-syllabic corpus in <code>none</code> beats its
 own floor (0 of 108), and 7 of 36 alphabetic corpora do (revised rule: 1 of 108 and 11 of 36; entry 15,
 post hoc, rerun of the three main runs at the Indus point, original corpora only). The best single
 corpora in Table 15 are all alphabetic and exceed their own floor by 1-12 points. Sign-type accuracy in
-<code>none</code> averages 1.2% (at most 13.1% in one corpus).
-Table 14 gives the
-other methods, the frequency-rank baseline and Task C, the language family chosen.</p>
+<code>none</code> averages 1.2% (at most 13.1% in one corpus).</p>
+<p>Table 14 gives the other methods, the frequency-rank baseline and Task C, the language family chosen.</p>
 <p><em>Table 14. Tasks C and D by tier and method (sampler A, seeds 0-2, <code>full</code>, main run; Task C accuracy
 with chance in brackets; Task D mean share of sign tokens; 95% intervals).</em></p>
 <table>
@@ -1608,7 +1618,7 @@ among candidate languages it is unresolved.</p>
 <p>No sampler-A corpus reaches 50% of tokens in either seed set; 6 of 120 sampler-B corpora do. The
 logo-syllabic exception has a simple cause, given in Section 4.6. In the <code>related</code> tier the contrast
 is smaller in ratio but larger in points: 15.9% against 30.2%.</p>
-<p><code>candidates</code> recovery depends on which reference the rule picks (post hoc, entry 15; corrected split,
+<p>Recovery in the <code>candidates</code> tier depends on which reference the rule picks (post hoc, entry 15; corrected split,
 original corpora). Under the original rule, sampler-B corpora score 23-26% when the sister is chosen and
 4.0-5.1% when it is not; in sampler A the chosen corpora are the hidden-Sumerian ones, at 4.6-5.0%,
 against 1.5-2.0% for the rest. All six sampler-B corpora at or above 50% were read through their sister:
@@ -1619,11 +1629,10 @@ never picks its sister.</p>
 tier or sampler, even with the relative as the sole reference (0 of 48 original corpora; best 6.5%,
 floors 6-19%). In <code>related</code>, 19 of 24 alphabetic corpora beat it in sampler A and 24 of 24 in sampler B
 (post hoc, entry 15; corrected split, seeds 0-5).</p>
-<p>The samplers differ only in how text windows are drawn, and both meet the size and length targets in
-every corpus. They also respond differently to size: from 500 to 50,000 texts, sampler
-A rises only from 2.5% to 3.7%. Sampler B rises from 3.5% to 18.7%.</p>
+<p>The samplers also respond differently to size: from 500 to 50,000 texts, sampler A rises only from
+2.5% to 3.7%, and sampler B from 3.5% to 18.7%.</p>
 <p>Within sampler A, duplicate rate and inventory matter much less (Table 18, Figure 3): across the
-plausible box it stays between 2.9% and 4.2% in the box panel (the 10 combinations valid in every box
+plausible box recovery stays between 2.9% and 4.2% in the box panel (the 10 combinations valid in every box
 cell). Within sampler B they matter at least as much as the sampler (post hoc, entry 15; corrected
 split, seeds 0-2, plausible box only). Its box-panel cell means (15 combinations valid in every box
 cell) range from 6.0% to 22.3%, a spread of 16.3 points, larger than the A-B contrast at the Indus point
@@ -1696,55 +1705,55 @@ corpora (15 per point).</p>
 </thead>
 <tbody>
 <tr>
-<td>4.1 Plug-in entropy ratio, top-100 merge (i.i.d. random control 0.696)</td>
+<td>Section 4.1, plug-in entropy ratio, top-100 merge (i.i.d. random control 0.696)</td>
 <td>0.591 (fresh seeds 0.587)</td>
 <td>-</td>
 <td>Yes: the i.i.d. random control scores higher than the languages</td>
 </tr>
 <tr>
-<td>4.2 No relative: mean, original / revised rule</td>
+<td>Section 4.3, no relative: mean, original / revised rule</td>
 <td>0.0% / 0.8% (fresh seeds 0.1% / 0.9%)</td>
 <td>0.3% / 1.1%</td>
 <td>Yes: best single corpus 4.1%; none reaches 50%</td>
 </tr>
 <tr>
-<td>4.3 Longer vs more at ~29k tokens, <code>candidates</code></td>
+<td>Section 4.4, longer vs more at ~29k tokens, <code>candidates</code></td>
 <td>12.7% vs 0.2%</td>
 <td>27.8% vs 6.4%</td>
 <td>Yes</td>
 </tr>
 <tr>
-<td>4.4 <code>candidates</code>, seeds 0-2</td>
+<td>Section 4.5, <code>candidates</code>, seeds 0-2</td>
 <td>0.6% [0.0, 1.5]</td>
 <td>3.6% [0.2, 9.3]</td>
 <td>Not resolved: intervals overlap</td>
 </tr>
 <tr>
-<td>4.4 <code>candidates</code>, seeds 3-5</td>
+<td>Section 4.5, <code>candidates</code>, seeds 3-5</td>
 <td>0.9% [0.0, 2.6]</td>
 <td>1.6% [0.2, 3.9]</td>
 <td>Not resolved</td>
 </tr>
 <tr>
-<td>4.4 <code>candidates</code>, stricter sister</td>
+<td>Section 4.7, <code>candidates</code>, stricter sister</td>
 <td>1.1% [0.0, 3.2]</td>
 <td>3.4% [0.2, 9.2]</td>
 <td>Not resolved</td>
 </tr>
 <tr>
-<td>4.4 <code>related</code>, seeds 0-2</td>
+<td>Section 4.5, <code>related</code>, seeds 0-2</td>
 <td>3.6% [2.4, 4.7]</td>
 <td>18.8% [6.6, 31.0]</td>
 <td>Yes</td>
 </tr>
 <tr>
-<td>4.4 <code>related</code>, seeds 3-5</td>
+<td>Section 4.5, <code>related</code>, seeds 3-5</td>
 <td>3.2% [2.0, 4.4]</td>
 <td>20.4% [8.3, 34.8]</td>
 <td>Yes</td>
 </tr>
 <tr>
-<td>4.4 <code>related</code>, with oracle sound correspondences</td>
+<td>Section 4.5, <code>related</code>, with oracle sound correspondences</td>
 <td>5.7%</td>
 <td>35.6%</td>
 <td>Yes</td>
@@ -2071,9 +2080,12 @@ holds fewer than 2,906 texts.</p>
 <li><strong>Sister language.</strong> The sister keeps word order and morphology, shares source text with the
    hidden corpus (verbatim overlap 30-56% by language, corrected sister) and comes with oracle sound
    correspondences. Its distance is a free parameter. Sister tiers are optimistic: real relatives
-   score below the sister in every syllabic, logo-syllabic and alphabetic cell (Section 4.9).</li>
+   score below the sister in every syllabic, logo-syllabic and alphabetic cell (Section 4.9). The sister
+   step also re-spells Old Tamil and Sumerian logograms where no sound changes (Section 3.8).</li>
 <li><strong>Oracle script type and unit level in Task D.</strong> Real decipherers are not told the script type.</li>
-<li><strong>Positive controls are partial.</strong> The frozen EM matches Knight et al. (2006) at 417 letters, with word boundaries given. Rao et
+<li><strong>Positive controls are partial.</strong> The frozen EM matches Knight et al. (2006) at 417 letters, with word boundaries given.
+   On the benchmark's own corpora, given an identical relative, it recovers about half of the sign tokens
+   in alphabetic corpora but 1-8% in logographic and logo-syllabic ones (Section 3.10). Rao et
    al.'s estimator, implemented post hoc, reproduces their values within about 0.1, including the
    extremes and the band of languages, but the order among languages depends on choices their
    supplement leaves open. The
@@ -2127,11 +2139,12 @@ secretly disguised sister languages, so they cannot be matched against public so
 gets one scored submission per hidden round, Sumerian-derived corpora are excluded, and the static
 leaderboard marks entries that claim a real Indus decipherment.</p>
 <p>Every number here can be regenerated from the repository, with one exception: Old Tamil, whose
-Project Madurai text changed after it was fetched and was not pinned (limitation 19). Old Tamil values regenerate only as new draws, and so do values that use an Old Tamil text without
+Project Madurai text changed after it was fetched and was not pinned (limitation 19).
+Old Tamil values regenerate only as new draws, and so do values that use an Old Tamil text without
 hiding it: the adversarial control, calibrated to all language corpora, and a <code>candidates</code> or <code>none</code>
 result of another language whenever an Old Tamil reference wins the pick. In the entry-15 rerun the new
-Old Tamil reference won picks of the revised rule and the cognate matcher, never of the primary rule. Method code is frozen at the git tag
-<code>frozen-v1</code> and the data release at <code>data-v1</code>; later changes touch only data generation and analysis,
+Old Tamil reference won picks of the revised rule and the cognate matcher, never of the primary rule.
+Method code is frozen at the git tag <code>frozen-v1</code> and the data release at <code>data-v1</code>; later changes touch only data generation and analysis,
 selected per run profile, and each run records its sampler and sister version. Internally, samplers
 A and B are <code>generator v1</code> and <code>v2</code>, and the original, corrected and stricter sisters are
 <code>sister-v1</code>, <code>sister-v2</code> and <code>sister-v3</code>. Source texts are fetched by the user under their own
@@ -2472,7 +2485,7 @@ Appendix A and labelled there. Table 25 lists the tests.</p>
 <td>Analyses answering the referee-style review</td>
 <td>28 Nov, 33bde92, before any was run; amendments 1 and 2 (ea9d8b9, f0051d3) before any P5 corpus, amendment 3 (722a220) before it ran; post hoc in design</td>
 <td>Descriptive analyses with fixed definitions (Appendix A, row 35)</td>
-<td>Reported separately</td>
+<td>Reported in Sections 3.7, 3.8, 3.10, 4.1 and 4.3-4.6. P5: sampler B's spread across the box, 16.3 points, exceeds the sampler contrast of about 10 points, so the statement on duplicate rate and inventory was changed. Amendment 3: neither declared pattern held</td>
 </tr>
 </tbody>
 </table>
