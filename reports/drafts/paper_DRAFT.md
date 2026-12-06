@@ -1,6 +1,4 @@
-# DRAFT (for review; not for deposit)
-
-**Can Statistics Detect or Decipher an Indus-Sized Script? A Benchmark on Synthetic Corpora Matched to Indus Statistics**
+# Can Statistics Detect or Decipher an Indus-Sized Script? A Benchmark on Synthetic Corpora Matched to Indus Statistics
 
 Arnav Goel, Woodstock School, Mussoorie, India
 
