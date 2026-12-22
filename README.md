@@ -17,33 +17,33 @@ synthetic data. That is a necessary condition for a credible decipherment, not e
 
 ## Results at a glance
 
-All numbers are for synthetic Indus-like corpora (2,906 texts, mean 4.6 signs). None of them
-measures the Indus script itself.
+All numbers are for synthetic corpora matched to the Indus corpus in size and text length (2,906
+texts, mean 4.6 signs), except the Ugaritic check. None of them measures the Indus script itself.
 
-1. **Indus decipherability is underdetermined.** Two corpus properties that published Indus
-   statistics leave open dominate difficulty: the share of duplicate texts and the number of
-   sign variants. Inside the range bracketed by published values (duplicates 0.2-0.4,
-   inventory 400-700), with a related language among the candidates, the best method recovers
-   8.7% to 21.8% of sign tokens depending on the cell. Within one language and script, accuracy
-   moves by up to 62 points, and by 10 points or more for 4 of 10 combinations. Any single
-   difficulty number is unreliable. This dependence appears only when a relative is available
-   (see 3). Inventory is varied only through allographs, and no tested method merges allographs.
-   See [`reports/sensitivity/sensitivity.md`](reports/sensitivity/sensitivity.md).
-2. **A plug-in entropy ratio cannot tell synthetic languages from an i.i.d. random control at Indus
-   scale** (about 0.47 for both). Rao et al.'s smoothed estimator separates them clearly, but places
-   most structured non-linguistic systems, both synthetic and attested, within the range of the languages
-   (post hoc; [`reports/rao_kn/indus_point.md`](reports/rao_kn/indus_point.md)). Under the holdout calibration regime, the Rao-style
-   entropy classifier is not distinguishable from chance: balanced accuracy 0.57 [0.32, 0.81],
-   and 0.49 on fresh seeds.
-3. **Without a related language among the candidates, no tested method exceeds about 5% of
-   tokens.** This holds across the published range. The best cell anywhere on the
-   sensitivity grid reaches 7.1%, and no corpus reaches 50%.
-4. **More texts barely help.** Whether longer texts help depends on the generator.
+**Can statistics show that such a corpus records language?**
 
-Read [`reports/results/results.md`](reports/results/results.md) for all numbers with
-confidence intervals, and [`reports/calibration_report.md`](reports/calibration_report.md)
-for how closely the synthetic corpora match the Indus targets. The draft paper is
-[`reports/methods_report.md`](reports/methods_report.md).
+1. A plug-in entropy ratio over all signs cannot tell synthetic languages from an i.i.d. random
+   control at this size.
+2. Rao et al.'s smoothed estimator (implemented post hoc) separates both of their baselines, but places
+   most structured non-linguistic systems within the range of the languages.
+
+**Could it be deciphered if it did?**
+
+3. Without a related language, mean recovery is at or below 3.3% of sign tokens under the primary
+   selection rule, and 4.8% under a revised one, in every main run.
+4. With an artificially close synthetic relative among the candidates, longer inscriptions help more
+   than more inscriptions at equal total size.
+5. Two text samplers that both match the corpus size and text length differ three- to fivefold in
+   recovery, so any single difficulty number is unreliable.
+6. On real Ugaritic with Hebrew as the relative, a pre-registered 50% target failed (33.9%).
+
+The paper, with all limitations and post-hoc decisions, is
+[`reports/drafts/paper_DRAFT.md`](reports/drafts/paper_DRAFT.md).
+
+Version 1 results, including the sensitivity map: [`reports/results/results.md`](reports/results/results.md),
+[`reports/sensitivity/sensitivity.md`](reports/sensitivity/sensitivity.md) and the version 1 report,
+[`reports/methods_report.md`](reports/methods_report.md). How closely the version 1 corpora match the Indus
+targets: [`reports/calibration_report.md`](reports/calibration_report.md).
 
 ## Method in one paragraph
 
@@ -121,6 +121,9 @@ coordinate in a space we defined.* The fixes are built in:
 
 ## Known limitations and future work
 
+This list dates from version 1. The current list is Section 5 of the
+[paper](reports/drafts/paper_DRAFT.md).
+
 - **The sister-language distance sweep does not measure distance.** A regular, bijective sound
   change is a relabelling of units, which a substitution solver absorbs completely. Combined with
   credit for cognate readings, this means that varying the sound-change rate barely moves Task D
@@ -147,7 +150,9 @@ coordinate in a space we defined.* The fixes are built in:
 
 ## How results are reported (after an adversarial review of the first draft)
 
-- **Methods were frozen before the final run** at git tag `frozen-v1`.
+- **Methods were frozen before the final runs**, at git tags `frozen-v1` (version 1) and `frozen-v2.1`
+  (version 2). `scripts/v2/final_v2.py` runs only on a tree that matches `frozen-v2.1` outside `reports/`
+  and `docs/`; check out that tag to rerun it.
 - **Task D headlines use only the Indus-relevant knowledge tiers** (`candidates`, `none`). The
   close-relative tier is shown separately as an upper bound, with the sister-language distance
   swept over 4 levels, and with a run where the script type is predicted instead of given.
@@ -169,7 +174,7 @@ coordinate in a space we defined.* The fixes are built in:
 python3.11 -m pip install -e ".[dev]"
 ibdb reproduce --profile full     # fetch -> prepare -> calibrate -> run -> report  (hours on 4 cores)
 ibdb reproduce --profile quick    # smaller sweep for a smoke run
-pytest                            # unit tests (no downloads needed)
+pytest                            # some tests in tests/test_entry11.py need the fetched and prepared texts
 ```
 
 Individual steps: `ibdb fetch`, `ibdb prepare`, `ibdb calibrate`, `ibdb run`, `ibdb report`.
