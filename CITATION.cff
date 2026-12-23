@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite it as below."
+title: "Can Statistics Detect or Decipher an Indus-Sized Script? A Benchmark on Synthetic Corpora Matched to Indus Statistics"
+type: software
+authors:
+  - given-names: Arnav
+    family-names: Goel
+    affiliation: "Woodstock School, Mussoorie, India"
+repository-code: "https://github.com/ArnavGoel98/indus-blind-benchmark"
+license: MIT

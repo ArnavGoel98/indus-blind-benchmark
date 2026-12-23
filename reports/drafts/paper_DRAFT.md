@@ -176,9 +176,6 @@ inscribed objects at Harappa differ by type and period: seals are almost all uni
 occur as copies or same-mold duplicates, and the script changed over roughly 700 years. We use these
 statements only qualitatively (Section 4.11).
 
-[Reviewer: see `reports/drafts/citation_check_2026-10-05.md`. Sproat (2010) and Sproat (2014) verified;
-Lee, Jonathan & Ziman (2010) verified (volume and pages from the Crossref record, 2026-11-27). Rao et al. (2010), the reply to Sproat (2010), now cited (Crossref, 2026-11-28); Rao (2010) not cited.]
-
 ## 3. Benchmark design
 
 ### 3.1 Sources and scripts
@@ -1299,13 +1296,13 @@ Appendix A and labelled there. Table 25 lists the tests.
 
 ## Back matter
 
-**Data and code availability.** Code, configurations and run records are available from the author on request.
+**Data and code availability.** Code, configurations and run records are at https://github.com/ArnavGoel98/indus-blind-benchmark.
+Source texts are not redistributed there; `DATA_LICENSES.md` lists their terms and the code fetches them.
 
 **Acknowledgements.** I thank Richard Sproat for permission to use his non-linguistic symbol corpora, and for comments on a
-draft. The kamon control uses the Sakana AI Kamon dataset (Sproat 2026), CC BY-SA 4.0. Code was developed with AI coding assistance.
-
-[Reviewer: names of J. M. Kenoyer or S. Houston are added only after each confirms.]
-
+draft. The kamon control uses the Sakana AI Kamon dataset (Sproat 2026), CC BY-SA 4.0. An AI assistant (Claude, Anthropic) wrote the code, ran
+the experiments and drafted much of the text. The author chose the questions and design, set the rules the work
+followed, reviewed the results, approved the changes and is responsible for the content.
 
 **Appendices.** Analysis history (Appendix A); sweep maps and tables, primary (`reports/sensitivity/`) and original sister (`reports/sensitivity/appendix_sister_v1/`); calibration, full result tables, sensitivity tables, the rule comparison, the audit,
 the original, corrected and stricter sister comparisons, and method deviations.
