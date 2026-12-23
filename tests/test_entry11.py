@@ -10,6 +10,11 @@ os.environ.setdefault("IBDB_SISTER_VERSION", "v2")
 from ibdb import relative_cd as RC  # noqa: E402
 from ibdb.data import dravidian as D  # noqa: E402
 from ibdb.data import relatives as R  # noqa: E402
+from ibdb.paths import raw_dir, segments_dir  # noqa: E402
+
+needs_texts = pytest.mark.skipif(
+    not (segments_dir() / "finnish.json.gz").exists() or not (raw_dir() / "relatives").exists(),
+    reason="source texts not fetched and prepared")
 
 ADDED = {("finnish", "estonian"): {"õ", "ü"}, ("tamil", "malayalam"): {"ṛ"}, ("tamil", "kannada"): {"ṛ"},
          ("latin", "italian"): set()}
@@ -20,6 +25,7 @@ def _old(rel):
     return dataclasses.replace(rel, vowels=frozenset())
 
 
+@needs_texts
 def test_added_vowels_are_exactly_the_declared_ones():
     for (h, r), added in ADDED.items():
         assert set(RC.real_relative(h, r).vowels - RC._vowels(h)) == added, (h, r)
@@ -27,12 +33,14 @@ def test_added_vowels_are_exactly_the_declared_ones():
     assert D.vowel_letters("malayalam") == D.vowel_letters("kannada")
 
 
+@needs_texts
 def test_toy_word_is_cut_with_the_relatives_vowels():
     rel = RC.Relative("toy", "x", [[("s", "õ", "n", "a")]], {}, {}, frozenset("õ"))
     assert RC.reference(_old(rel), "syllabic", "finnish").texts == [["s", "õ", "na"]]
     assert RC.reference(rel, "syllabic", "finnish").texts == [["sõ", "na"]]
 
 
+@needs_texts
 @pytest.mark.parametrize("pair", [("finnish", "estonian"), ("tamil", "malayalam"), ("tamil", "kannada")])
 def test_added_vowels_end_their_syllable(pair):
     h, r = pair
@@ -57,6 +65,7 @@ def test_added_vowels_end_their_syllable(pair):
     assert changed > 0
 
 
+@needs_texts
 @pytest.mark.parametrize("pair", list(ADDED))
 def test_unchanged_references(pair):
     h, r = pair

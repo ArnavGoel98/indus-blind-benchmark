@@ -174,7 +174,7 @@ This list dates from version 1. The current list is Section 5 of the
 python3.11 -m pip install -e ".[dev]"
 ibdb reproduce --profile full     # fetch -> prepare -> calibrate -> run -> report  (hours on 4 cores)
 ibdb reproduce --profile quick    # smaller sweep for a smoke run
-pytest                            # some tests in tests/test_entry11.py need the fetched and prepared texts
+pytest                            # unit tests; those that need the source texts skip until they are fetched
 ```
 
 Individual steps: `ibdb fetch`, `ibdb prepare`, `ibdb calibrate`, `ibdb run`, `ibdb report`.
