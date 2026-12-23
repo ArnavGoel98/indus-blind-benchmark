@@ -1,0 +1,3178 @@
+{
+ "pair": {
+  "pair": "finnish-estonian",
+  "hidden": "finnish",
+  "relationship": "sister",
+  "mergers": 0,
+  "deleted": [],
+  "no_source": [
+   "b",
+   "c",
+   "d",
+   "f",
+   "g",
+   "j",
+   "p",
+   "v",
+   "y",
+   "z",
+   "ä",
+   "ö",
+   "š",
+   "ž"
+  ],
+  "as_written": {
+   "n_texts": 18664,
+   "n_words": 58926,
+   "n_units": 369658,
+   "point": {
+    "bigram_jsd": 0.2557115818888108,
+    "floor": 0.01544283629857443,
+    "jsd_above_floor": 0.2402687455902364,
+    "cognate_types": 0.08272140753781645,
+    "cognate_types_chance": 0.004024746600024811,
+    "cognate_types_cc": 0.07901467498227863,
+    "cognate_tokens": 0.14032753326509723,
+    "word_pairs_types": 0.004932052158892189,
+    "word_pairs_types_chance": 0.0,
+    "word_pairs_types_cc": 0.004932052158892189,
+    "verbatim_6plus": 0.01,
+    "n_verbatim_windows": 300
+   }
+  },
+  "normalised": {
+   "n_texts": 18664,
+   "n_words": 58926,
+   "n_units": 369658,
+   "point": {
+    "bigram_jsd": 0.1951589079932092,
+    "floor": 0.012160551295869912,
+    "jsd_above_floor": 0.1829983566973393,
+    "cognate_types": 0.11084808971383213,
+    "cognate_types_chance": 0.005005433601339955,
+    "cognate_types_cc": 0.10637510966073424,
+    "cognate_tokens": 0.16535312180143297,
+    "word_pairs_types": 0.00621582742272755,
+    "word_pairs_types_chance": 0.0,
+    "word_pairs_types_cc": 0.00621582742272755,
+    "verbatim_6plus": 0.013333333333333334,
+    "n_verbatim_windows": 300
+   },
+   "bootstrap": {
+    "jsd_above_floor": {
+     "lo": 0.17764835660306397,
+     "hi": 0.1855232875688963,
+     "mean": 0.18191777287563557,
+     "sd": 0.0019502190226362939
+    },
+    "cognate_types_cc": {
+     "lo": 0.08943194557042267,
+     "hi": 0.10676100134469359,
+     "mean": 0.09786927862982743,
+     "sd": 0.004349456639503151
+    },
+    "word_pairs_types_cc": {
+     "lo": 0.0036897887337883424,
+     "hi": 0.009027099903367291,
+     "mean": 0.006277815521174033,
+     "sd": 0.0014539854451395332
+    },
+    "verbatim_6plus": {
+     "lo": 0.009613853503184715,
+     "hi": 0.044403176515202224,
+     "mean": 0.024267204514321045,
+     "sd": 0.008694789049881335
+    }
+   }
+  }
+ },
+ "synthetic": {
+  "v1_like": {
+   "jsd_above_floor": 0.0037114363090968764,
+   "cognate_types_cc": 0.5388077640724357,
+   "word_pairs_types_cc": 0.10385611382628364,
+   "verbatim_6plus": 0.19750503999897273
+  },
+  "harsh": {
+   "jsd_above_floor": 0.15403901970005607,
+   "cognate_types_cc": 0.047511238523275635,
+   "word_pairs_types_cc": 0.0018653577943360845,
+   "verbatim_6plus": 0.0353197991704868
+  }
+ },
+ "verbatim": {
+  "n_windows_drawn": 6074,
+  "n_hits": 188,
+  "share": 0.030951596970694766,
+  "chance_share_mean": 0.0017647058823529412,
+  "chance_share_p95": 0.004215686274509808,
+  "n_distinct_hits": 168,
+  "hits_by_class": {
+   "across boundaries": 129,
+   "within words": 57,
+   "word": 2
+  },
+  "hits_normalised_only": null,
+  "hits_whole_multiword": 0,
+  "hits_in_10plus_relative_lines": 17,
+  "hits": [
+   {
+    "window": "e k a l l i s",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "miekallista"
+    ],
+    "relative_words_as_written": [
+     "kalevide",
+     "kallist"
+    ],
+    "n_relative_lines": 58,
+    "relative_line": "kalevite kallist leske",
+    "relative_line_as_printed": "Kalevide kallist leske",
+    "times_hit": 1
+   },
+   {
+    "window": "l i k u l t",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "veli",
+     "kulta"
+    ],
+    "relative_words_as_written": [
+     "kalli",
+     "kuldamõõga"
+    ],
+    "n_relative_lines": 49,
+    "relative_line": "siis saat kalli kultamõõka",
+    "relative_line_as_printed": "Siis saad kalli kuldamõõga,",
+    "times_hit": 1
+   },
+   {
+    "window": "a s t a t a",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "vastata"
+    ],
+    "relative_words_as_written": [
+     "tuttavasta",
+     "taludesta"
+    ],
+    "n_relative_lines": 14,
+    "relative_line": "tuttavasta talutesta",
+    "relative_line_as_printed": "Tuttavasta taludesta!",
+    "times_hit": 1
+   },
+   {
+    "window": "i k o l m e",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "kaksi",
+     "kolme"
+    ],
+    "relative_words_as_written": [
+     "läbi",
+     "kolme"
+    ],
+    "n_relative_lines": 13,
+    "relative_line": "läpi kolme kuninkriiki",
+    "relative_line_as_printed": "Läbi kolme kuningriigi,",
+    "times_hit": 1
+   },
+   {
+    "window": "s i m u s t",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "keksi",
+     "mustasen"
+    ],
+    "relative_words_as_written": [
+     "väsimusta"
+    ],
+    "n_relative_lines": 13,
+    "relative_line": "väsimusta puhkamaie",
+    "relative_line_as_printed": "Väsimusta puhkamaie;",
+    "times_hit": 1
+   },
+   {
+    "window": "i t s e s a",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "itse",
+     "savupanolle"
+    ],
+    "relative_words_as_written": [
+     "seitse",
+     "sala"
+    ],
+    "n_relative_lines": 11,
+    "relative_line": "seitse sala kuulajata",
+    "relative_line_as_printed": "Seitse sala kuulajada,",
+    "times_hit": 1
+   },
+   {
+    "window": "a l l e k a",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "alle",
+     "kattojen"
+    ],
+    "relative_words_as_written": [
+     "kõrgemalle",
+     "kaugemalle"
+    ],
+    "n_relative_lines": 8,
+    "relative_line": "kõrkemalle kaukemalle",
+    "relative_line_as_printed": "Kõrgemalle, kaugemalle;",
+    "times_hit": 1
+   },
+   {
+    "window": "m u s t a k",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "mustaksi"
+    ],
+    "relative_words_as_written": [
+     "kalmusta",
+     "kõneleb"
+    ],
+    "n_relative_lines": 8,
+    "relative_line": "taati kalmusta kõnelep",
+    "relative_line_as_printed": "Taati kalmusta kõneleb,",
+    "times_hit": 1
+   },
+   {
+    "window": "u u r e t s",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "suuret",
+     "sulhot"
+    ],
+    "relative_words_as_written": [
+     "suured",
+     "sõlgerinnad"
+    ],
+    "n_relative_lines": 8,
+    "relative_line": "sel on suuret sõlkerinnat",
+    "relative_line_as_printed": "Sel on suured sõlgerinnad,",
+    "times_hit": 1
+   },
+   {
+    "window": "a s a l m e",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "siikasalmet"
+    ],
+    "relative_words_as_written": [
+     "ja",
+     "salme"
+    ],
+    "n_relative_lines": 7,
+    "relative_line": "tähte peik ja salme neitu",
+    "relative_line_as_printed": "Tähte-peig ja Salme-neidu",
+    "times_hit": 1
+   },
+   {
+    "window": "a t l a i n",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "siltalauat",
+     "lainehille"
+    ],
+    "relative_words_as_written": [
+     "mõistusõnad",
+     "lainte"
+    ],
+    "n_relative_lines": 6,
+    "relative_line": "mõistusõnat lainte sänkist",
+    "relative_line_as_printed": "Mõistusõnad lainte sängist,",
+    "times_hit": 1
+   },
+   {
+    "window": "e m a h t i",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "remahti"
+    ],
+    "relative_words_as_written": [
+     "hingetõmbamise",
+     "mahti"
+    ],
+    "n_relative_lines": 6,
+    "relative_line": "hinketõmpamise mahti",
+    "relative_line_as_printed": "Hingetõmbamise mahti",
+    "times_hit": 1
+   },
+   {
+    "window": "i t s i k k",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "vitsikkohon"
+    ],
+    "relative_words_as_written": [
+     "kitsik",
+     "kohta"
+    ],
+    "n_relative_lines": 6,
+    "relative_line": "eka meie kitsik kohta",
+    "relative_line_as_printed": "Ega meie kitsik kohta,",
+    "times_hit": 1
+   },
+   {
+    "window": "m a a t a m",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "maata",
+     "mättähälle"
+    ],
+    "relative_words_as_written": [
+     "maada",
+     "markamata"
+    ],
+    "n_relative_lines": 6,
+    "relative_line": "meie maata markamata",
+    "relative_line_as_printed": "Meie maada markamata",
+    "times_hit": 1
+   },
+   {
+    "window": "a m a t t a",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "sortamatta"
+    ],
+    "relative_words_as_written": [
+     "tugevamad",
+     "taplusesse"
+    ],
+    "n_relative_lines": 5,
+    "relative_line": "tukevamat taplusesse",
+    "relative_line_as_printed": "Tugevamad taplusesse!",
+    "times_hit": 1
+   },
+   {
+    "window": "a s e l l e",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "lautsaselle"
+    ],
+    "relative_words_as_written": [
+     "nalja",
+     "selleks"
+    ],
+    "n_relative_lines": 5,
+    "relative_line": "sest saap nalja selleks korraks",
+    "relative_line_as_printed": "\"Sest saab nalja selleks korraks,",
+    "times_hit": 1
+   },
+   {
+    "window": "s e l a u l u",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "itse",
+     "laululle"
+    ],
+    "relative_words_as_written": [
+     "lapse",
+     "laulu"
+    ],
+    "n_relative_lines": 5,
+    "relative_line": "kuulivat nat lapse laulu",
+    "relative_line_as_printed": "Kuulivad nad lapse laulu,",
+    "times_hit": 1
+   },
+   {
+    "window": "u a n t e m",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "rauan",
+     "tempasi"
+    ],
+    "relative_words_as_written": [
+     "märku",
+     "andemaie"
+    ],
+    "n_relative_lines": 5,
+    "relative_line": "metsat märku antemaie",
+    "relative_line_as_printed": "Metsad, märku andemaie,",
+    "times_hit": 1
+   },
+   {
+    "window": "a l l a k a",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "alla",
+     "kasvon"
+    ],
+    "relative_words_as_written": [
+     "alla",
+     "kana"
+    ],
+    "n_relative_lines": 4,
+    "relative_line": "muna alla kana peale",
+    "relative_line_as_printed": "Muna alla, kana peale,",
+    "times_hit": 1
+   },
+   {
+    "window": "e n t a k o",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "tarpehen",
+     "takoa"
+    ],
+    "relative_words_as_written": [
+     "venda",
+     "koduje"
+    ],
+    "n_relative_lines": 4,
+    "relative_line": "viis veel venta kotuje",
+    "relative_line_as_printed": "Viis veel venda koduje,",
+    "times_hit": 1
+   },
+   {
+    "window": "e s k e l l",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "keskelle"
+    ],
+    "relative_words_as_written": [
+     "keskel",
+     "laia"
+    ],
+    "n_relative_lines": 4,
+    "relative_line": "keskel laia laenesita",
+    "relative_line_as_printed": "Keskel laia laenesida,",
+    "times_hit": 1
+   },
+   {
+    "window": "k a u n i s k",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "kaunis",
+     "käytettihin"
+    ],
+    "relative_words_as_written": [
+     "kaunis",
+     "kari"
+    ],
+    "n_relative_lines": 4,
+    "relative_line": "kaunis kari repasita",
+    "relative_line_as_printed": "Kaunis kari rebasida.",
+    "times_hit": 1
+   },
+   {
+    "window": "k e s k e l l",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "keskellä"
+    ],
+    "relative_words_as_written": [
+     "keskel",
+     "laia"
+    ],
+    "n_relative_lines": 4,
+    "relative_line": "keskel laia laenesita",
+    "relative_line_as_printed": "Keskel laia laenesida,",
+    "times_hit": 1
+   },
+   {
+    "window": "l e m a i l",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "näille",
+     "maille"
+    ],
+    "relative_words_as_written": [
+     "ülemaile"
+    ],
+    "n_relative_lines": 4,
+    "relative_line": "ülemaile jumalaile",
+    "relative_line_as_printed": "Ülemaile jumalaile!",
+    "times_hit": 1
+   },
+   {
+    "window": "n k u u l u",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "äänen",
+     "kuulumista"
+    ],
+    "relative_words_as_written": [
+     "hakkan",
+     "kuulutama"
+    ],
+    "n_relative_lines": 4,
+    "relative_line": "kui mina hakkan kuulutama",
+    "relative_line_as_printed": "Kui mina hakkan kuulutama,",
+    "times_hit": 1
+   },
+   {
+    "window": "t m e r t a",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "kourat",
+     "merta"
+    ],
+    "relative_words_as_written": [
+     "läksid",
+     "merda"
+    ],
+    "n_relative_lines": 4,
+    "relative_line": "läksit merta pühkimaie",
+    "relative_line_as_printed": "Läksid merda pühkimaie,",
+    "times_hit": 1
+   },
+   {
+    "window": "a a n u t k a",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "saanutkana"
+    ],
+    "relative_words_as_written": [
+     "saanud",
+     "kaugemalle"
+    ],
+    "n_relative_lines": 3,
+    "relative_line": "kust ei saanut kaukemalle",
+    "relative_line_as_printed": "Kust ei saanud kaugemalle.",
+    "times_hit": 1
+   },
+   {
+    "window": "a k a r t a",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "kaunihista",
+     "kartanosta"
+    ],
+    "relative_words_as_written": [
+     "ma",
+     "karda"
+    ],
+    "n_relative_lines": 3,
+    "relative_line": "ei ma karta kurja karja",
+    "relative_line_as_printed": "\"Ei ma karda kurja karja,",
+    "times_hit": 1
+   },
+   {
+    "window": "a l e h e t",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "siepalehet"
+    ],
+    "relative_words_as_written": [
+     "lepasta",
+     "lehed"
+    ],
+    "n_relative_lines": 3,
+    "relative_line": "lepasta lehet lähevat",
+    "relative_line_as_printed": "Lepasta lehed lähevad,",
+    "times_hit": 1
+   },
+   {
+    "window": "a n t a k o",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "olan",
+     "takoa"
+    ],
+    "relative_words_as_written": [
+     "kanda",
+     "koduje"
+    ],
+    "n_relative_lines": 3,
+    "relative_line": "tahtis kanta kotuje",
+    "relative_line_as_printed": "Tahtis kanda koduje",
+    "times_hit": 1
+   },
+   {
+    "window": "a t a l a u",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "satalauan"
+    ],
+    "relative_words_as_written": [
+     "nägemata",
+     "laulunäkki"
+    ],
+    "n_relative_lines": 3,
+    "relative_line": "näkemata laulunäkki",
+    "relative_line_as_printed": "Nägemata laulunäkki,",
+    "times_hit": 1
+   },
+   {
+    "window": "a t a r k a s",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "ja",
+     "tarkastanut"
+    ],
+    "relative_words_as_written": [
+     "sõnatarka",
+     "soovitama"
+    ],
+    "n_relative_lines": 3,
+    "relative_line": "sõnatarka soovitama",
+    "relative_line_as_printed": "Sõnatarka soovitama.\"",
+    "times_hit": 1
+   },
+   {
+    "window": "i n a i s e",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "aivinaisen"
+    ],
+    "relative_words_as_written": [
+     "mina",
+     "ise"
+    ],
+    "n_relative_lines": 3,
+    "relative_line": "mina ise väike meesi",
+    "relative_line_as_printed": "\"Mina ise, väike meesi,",
+    "times_hit": 1
+   },
+   {
+    "window": "i t a s s a",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "aitassamme"
+    ],
+    "relative_words_as_written": [
+     "kuidas",
+     "saare"
+    ],
+    "n_relative_lines": 3,
+    "relative_line": "kuitas saare taati kana",
+    "relative_line_as_printed": "Kuidas Saare taadi kana,",
+    "times_hit": 1
+   },
+   {
+    "window": "i t u l i s",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "tavoitti",
+     "tulisoroista"
+    ],
+    "relative_words_as_written": [
+     "peeti",
+     "tulist"
+    ],
+    "n_relative_lines": 3,
+    "relative_line": "miska peeti tulist mõõka",
+    "relative_line_as_printed": "Miska peeti tulist mõõka,",
+    "times_hit": 1
+   },
+   {
+    "window": "k i l a u l",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "minäki",
+     "laula"
+    ],
+    "relative_words_as_written": [
+     "vokilaulud"
+    ],
+    "n_relative_lines": 3,
+    "relative_line": "vanaeite vokilaulut",
+    "relative_line_as_printed": "Vanaeide vokilaulud,",
+    "times_hit": 1
+   },
+   {
+    "window": "l i t t o a",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "valittoani"
+    ],
+    "relative_words_as_written": [
+     "olid",
+     "toaseinad"
+    ],
+    "n_relative_lines": 3,
+    "relative_line": "kullast olit toaseinat",
+    "relative_line_as_printed": "Kullast olid toaseinad,",
+    "times_hit": 1
+   },
+   {
+    "window": "n l i n n a",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "neien",
+     "linnan"
+    ],
+    "relative_words_as_written": [
+     "tahan",
+     "linnad"
+    ],
+    "n_relative_lines": 3,
+    "relative_line": "tahan linnat tukevuseks",
+    "relative_line_as_printed": "Tahan linnad tugevuseks",
+    "times_hit": 1
+   },
+   {
+    "window": "o l i k u l l",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "oli",
+     "kullervo"
+    ],
+    "relative_words_as_written": [
+     "oli",
+     "kulla"
+    ],
+    "n_relative_lines": 3,
+    "relative_line": "üks oli kulla kuusemetsa",
+    "relative_line_as_printed": "Üks oli kulla kuusemetsa,",
+    "times_hit": 1
+   },
+   {
+    "window": "u t u i s a",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "joutuisa"
+    ],
+    "relative_words_as_written": [
+     "tuuleõhu",
+     "tuisatelles"
+    ],
+    "n_relative_lines": 3,
+    "relative_line": "tuuleõhu tuisatelles",
+    "relative_line_as_printed": "Tuuleõhu tuisatelles",
+    "times_hit": 1
+   },
+   {
+    "window": "a h a i s t",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "koivahaista"
+    ],
+    "relative_words_as_written": [
+     "taha",
+     "istutie"
+    ],
+    "n_relative_lines": 2,
+    "relative_line": "laua taha istutie",
+    "relative_line_as_printed": "Laua taha. istutie;",
+    "times_hit": 1
+   },
+   {
+    "window": "a h i n t a",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "pahinta"
+    ],
+    "relative_words_as_written": [
+     "mõõga",
+     "hinda"
+    ],
+    "n_relative_lines": 2,
+    "relative_line": "mõõka hinta meie maale",
+    "relative_line_as_printed": "Mõõga hinda meie maale,",
+    "times_hit": 1
+   },
+   {
+    "window": "a m m i k a s",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "tammi",
+     "kasvanunna"
+    ],
+    "relative_words_as_written": [
+     "tammi",
+     "kasvas"
+    ],
+    "n_relative_lines": 2,
+    "relative_line": "tammi tõusis tammi kasvas",
+    "relative_line_as_printed": "Tammi tõusis, tammi kasvas,",
+    "times_hit": 1
+   },
+   {
+    "window": "a n a i s e",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "saajanaisen"
+    ],
+    "relative_words_as_written": [
+     "küla",
+     "naised"
+    ],
+    "n_relative_lines": 2,
+    "relative_line": "küla naiset kamperila",
+    "relative_line_as_printed": "Küla naised kamberila.",
+    "times_hit": 1
+   },
+   {
+    "window": "a s a a t a",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "sanoa",
+     "saata"
+    ],
+    "relative_words_as_written": [
+     "välja",
+     "saada"
+    ],
+    "n_relative_lines": 2,
+    "relative_line": "sealt ei võinut välja saata",
+    "relative_line_as_printed": "Sealt ei võinud välja saada,",
+    "times_hit": 1
+   },
+   {
+    "window": "e m u l l e",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "tee",
+     "mulle"
+    ],
+    "relative_words_as_written": [
+     "ütle",
+     "mulle"
+    ],
+    "n_relative_lines": 2,
+    "relative_line": "ütle mulle vanarauka",
+    "relative_line_as_printed": "Ütle mulle, vanarauka,",
+    "times_hit": 1
+   },
+   {
+    "window": "i i e t k u u e t",
+    "length": 9,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "viiet",
+     "kuuet"
+    ],
+    "relative_words_as_written": [
+     "viied",
+     "kuued"
+    ],
+    "n_relative_lines": 2,
+    "relative_line": "viiet kuuet viinakruusit",
+    "relative_line_as_printed": "Viied, kuued viinakruusid,",
+    "times_hit": 1
+   },
+   {
+    "window": "l l e k a s",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "kaunihille",
+     "kasvoilleni"
+    ],
+    "relative_words_as_written": [
+     "kõrgemalle",
+     "kasvanekse"
+    ],
+    "n_relative_lines": 2,
+    "relative_line": "kõrkemalle kasvanekse",
+    "relative_line_as_printed": "Kõrgemalle kasvanekse,",
+    "times_hit": 1
+   },
+   {
+    "window": "m a a l l e",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "maalle"
+    ],
+    "relative_words_as_written": [
+     "ema",
+     "alles"
+    ],
+    "n_relative_lines": 2,
+    "relative_line": "ema alles hautumata",
+    "relative_line_as_printed": "Ema alles haudumata,",
+    "times_hit": 1
+   },
+   {
+    "window": "m u k a h a n",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "mukahan"
+    ],
+    "relative_words_as_written": [
+     "rammu",
+     "kahandaja"
+    ],
+    "n_relative_lines": 2,
+    "relative_line": "kanke rammu kahantaja",
+    "relative_line_as_printed": "Kange rammu kahandaja!\"",
+    "times_hit": 2
+   },
+   {
+    "window": "n n a l i i",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "kivilinna",
+     "liitättele"
+    ],
+    "relative_words_as_written": [
+     "ranna",
+     "liivikuila"
+    ],
+    "n_relative_lines": 2,
+    "relative_line": "lääne ranna liivikuila",
+    "relative_line_as_printed": "Lääne ranna liivikuila",
+    "times_hit": 1
+   },
+   {
+    "window": "o n s i i t",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "on",
+     "siitä"
+    ],
+    "relative_words_as_written": [
+     "on",
+     "siidiliste"
+    ],
+    "n_relative_lines": 2,
+    "relative_line": "kui on siitiliste pitu",
+    "relative_line_as_printed": "Kui on siidiliste pidu,",
+    "times_hit": 1
+   },
+   {
+    "window": "s a a r e l l",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "saarella"
+    ],
+    "relative_words_as_written": [
+     "kõrgesaarel",
+     "laevad"
+    ],
+    "n_relative_lines": 2,
+    "relative_line": "kuitas kõrkesaarel laevat",
+    "relative_line_as_printed": "Kuidas Kõrgesaarel laevad,",
+    "times_hit": 1
+   },
+   {
+    "window": "s s a l a u",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "kanssa",
+     "laulamahan"
+    ],
+    "relative_words_as_written": [
+     "ladvissa",
+     "laulema"
+    ],
+    "n_relative_lines": 2,
+    "relative_line": "linnut latvissa laulema",
+    "relative_line_as_printed": "Linnud ladvissa laulema,",
+    "times_hit": 1
+   },
+   {
+    "window": "t a n t o a",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "soitantoa"
+    ],
+    "relative_words_as_written": [
+     "paelutan",
+     "toa"
+    ],
+    "n_relative_lines": 2,
+    "relative_line": "paelutan toa pikkuset",
+    "relative_line_as_printed": "Paelutan toa pikkused,",
+    "times_hit": 1
+   },
+   {
+    "window": "t e l e i k",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "äitteleikse"
+    ],
+    "relative_words_as_written": [
+     "käikidel",
+     "ei",
+     "kinnitusta"
+    ],
+    "n_relative_lines": 2,
+    "relative_line": "käikitel ei kinnitusta",
+    "relative_line_as_printed": "Käikidel ei kinnitusta?",
+    "times_hit": 1
+   },
+   {
+    "window": "t k i n t a",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "vaskikirjat",
+     "kintahissa"
+    ],
+    "relative_words_as_written": [
+     "vaskised",
+     "kindad"
+    ],
+    "n_relative_lines": 2,
+    "relative_line": "vaskiset kintat käessa",
+    "relative_line_as_printed": "Vaskised kindad käessa,",
+    "times_hit": 1
+   },
+   {
+    "window": "t s e s a m",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "itse",
+     "sampoa"
+    ],
+    "relative_words_as_written": [
+     "seitse",
+     "sammusidujaida"
+    ],
+    "n_relative_lines": 2,
+    "relative_line": "seitse sammusitujaita",
+    "relative_line_as_printed": "Seitse sammusidujaida!",
+    "times_hit": 1
+   },
+   {
+    "window": "a h a n s a",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "korjahansa"
+    ],
+    "relative_words_as_written": [
+     "tahan",
+     "sajakordselt"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "siisap tahan sajakortselt",
+    "relative_line_as_printed": "Siisap tahan sajakordselt",
+    "times_hit": 1
+   },
+   {
+    "window": "a h t i k i",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "kilahti",
+     "kivi"
+    ],
+    "relative_words_as_written": [
+     "lahti",
+     "kista"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "kaljuseinast lahti kista",
+    "relative_line_as_printed": "Kaljuseinast lahti kista,",
+    "times_hit": 1
+   },
+   {
+    "window": "a i t s e s t",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "huolta",
+     "itsestäniki"
+    ],
+    "relative_words_as_written": [
+     "kaitses",
+     "tulekibemeida"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "kaitses tulekipemeita",
+    "relative_line_as_printed": "Kaitses tulekibemeida,",
+    "times_hit": 1
+   },
+   {
+    "window": "a k e n e m",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "pakenemahan"
+    ],
+    "relative_words_as_written": [
+     "mäeharjakene",
+     "määras"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "mäeharjakene määras",
+    "relative_line_as_printed": "Mäeharjakene määras",
+    "times_hit": 1
+   },
+   {
+    "window": "a k s i r u",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "luojaksi",
+     "rupesi"
+    ],
+    "relative_words_as_written": [
+     "kivisambaks",
+     "iru"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "kivisampaks iru mäele",
+    "relative_line_as_printed": "Kivisambaks Iru mäele.",
+    "times_hit": 1
+   },
+   {
+    "window": "a l l u s t",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "tallustella"
+    ],
+    "relative_words_as_written": [
+     "laentepinnal",
+     "lustiliste"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "laentepinnal lustiliste",
+    "relative_line_as_printed": "Laentepinnal lustiliste",
+    "times_hit": 1
+   },
+   {
+    "window": "a l t a s e l",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "alta",
+     "selvien"
+    ],
+    "relative_words_as_written": [
+     "alta",
+     "seletada"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "sampla alta seletata",
+    "relative_line_as_printed": "Sambla alta seletada,",
+    "times_hit": 1
+   },
+   {
+    "window": "a n a k a n a",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "rumanakana"
+    ],
+    "relative_words_as_written": [
+     "vana",
+     "kana"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "kui on vaenus vana kana",
+    "relative_line_as_printed": "Kui on vaenus vana kana.",
+    "times_hit": 1
+   },
+   {
+    "window": "a n k a n a",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "karvankana"
+    ],
+    "relative_words_as_written": [
+     "korjan",
+     "kanarbikust"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "küllap korjan kanarpikust",
+    "relative_line_as_printed": "Küllap korjan kanarbikust,",
+    "times_hit": 1
+   },
+   {
+    "window": "a n k u u l u",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "kurjan",
+     "kuuluvilta"
+    ],
+    "relative_words_as_written": [
+     "hakkan",
+     "kuulutama"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "kui mina hakkan kuulutama",
+    "relative_line_as_printed": "Kui mina hakkan kuulutama,",
+    "times_hit": 1
+   },
+   {
+    "window": "a n n a k e",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "kolmanna",
+     "kesänä"
+    ],
+    "relative_words_as_written": [
+     "jalakannakesed"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "kerket jalakannakeset",
+    "relative_line_as_printed": "Kerged jalakannakesed",
+    "times_hit": 1
+   },
+   {
+    "window": "a t t u l e h",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "pihlajat",
+     "tulehen"
+    ],
+    "relative_words_as_written": [
+     "hakkasivad",
+     "tulehargid"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "hakkasivat tuleharkit",
+    "relative_line_as_printed": "Hakkasivad tulehargid,",
+    "times_hit": 1
+   },
+   {
+    "window": "e i e t a r",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "neiet",
+     "arvelevat"
+    ],
+    "relative_words_as_written": [
+     "meie",
+     "targad"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "tähentasit meie tarkat",
+    "relative_line_as_printed": "Tähendasid meie targad,",
+    "times_hit": 1
+   },
+   {
+    "window": "e i l a s k",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "ei",
+     "laske"
+    ],
+    "relative_words_as_written": [
+     "ei",
+     "lasknud"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "mänk ei lasknut noorel mehel",
+    "relative_line_as_printed": "Mäng ei lasknud noorel mehel",
+    "times_hit": 1
+   },
+   {
+    "window": "e l e m a h a",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "sanelemahan"
+    ],
+    "relative_words_as_written": [
+     "mäele",
+     "maha"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "mäele maha muru peale",
+    "relative_line_as_printed": "Mäele maha muru peale.",
+    "times_hit": 1
+   },
+   {
+    "window": "e l i n e i",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "mielineiti"
+    ],
+    "relative_words_as_written": [
+     "neli",
+     "neidu"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "tuli vastu neli neitu",
+    "relative_line_as_printed": "Tuli vastu neli neidu,",
+    "times_hit": 1
+   },
+   {
+    "window": "e n e e l a",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "lienee",
+     "lapissa"
+    ],
+    "relative_words_as_written": [
+     "kohe",
+     "neelab"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "nõrkentusta kohe neelap",
+    "relative_line_as_printed": "Nõrgendusta kohe neelab.",
+    "times_hit": 1
+   },
+   {
+    "window": "e n n e i t",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "en",
+     "neitipäiviltäni"
+    ],
+    "relative_words_as_written": [
+     "enne",
+     "idanenud"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "itut enne itanenut",
+    "relative_line_as_printed": "Idud enne idanenud,",
+    "times_hit": 1
+   },
+   {
+    "window": "e n t i s i l",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "entisille"
+    ],
+    "relative_words_as_written": [
+     "lõuendisi",
+     "lõngakesi"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "lõuentisi lõnkakesi",
+    "relative_line_as_printed": "Lõuendisi lõngakesi;",
+    "times_hit": 1
+   },
+   {
+    "window": "e t n a i s e",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "kyläiset",
+     "naiset"
+    ],
+    "relative_words_as_written": [
+     "teised",
+     "naisepojad"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "tehku teiset naisepojat",
+    "relative_line_as_printed": "Tehku teised naisepojad,",
+    "times_hit": 1
+   },
+   {
+    "window": "e t t u n n",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "et",
+     "tunne"
+    ],
+    "relative_words_as_written": [
+     "selget",
+     "tunnismärki"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "säte selket tunnismärki",
+    "relative_line_as_printed": "Säde selget tunnismärki,",
+    "times_hit": 1
+   },
+   {
+    "window": "h a n t u l l e",
+    "length": 8,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "tupahan",
+     "tullessasi"
+    ],
+    "relative_words_as_written": [
+     "võhandulle"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "võhantulle jõutis väki",
+    "relative_line_as_printed": "Võhandulle jõudis vägi.",
+    "times_hit": 1
+   },
+   {
+    "window": "i k a t s e l",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "vaipui",
+     "katselijat"
+    ],
+    "relative_words_as_written": [
+     "käsikatsel"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "kus ta piti käsikatsel",
+    "relative_line_as_printed": "Kus ta pidi käsikatsel,",
+    "times_hit": 1
+   },
+   {
+    "window": "i k k a r a",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "pikkarainen"
+    ],
+    "relative_words_as_written": [
+     "pikka",
+     "rahulikku"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "pikka rahulikku põlve",
+    "relative_line_as_printed": "Pikka rahulikku põlve,",
+    "times_hit": 1
+   },
+   {
+    "window": "i k s e n o",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "pistäiksen",
+     "on"
+    ],
+    "relative_words_as_written": [
+     "piksenooli"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "piksenooli puutumine",
+    "relative_line_as_printed": "Piksenooli puutumine",
+    "times_hit": 1
+   },
+   {
+    "window": "i k u i s e",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "ikuisen"
+    ],
+    "relative_words_as_written": [
+     "nii",
+     "kui",
+     "seased"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "nii kui seaset õhtu ilul",
+    "relative_line_as_printed": "Nii kui seased õhtu ilul,",
+    "times_hit": 1
+   },
+   {
+    "window": "i k u u t a k",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "kantoi",
+     "kuuta",
+     "kaksi"
+    ],
+    "relative_words_as_written": [
+     "ei",
+     "kuuda",
+     "kumendamas"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "öö ei kuuta kumentamas",
+    "relative_line_as_printed": "Öö ei kuuda kumendamas",
+    "times_hit": 1
+   },
+   {
+    "window": "i l l a m a i",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "omilla",
+     "mailla"
+    ],
+    "relative_words_as_written": [
+     "pillamaie"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "meie pitu pillamaie",
+    "relative_line_as_printed": "Meie pidu pillamaie!\"",
+    "times_hit": 1
+   },
+   {
+    "window": "i l l e t e",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "maille",
+     "tervehenä"
+    ],
+    "relative_words_as_written": [
+     "lilledessa"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "arut õitsvat lilletessa",
+    "relative_line_as_printed": "Arud õitsvad lilledessa.",
+    "times_hit": 1
+   },
+   {
+    "window": "i n n i m e",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "noin",
+     "nimesi"
+    ],
+    "relative_words_as_written": [
+     "kinni",
+     "merepinda"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "peitis kinni merepinta",
+    "relative_line_as_printed": "Peitis kinni merepinda,",
+    "times_hit": 3
+   },
+   {
+    "window": "i n t u n e",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "lintunen"
+    ],
+    "relative_words_as_written": [
+     "närtsind",
+     "unenägu"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "mis kui närtsint unenäku",
+    "relative_line_as_printed": "Mis kui närtsind unenägu,",
+    "times_hit": 1
+   },
+   {
+    "window": "i s e t s i",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "leppäiset",
+     "sivakat"
+    ],
+    "relative_words_as_written": [
+     "siidilised",
+     "sirgusivad"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "siitiliset sirkusivat",
+    "relative_line_as_printed": "Siidilised sirgusivad.\"",
+    "times_hit": 1
+   },
+   {
+    "window": "i s t a m a t t",
+    "length": 8,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "paistamatta"
+    ],
+    "relative_words_as_written": [
+     "märkamista",
+     "mattis"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "meele märkamista mattis",
+    "relative_line_as_printed": "Meele-märkamista mattis,",
+    "times_hit": 1
+   },
+   {
+    "window": "i t s i k k o",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "vitsikkohon"
+    ],
+    "relative_words_as_written": [
+     "kitsik",
+     "kohta"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "eka meie kitsik kohta",
+    "relative_line_as_printed": "Ega meie kitsik kohta,",
+    "times_hit": 1
+   },
+   {
+    "window": "k a k u l l a",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "jonka",
+     "kullalla"
+    ],
+    "relative_words_as_written": [
+     "mõõka",
+     "kullakaupa"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "see on mõõka kullakaupa",
+    "relative_line_as_printed": "See on mõõka kullakaupa,",
+    "times_hit": 1
+   },
+   {
+    "window": "k a l a k a l",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "kala",
+     "kalanen"
+    ],
+    "relative_words_as_written": [
+     "kala",
+     "kaldale"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "taat viis kala kaltale",
+    "relative_line_as_printed": "Taat viis kala kaldale,",
+    "times_hit": 1
+   },
+   {
+    "window": "k a n n a m e",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "kanna",
+     "mettä"
+    ],
+    "relative_words_as_written": [
+     "kanna",
+     "merekalda"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "kanna merekalta alle",
+    "relative_line_as_printed": "Kanna merekalda′ alle!\"",
+    "times_hit": 1
+   },
+   {
+    "window": "k a o t a k",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "kaota",
+     "kalevalaista"
+    ],
+    "relative_words_as_written": [
+     "kaota",
+     "käesta"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "kaota käesta koturata",
+    "relative_line_as_printed": "Kaota käesta kodurada:",
+    "times_hit": 1
+   },
+   {
+    "window": "k a u n i s k a",
+    "length": 8,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "kaunis",
+     "karva"
+    ],
+    "relative_words_as_written": [
+     "kaunis",
+     "kari"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "kaunis kari repasita",
+    "relative_line_as_printed": "Kaunis kari rebasida.",
+    "times_hit": 2
+   },
+   {
+    "window": "k o l m a s r",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "kolmas",
+     "runo"
+    ],
+    "relative_words_as_written": [
+     "kolmas",
+     "ranna"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "kolmas ranna kaljutelta",
+    "relative_line_as_printed": "Kolmas ranna kaljudelta,",
+    "times_hit": 1
+   },
+   {
+    "window": "k o r t t e",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "korttehella"
+    ],
+    "relative_words_as_written": [
+     "ükskord",
+     "tehti"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "ükskort ükskort tehti taevas",
+    "relative_line_as_printed": "Ükskord, ükskord tehti taevas,",
+    "times_hit": 1
+   },
+   {
+    "window": "k u n i k o",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "kuni",
+     "koite"
+    ],
+    "relative_words_as_written": [
+     "kuni",
+     "kogemata"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "kuni kokemata õnnel",
+    "relative_line_as_printed": "Kuni kogemata õnnel",
+    "times_hit": 1
+   },
+   {
+    "window": "l a s k e m a h",
+    "length": 8,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "laskemahan"
+    ],
+    "relative_words_as_written": [
+     "laske",
+     "maha"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "laske maha ma paluksin",
+    "relative_line_as_printed": "Laske maha, ma paluksin,",
+    "times_hit": 1
+   },
+   {
+    "window": "l i t a n t",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "valitanta"
+    ],
+    "relative_words_as_written": [
+     "kallid",
+     "anded"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "kihla pantiks kallit antet",
+    "relative_line_as_printed": "Kihla pandiks kallid anded.\"",
+    "times_hit": 1
+   },
+   {
+    "window": "l i t n e i t",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "luulit",
+     "neito"
+    ],
+    "relative_words_as_written": [
+     "olid",
+     "neitsid"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "nõnta olit neitsit nooret",
+    "relative_line_as_printed": "Nõnda olid neitsid noored,",
+    "times_hit": 1
+   },
+   {
+    "window": "l u i t a l",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "selkäluita",
+     "luistamasta"
+    ],
+    "relative_words_as_written": [
+     "luida",
+     "ligimailta"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "leitis luita likimailta",
+    "relative_line_as_printed": "Leidis luida ligimailta,",
+    "times_hit": 1
+   },
+   {
+    "window": "m a a t a s",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "maata",
+     "saaren"
+    ],
+    "relative_words_as_written": [
+     "sammalmaada",
+     "soode"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "sammalmaata soote peale",
+    "relative_line_as_printed": "Sammalmaada soode peale.",
+    "times_hit": 1
+   },
+   {
+    "window": "m a k s a n n",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "maksannasta"
+    ],
+    "relative_words_as_written": [
+     "maksan",
+     "naeru"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "külap maksan naeru palka",
+    "relative_line_as_printed": "Külap maksan naeru palga.\"",
+    "times_hit": 1
+   },
+   {
+    "window": "n o m a t a",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "sanomata"
+    ],
+    "relative_words_as_written": [
+     "saan",
+     "omada"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "enne kui näha saan omata",
+    "relative_line_as_printed": "Enne kui näha saan omada.\"",
+    "times_hit": 1
+   },
+   {
+    "window": "n s i n u l t a",
+    "length": 8,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "kysyn",
+     "sinulta"
+    ],
+    "relative_words_as_written": [
+     "on",
+     "sinulta"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "kas see sõrmus on sinulta",
+    "relative_line_as_printed": "Kas see sõrmus on sinulta,",
+    "times_hit": 1
+   },
+   {
+    "window": "o r e t n e i",
+    "length": 7,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "nuoret",
+     "neiet"
+    ],
+    "relative_words_as_written": [
+     "noored",
+     "neiud"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "kus ei nutmas nooret neiut",
+    "relative_line_as_printed": "Kus ei nutmas noored neiud,",
+    "times_hit": 1
+   },
+   {
+    "window": "o r t a k o",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "vuorta",
+     "korkeata"
+    ],
+    "relative_words_as_written": [
+     "korda",
+     "kohendati"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "asju korta kohentati",
+    "relative_line_as_printed": "Asju korda kohendati.",
+    "times_hit": 1
+   },
+   {
+    "window": "s a a r e n",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "saaren"
+    ],
+    "relative_words_as_written": [
+     "saare",
+     "neidu"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "saare neitu sõprustanut",
+    "relative_line_as_printed": "Saare neidu sõbrustanud,",
+    "times_hit": 1
+   },
+   {
+    "window": "s e t l a u",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "lapset",
+     "lauloi"
+    ],
+    "relative_words_as_written": [
+     "teised",
+     "lauljad"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "teiset lauljat tammikusta",
+    "relative_line_as_printed": "Teised lauljad tammikusta:",
+    "times_hit": 1
+   },
+   {
+    "window": "s k i s e n",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "vaskisen"
+    ],
+    "relative_words_as_written": [
+     "kiljatelles",
+     "kisendama"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "kiljatelles kisentama",
+    "relative_line_as_printed": "Kiljatelles kisendama!",
+    "times_hit": 1
+   },
+   {
+    "window": "s t a t u u l e t",
+    "length": 9,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "vastatuulet"
+    ],
+    "relative_words_as_written": [
+     "vasta",
+     "tuuletarka"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "tuli vasta tuuletarka",
+    "relative_line_as_printed": "Tuli vasta tuuletarka,",
+    "times_hit": 1
+   },
+   {
+    "window": "t a h a l l",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "partahalle"
+    ],
+    "relative_words_as_written": [
+     "alta",
+     "halli"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "a asit alta halli ilma",
+    "relative_line_as_printed": "A′asid alta halli ilma,",
+    "times_hit": 1
+   },
+   {
+    "window": "t a m a t t",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "soutamatta"
+    ],
+    "relative_words_as_written": [
+     "märkamista",
+     "mattis"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "meele märkamista mattis",
+    "relative_line_as_printed": "Meele-märkamista mattis,",
+    "times_hit": 1
+   },
+   {
+    "window": "t a r a k e",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "rauasta",
+     "rakenna"
+    ],
+    "relative_words_as_written": [
+     "rauda",
+     "rakendame"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "röövlit rauta rakentame",
+    "relative_line_as_printed": "Röövlid rauda rakendame.\"",
+    "times_hit": 1
+   },
+   {
+    "window": "t i s a n o",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "ennätti",
+     "sanoa"
+    ],
+    "relative_words_as_written": [
+     "näinud",
+     "isa",
+     "norgu"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "eka näinut isa norku",
+    "relative_line_as_printed": "Ega näinud isa norgu,",
+    "times_hit": 2
+   },
+   {
+    "window": "t k u l l e",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "itkulle"
+    ],
+    "relative_words_as_written": [
+     "katvad",
+     "kullerkupud"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "kulmu katvat kullerkuput",
+    "relative_line_as_printed": "Kulmu katvad kullerkupud,",
+    "times_hit": 1
+   },
+   {
+    "window": "t t u l e h",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "heinäset",
+     "tulehen"
+    ],
+    "relative_words_as_written": [
+     "hakkasivad",
+     "tulehargid"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "hakkasivat tuleharkit",
+    "relative_line_as_printed": "Hakkasivad tulehargid,",
+    "times_hit": 1
+   },
+   {
+    "window": "t u n u t t",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "rutistunutta"
+    ],
+    "relative_words_as_written": [
+     "kustunud",
+     "tuli"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "ei kustunut tuli toasta",
+    "relative_line_as_printed": "Ei kustunud tuli toasta,",
+    "times_hit": 1
+   },
+   {
+    "window": "u i t u o l",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "lausui",
+     "tuolla"
+    ],
+    "relative_words_as_written": [
+     "muidu",
+     "oleks"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "muitu oleks karukarja",
+    "relative_line_as_printed": "Muidu oleks karukarja,",
+    "times_hit": 1
+   },
+   {
+    "window": "u t a k a h",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "rautakahlehesen"
+    ],
+    "relative_words_as_written": [
+     "u",
+     "t",
+     "a",
+     "g",
+     "a",
+     "hädaohtu"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "a l u t a k a hätaohtu",
+    "relative_line_as_printed": "A l u t a g a hädaohtu,",
+    "times_hit": 1
+   },
+   {
+    "window": "u u s i n e",
+    "length": 6,
+    "class": "across boundaries",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "suu",
+     "sinervän"
+    ],
+    "relative_words_as_written": [
+     "luusinekse"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "laialt ümper luusinekse",
+    "relative_line_as_printed": "Laialt ümber luusinekse,",
+    "times_hit": 1
+   },
+   {
+    "window": "k u l t a k",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "kultakapan"
+    ],
+    "relative_words_as_written": [
+     "kuldakangaksa"
+    ],
+    "n_relative_lines": 94,
+    "relative_line": "kultakankaksa kutusin",
+    "relative_line_as_printed": "Kuldakangaksa kudusin,",
+    "times_hit": 1
+   },
+   {
+    "window": "a a t a m a",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "raatamatta"
+    ],
+    "relative_words_as_written": [
+     "vaatamaie"
+    ],
+    "n_relative_lines": 68,
+    "relative_line": "lesk läks aita vaatamaie",
+    "relative_line_as_printed": "Lesk läks aita vaatamaie,",
+    "times_hit": 1
+   },
+   {
+    "window": "s e i t s e",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "seitsemältä"
+    ],
+    "relative_words_as_written": [
+     "seitse"
+    ],
+    "n_relative_lines": 59,
+    "relative_line": "seitse sala kuulajata",
+    "relative_line_as_printed": "Seitse sala kuulajada,",
+    "times_hit": 3
+   },
+   {
+    "window": "e t e s s a",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "auetessa"
+    ],
+    "relative_words_as_written": [
+     "jälgedessa"
+    ],
+    "n_relative_lines": 22,
+    "relative_line": "vanajutu jälketessa",
+    "relative_line_as_printed": "Vanajutu jälgedessa",
+    "times_hit": 1
+   },
+   {
+    "window": "a r i s t a",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "ilmarista"
+    ],
+    "relative_words_as_written": [
+     "varistanud"
+    ],
+    "n_relative_lines": 14,
+    "relative_line": "vanast ajast varistanut",
+    "relative_line_as_printed": "Vanast ajast varistanud,",
+    "times_hit": 1
+   },
+   {
+    "window": "u k k u m a",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "haukkumahan"
+    ],
+    "relative_words_as_written": [
+     "tukkumaie"
+    ],
+    "n_relative_lines": 13,
+    "relative_line": "tunnikeseks tukkumaie",
+    "relative_line_as_printed": "Tunnikeseks tukkumaie.",
+    "times_hit": 1
+   },
+   {
+    "window": "m a t a l a",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "matala"
+    ],
+    "relative_words_as_written": [
+     "madalad"
+    ],
+    "n_relative_lines": 11,
+    "relative_line": "maasikat matalat murusse",
+    "relative_line_as_printed": "Maasikad madalad murusse,",
+    "times_hit": 1
+   },
+   {
+    "window": "e t t e l i",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "vieretteli"
+    ],
+    "relative_words_as_written": [
+     "pettelikku"
+    ],
+    "n_relative_lines": 9,
+    "relative_line": "pettelikku peiukene",
+    "relative_line_as_printed": "Pettelikku peiukene!",
+    "times_hit": 1
+   },
+   {
+    "window": "a i k a k s",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "paikaksi"
+    ],
+    "relative_words_as_written": [
+     "kodupaigaks"
+    ],
+    "n_relative_lines": 8,
+    "relative_line": "kotupaikaks kinkineta",
+    "relative_line_as_printed": "Kodupaigaks kinkineda,",
+    "times_hit": 1
+   },
+   {
+    "window": "l k u t e l",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "kalkutellut"
+    ],
+    "relative_words_as_written": [
+     "mõlguteles"
+    ],
+    "n_relative_lines": 8,
+    "relative_line": "nõnta mõtteit mõlkuteles",
+    "relative_line_as_printed": "Nõnda mõtteid mõlguteles:",
+    "times_hit": 1
+   },
+   {
+    "window": "t a t e l l a",
+    "length": 7,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "haastatella"
+    ],
+    "relative_words_as_written": [
+     "radadella"
+    ],
+    "n_relative_lines": 8,
+    "relative_line": "teiset turki ratatella",
+    "relative_line_as_printed": "Teised Turgi radadella.",
+    "times_hit": 1
+   },
+   {
+    "window": "a l i t s e m",
+    "length": 7,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "valitsemahan"
+    ],
+    "relative_words_as_written": [
+     "valitsemas"
+    ],
+    "n_relative_lines": 7,
+    "relative_line": "laia valta valitsemas",
+    "relative_line_as_printed": "Laia valda valitsemas.",
+    "times_hit": 1
+   },
+   {
+    "window": "a s k i s e",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "vaskisen"
+    ],
+    "relative_words_as_written": [
+     "vaskise"
+    ],
+    "n_relative_lines": 7,
+    "relative_line": "üle vaskise värava",
+    "relative_line_as_printed": "Üle vaskise värava,",
+    "times_hit": 1
+   },
+   {
+    "window": "a l l i s t a",
+    "length": 7,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "kalmankarvallista"
+    ],
+    "relative_words_as_written": [
+     "kallistasid"
+    ],
+    "n_relative_lines": 6,
+    "relative_line": "kasvatasit kallistasit",
+    "relative_line_as_printed": "Kasvatasid, kallistasid,",
+    "times_hit": 1
+   },
+   {
+    "window": "i n u l t a",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "sinulta"
+    ],
+    "relative_words_as_written": [
+     "vainulta"
+    ],
+    "n_relative_lines": 5,
+    "relative_line": "küla kiike alt vainulta",
+    "relative_line_as_printed": "Küla kiige alt vainulta?",
+    "times_hit": 1
+   },
+   {
+    "window": "s t a k s e",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "juostaksesi"
+    ],
+    "relative_words_as_written": [
+     "karastakse"
+    ],
+    "n_relative_lines": 5,
+    "relative_line": "venna keha karastakse",
+    "relative_line_as_printed": "Venna keha karastakse,",
+    "times_hit": 1
+   },
+   {
+    "window": "i k e l t a",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "poikeltavi"
+    ],
+    "relative_words_as_written": [
+     "õigelta"
+    ],
+    "n_relative_lines": 4,
+    "relative_line": "ei ole luku õikelta",
+    "relative_line_as_printed": "Ei ole lugu õigelta.",
+    "times_hit": 1
+   },
+   {
+    "window": "k a t s e l",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "katseleikse"
+    ],
+    "relative_words_as_written": [
+     "katselenud"
+    ],
+    "n_relative_lines": 4,
+    "relative_line": "kavaluset katselenut",
+    "relative_line_as_printed": "Kavalused katselenud,",
+    "times_hit": 1
+   },
+   {
+    "window": "t s e n e t",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "joutsenet"
+    ],
+    "relative_words_as_written": [
+     "maitseneda"
+    ],
+    "n_relative_lines": 4,
+    "relative_line": "maitseneta leememärka",
+    "relative_line_as_printed": "Maitseneda leememärga,",
+    "times_hit": 1
+   },
+   {
+    "window": "a l m i s t e l i",
+    "length": 9,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "valmisteli"
+    ],
+    "relative_words_as_written": [
+     "valmisteli"
+    ],
+    "n_relative_lines": 3,
+    "relative_line": "vahvat tööta valmisteli",
+    "relative_line_as_printed": "Vahvat tööda valmisteli,",
+    "times_hit": 1
+   },
+   {
+    "window": "a t s e l e",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "katselevi"
+    ],
+    "relative_words_as_written": [
+     "katselenud"
+    ],
+    "n_relative_lines": 3,
+    "relative_line": "kavaluset katselenut",
+    "relative_line_as_printed": "Kavalused katselenud,",
+    "times_hit": 1
+   },
+   {
+    "window": "i t s e k s",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "itseksensä"
+    ],
+    "relative_words_as_written": [
+     "õitseks"
+    ],
+    "n_relative_lines": 3,
+    "relative_line": "rahupäevil ikka õitseks",
+    "relative_line_as_printed": "Rahupäevil ikka õitseks,",
+    "times_hit": 1
+   },
+   {
+    "window": "u s a m i s e",
+    "length": 7,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "kuusamisehen"
+    ],
+    "relative_words_as_written": [
+     "kiusamisest"
+    ],
+    "n_relative_lines": 3,
+    "relative_line": "kiusamisest kohtukäiki",
+    "relative_line_as_printed": "Kiusamisest kohtukäiki;",
+    "times_hit": 1
+   },
+   {
+    "window": "i l m a r i",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "ilmarinen"
+    ],
+    "relative_words_as_written": [
+     "ilmarise"
+    ],
+    "n_relative_lines": 2,
+    "relative_line": "seatnut ilmarise sellit",
+    "relative_line_as_printed": "Seadnud Ilmarise sellid,",
+    "times_hit": 3
+   },
+   {
+    "window": "i s e l l e",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "tasaiselle"
+    ],
+    "relative_words_as_written": [
+     "sügiselle"
+    ],
+    "n_relative_lines": 2,
+    "relative_line": "kui läep suvi sükiselle",
+    "relative_line_as_printed": "Kui läeb suvi sügiselle,",
+    "times_hit": 1
+   },
+   {
+    "window": "i s t u m a",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "istumahan"
+    ],
+    "relative_words_as_written": [
+     "istumaie"
+    ],
+    "n_relative_lines": 2,
+    "relative_line": "laua taha istumaie",
+    "relative_line_as_printed": "Laua taha istumaie,",
+    "times_hit": 1
+   },
+   {
+    "window": "k a k a n n",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "takakannan"
+    ],
+    "relative_words_as_written": [
+     "kingakannatäied"
+    ],
+    "n_relative_lines": 2,
+    "relative_line": "kirstu kinkakannatäiet",
+    "relative_line_as_printed": "Kirstu kingakannatäied.",
+    "times_hit": 1
+   },
+   {
+    "window": "k a t s e l e",
+    "length": 7,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "katselevi"
+    ],
+    "relative_words_as_written": [
+     "katselenud"
+    ],
+    "n_relative_lines": 2,
+    "relative_line": "kavaluset katselenut",
+    "relative_line_as_printed": "Kavalused katselenud,",
+    "times_hit": 2
+   },
+   {
+    "window": "t u l i s i",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "tulisi"
+    ],
+    "relative_words_as_written": [
+     "tulisilmil"
+    ],
+    "n_relative_lines": 2,
+    "relative_line": "tulisilmil laua takant",
+    "relative_line_as_printed": "Tulisilmil laua tagant",
+    "times_hit": 2
+   },
+   {
+    "window": "a a t a m a t",
+    "length": 7,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "raatamatta"
+    ],
+    "relative_words_as_written": [
+     "vaatamata"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "vennakeste vaatamata",
+    "relative_line_as_printed": "Vennakeste vaatamata",
+    "times_hit": 1
+   },
+   {
+    "window": "e n i s i t",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "menisit"
+    ],
+    "relative_words_as_written": [
+     "venisid"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "venisit ööt samavõrra",
+    "relative_line_as_printed": "Venisid ööd samavõrra;",
+    "times_hit": 1
+   },
+   {
+    "window": "e n t i s e",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "entiselle"
+    ],
+    "relative_words_as_written": [
+     "endiseksi"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "et sa saaksit entiseksi",
+    "relative_line_as_printed": "Et sa saaksid endiseksi,",
+    "times_hit": 1
+   },
+   {
+    "window": "e r i l l e",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "perille"
+    ],
+    "relative_words_as_written": [
+     "vankerille"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "veeretati vankerille",
+    "relative_line_as_printed": "Veeretati vankerille;",
+    "times_hit": 3
+   },
+   {
+    "window": "i l m a r i n",
+    "length": 7,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "ilmarinen"
+    ],
+    "relative_words_as_written": [
+     "ilmarine"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "ilmarine imeseppa",
+    "relative_line_as_printed": "Ilmarine, imeseppa,",
+    "times_hit": 2
+   },
+   {
+    "window": "i l m a r i n e",
+    "length": 8,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "ilmarinen"
+    ],
+    "relative_words_as_written": [
+     "ilmarine"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "ilmarine imeseppa",
+    "relative_line_as_printed": "Ilmarine, imeseppa,",
+    "times_hit": 6
+   },
+   {
+    "window": "i s e s t a",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "poloisesta"
+    ],
+    "relative_words_as_written": [
+     "sügisesta"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "sükisesta sõelutakse",
+    "relative_line_as_printed": "Sügisesta sõelutakse.",
+    "times_hit": 1
+   },
+   {
+    "window": "k a n n e t",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "kannetahan"
+    ],
+    "relative_words_as_written": [
+     "kannetie"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "kaukelta meit kannetie",
+    "relative_line_as_printed": "Kaugelta meid kannetie,",
+    "times_hit": 1
+   },
+   {
+    "window": "l m a r i n e",
+    "length": 7,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "ilmarinen"
+    ],
+    "relative_words_as_written": [
+     "ilmarine"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "ilmarine imeseppa",
+    "relative_line_as_printed": "Ilmarine, imeseppa,",
+    "times_hit": 2
+   },
+   {
+    "window": "m a r i n e",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "ilmarinen"
+    ],
+    "relative_words_as_written": [
+     "ilmarine"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "ilmarine imeseppa",
+    "relative_line_as_printed": "Ilmarine, imeseppa,",
+    "times_hit": 1
+   },
+   {
+    "window": "n i m e s i",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "nimesi"
+    ],
+    "relative_words_as_written": [
+     "inimesi"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "appi häita inimesi",
+    "relative_line_as_printed": "Appi häida inimesi,",
+    "times_hit": 1
+   },
+   {
+    "window": "o m a k s i",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "vaattehettomaksi"
+    ],
+    "relative_words_as_written": [
+     "omaksi"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "tule tui mulle omaksi",
+    "relative_line_as_printed": "\"Tule, tui, mulle omaksi!",
+    "times_hit": 1
+   },
+   {
+    "window": "r e k s e t",
+    "length": 6,
+    "class": "within words",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "sisarekset"
+    ],
+    "relative_words_as_written": [
+     "vareksed"
+    ],
+    "n_relative_lines": 1,
+    "relative_line": "varekset vana vasketa",
+    "relative_line_as_printed": "Vareksed vana vaskeda,",
+    "times_hit": 1
+   },
+   {
+    "window": "k o l m a s",
+    "length": 6,
+    "class": "word",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "kolmas"
+    ],
+    "relative_words_as_written": [
+     "kolmas"
+    ],
+    "n_relative_lines": 38,
+    "relative_line": "kolmas istus kotka selka",
+    "relative_line_as_printed": "Kolmas istus kotka selga,",
+    "times_hit": 1
+   },
+   {
+    "window": "s u u s t a",
+    "length": 6,
+    "class": "word",
+    "whole_words_multi": false,
+    "normalised_only": false,
+    "hidden_words": [
+     "suusta"
+    ],
+    "relative_words_as_written": [
+     "suusta"
+    ],
+    "n_relative_lines": 10,
+    "relative_line": "kes ei vanemate suusta",
+    "relative_line_as_printed": "Kes ei vanemate suusta",
+    "times_hit": 1
+   }
+  ],
+  "unrelated_latin_share": 0.002672864613596746
+ },
+ "rows": {
+  "sourced": 13,
+  "total": 27
+ }
+}

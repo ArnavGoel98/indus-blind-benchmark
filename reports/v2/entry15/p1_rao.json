@@ -1,0 +1,1238 @@
+[
+ {
+  "source": "sanskrit",
+  "script_type": "logographic",
+  "seed": 0,
+  "kind": "language",
+  "rel_indus": 0.43024689097338203,
+  "archived": 0.43024689097338203,
+  "exact": true,
+  "distinct_texts": 1678,
+  "rel_rao_size": [
+   0.5548455848851148,
+   0.5553308482045892,
+   0.550676800538784
+  ]
+ },
+ {
+  "source": "sanskrit",
+  "script_type": "logographic",
+  "seed": 1,
+  "kind": "language",
+  "rel_indus": 0.4628020582845624,
+  "archived": 0.4628020582845624,
+  "exact": true,
+  "distinct_texts": 1998,
+  "rel_rao_size": [
+   0.5689884378716482,
+   0.5675022021825826,
+   0.5657733186939671
+  ]
+ },
+ {
+  "source": "sanskrit",
+  "script_type": "logographic",
+  "seed": 2,
+  "kind": "language",
+  "rel_indus": 0.4286432967623396,
+  "archived": 0.4286432967623396,
+  "exact": true,
+  "distinct_texts": 1699,
+  "rel_rao_size": [
+   0.564687761690756,
+   0.5694931581367421,
+   0.5750668726753052
+  ]
+ },
+ {
+  "source": "sanskrit",
+  "script_type": "syllabic",
+  "seed": 0,
+  "kind": "language",
+  "rel_indus": 0.5874961922420233,
+  "archived": 0.5874961922420233,
+  "exact": true,
+  "distinct_texts": 2083,
+  "rel_rao_size": [
+   0.6563134069328683,
+   0.6635727363618452,
+   0.6671784385455545
+  ]
+ },
+ {
+  "source": "sanskrit",
+  "script_type": "syllabic",
+  "seed": 1,
+  "kind": "language",
+  "rel_indus": 0.6150315962753412,
+  "archived": 0.6150315962753412,
+  "exact": true,
+  "distinct_texts": 2130,
+  "rel_rao_size": [
+   0.680407159431678,
+   0.6645154345459997,
+   0.6667549352816452
+  ]
+ },
+ {
+  "source": "sanskrit",
+  "script_type": "syllabic",
+  "seed": 2,
+  "kind": "language",
+  "rel_indus": 0.597254172375464,
+  "archived": 0.597254172375464,
+  "exact": true,
+  "distinct_texts": 2164,
+  "rel_rao_size": [
+   0.6773302006031403,
+   0.6775216684954048,
+   0.6813188496671067
+  ]
+ },
+ {
+  "source": "sanskrit",
+  "script_type": "logosyllabic",
+  "seed": 0,
+  "kind": "language",
+  "rel_indus": 0.531182813222265,
+  "archived": 0.531182813222265,
+  "exact": true,
+  "distinct_texts": 1888,
+  "rel_rao_size": [
+   0.6236601197075797,
+   0.6293501107325921,
+   0.6315019372497156
+  ]
+ },
+ {
+  "source": "sanskrit",
+  "script_type": "logosyllabic",
+  "seed": 1,
+  "kind": "language",
+  "rel_indus": 0.5655737551596379,
+  "archived": 0.5655737551596379,
+  "exact": true,
+  "distinct_texts": 2080,
+  "rel_rao_size": [
+   0.6404497145542468,
+   0.6358760328513964,
+   0.6413230826060301
+  ]
+ },
+ {
+  "source": "sanskrit",
+  "script_type": "logosyllabic",
+  "seed": 2,
+  "kind": "language",
+  "rel_indus": 0.4929824647463276,
+  "archived": 0.4929824647463276,
+  "exact": true,
+  "distinct_texts": 1713,
+  "rel_rao_size": [
+   0.5990472236210956,
+   0.5998067324050037,
+   0.6035586822275502
+  ]
+ },
+ {
+  "source": "sanskrit",
+  "script_type": "alphabetic",
+  "seed": 0,
+  "kind": "language",
+  "rel_indus": 0.6789091891942752,
+  "archived": 0.6789091891942752,
+  "exact": true,
+  "distinct_texts": 2517,
+  "rel_rao_size": [
+   0.7136755912707152,
+   0.7124329827227114,
+   0.7204434078088903
+  ]
+ },
+ {
+  "source": "sanskrit",
+  "script_type": "alphabetic",
+  "seed": 1,
+  "kind": "language",
+  "rel_indus": 0.6658049581149217,
+  "archived": 0.6658049581149217,
+  "exact": true,
+  "distinct_texts": 2524,
+  "rel_rao_size": [
+   0.7035361092244049,
+   0.7042668045124142,
+   0.7092864385450494
+  ]
+ },
+ {
+  "source": "sanskrit",
+  "script_type": "alphabetic",
+  "seed": 2,
+  "kind": "language",
+  "rel_indus": 0.693247938876319,
+  "archived": 0.693247938876319,
+  "exact": true,
+  "distinct_texts": 2549,
+  "rel_rao_size": [
+   0.7322508317277331,
+   0.708903187338453,
+   0.7323186956977821
+  ]
+ },
+ {
+  "source": "tamil",
+  "script_type": "logographic",
+  "seed": 0,
+  "kind": "language",
+  "rel_indus": 0.6347617793453412,
+  "archived": 0.39319516553690537,
+  "exact": false,
+  "distinct_texts": 1671,
+  "rel_rao_size": [
+   0.7642668308689363,
+   0.7614824147630049,
+   0.763012283483572
+  ]
+ },
+ {
+  "source": "tamil",
+  "script_type": "logographic",
+  "seed": 1,
+  "kind": "language",
+  "rel_indus": 0.6076169137312012,
+  "archived": 0.33196516745463134,
+  "exact": false,
+  "distinct_texts": 1506,
+  "rel_rao_size": [
+   0.7511541161466992
+  ]
+ },
+ {
+  "source": "tamil",
+  "script_type": "logographic",
+  "seed": 2,
+  "kind": "language",
+  "rel_indus": 0.630773988771822,
+  "archived": 0.38202723428859475,
+  "exact": false,
+  "distinct_texts": 1626,
+  "rel_rao_size": [
+   0.7661458410325734,
+   0.7653471337028935,
+   0.7623084275656419
+  ]
+ },
+ {
+  "source": "tamil",
+  "script_type": "syllabic",
+  "seed": 0,
+  "kind": "language",
+  "rel_indus": 0.5660646750564386,
+  "archived": 0.5755711483753234,
+  "exact": false,
+  "distinct_texts": 1902,
+  "rel_rao_size": [
+   0.6597568824650673,
+   0.6599359981282321,
+   0.6538040873846261
+  ]
+ },
+ {
+  "source": "tamil",
+  "script_type": "syllabic",
+  "seed": 1,
+  "kind": "language",
+  "rel_indus": 0.5464731637608673,
+  "archived": 0.5786838626574796,
+  "exact": false,
+  "distinct_texts": 1929,
+  "rel_rao_size": [
+   0.6440146710947368,
+   0.6404343707106253,
+   0.6337721991322411
+  ]
+ },
+ {
+  "source": "tamil",
+  "script_type": "syllabic",
+  "seed": 2,
+  "kind": "language",
+  "rel_indus": 0.5689130944325576,
+  "archived": 0.568867204082848,
+  "exact": false,
+  "distinct_texts": 2057,
+  "rel_rao_size": [
+   0.6690029742172535,
+   0.6582892179830617,
+   0.6674739705911976
+  ]
+ },
+ {
+  "source": "tamil",
+  "script_type": "logosyllabic",
+  "seed": 0,
+  "kind": "language",
+  "rel_indus": 0.5372387829729413,
+  "archived": 0.5371085132575728,
+  "exact": false,
+  "distinct_texts": 1613,
+  "rel_rao_size": [
+   0.6630876061586887,
+   0.6741224453275911,
+   0.6739702535058489
+  ]
+ },
+ {
+  "source": "tamil",
+  "script_type": "logosyllabic",
+  "seed": 1,
+  "kind": "language",
+  "rel_indus": 0.49778759068186357,
+  "archived": 0.4823309582728296,
+  "exact": false,
+  "distinct_texts": 1453,
+  "rel_rao_size": [
+   0.6668663663330501
+  ]
+ },
+ {
+  "source": "tamil",
+  "script_type": "logosyllabic",
+  "seed": 2,
+  "kind": "language",
+  "rel_indus": 0.4718919484669837,
+  "archived": 0.4511661618530161,
+  "exact": false,
+  "distinct_texts": 1395,
+  "rel_rao_size": [
+   0.654169467033845
+  ]
+ },
+ {
+  "source": "tamil",
+  "script_type": "alphabetic",
+  "seed": 0,
+  "kind": "language",
+  "rel_indus": 0.564470075404209,
+  "archived": 0.6265162348161458,
+  "exact": false,
+  "distinct_texts": 1667,
+  "rel_rao_size": [
+   0.6416513556278673,
+   0.6459715350298724,
+   0.6512437817080736
+  ]
+ },
+ {
+  "source": "tamil",
+  "script_type": "alphabetic",
+  "seed": 1,
+  "kind": "language",
+  "rel_indus": 0.5248830290734318,
+  "archived": 0.6106570098295141,
+  "exact": false,
+  "distinct_texts": 1422,
+  "rel_rao_size": [
+   0.6144909589379041
+  ]
+ },
+ {
+  "source": "tamil",
+  "script_type": "alphabetic",
+  "seed": 2,
+  "kind": "language",
+  "rel_indus": 0.523860629195529,
+  "archived": 0.6036374261329207,
+  "exact": false,
+  "distinct_texts": 1457,
+  "rel_rao_size": [
+   0.630343990128548
+  ]
+ },
+ {
+  "source": "sumerian",
+  "script_type": "logographic",
+  "seed": 0,
+  "kind": "language",
+  "rel_indus": 0.4306682830768634,
+  "archived": 0.4306682830768634,
+  "exact": true,
+  "distinct_texts": 2141,
+  "rel_rao_size": [
+   0.4971224288173022,
+   0.48723198624199016,
+   0.5118093220269208
+  ]
+ },
+ {
+  "source": "sumerian",
+  "script_type": "logographic",
+  "seed": 1,
+  "kind": "language",
+  "rel_indus": 0.41688322967517255,
+  "archived": 0.41688322967517255,
+  "exact": true,
+  "distinct_texts": 1955,
+  "rel_rao_size": [
+   0.4984495388186073,
+   0.48714530828189617,
+   0.4939805436181332
+  ]
+ },
+ {
+  "source": "sumerian",
+  "script_type": "logographic",
+  "seed": 2,
+  "kind": "language",
+  "rel_indus": 0.3928552680556718,
+  "archived": 0.3928552680556718,
+  "exact": true,
+  "distinct_texts": 1822,
+  "rel_rao_size": [
+   0.4831680460546685,
+   0.4949203719356711,
+   0.49808639965641704
+  ]
+ },
+ {
+  "source": "sumerian",
+  "script_type": "syllabic",
+  "seed": 0,
+  "kind": "language",
+  "rel_indus": 0.4876831468021778,
+  "archived": 0.4876831468021778,
+  "exact": true,
+  "distinct_texts": 2096,
+  "rel_rao_size": [
+   0.5493145090258015,
+   0.5453342725102327,
+   0.5552656476635486
+  ]
+ },
+ {
+  "source": "sumerian",
+  "script_type": "syllabic",
+  "seed": 1,
+  "kind": "language",
+  "rel_indus": 0.5010506158399237,
+  "archived": 0.5010506158399237,
+  "exact": true,
+  "distinct_texts": 2074,
+  "rel_rao_size": [
+   0.5610537844126735,
+   0.5449489876874097,
+   0.5538297310588114
+  ]
+ },
+ {
+  "source": "sumerian",
+  "script_type": "syllabic",
+  "seed": 2,
+  "kind": "language",
+  "rel_indus": 0.47232978340629356,
+  "archived": 0.47232978340629356,
+  "exact": true,
+  "distinct_texts": 2003,
+  "rel_rao_size": [
+   0.5267079514791846,
+   0.5165108906919827,
+   0.5336186807848509
+  ]
+ },
+ {
+  "source": "sumerian",
+  "script_type": "logosyllabic",
+  "seed": 0,
+  "kind": "language",
+  "rel_indus": 0.4973031132772578,
+  "archived": 0.4973031132772578,
+  "exact": true,
+  "distinct_texts": 1609,
+  "rel_rao_size": [
+   0.6233216911050975,
+   0.618800474917278,
+   0.6219722483141676
+  ]
+ },
+ {
+  "source": "sumerian",
+  "script_type": "logosyllabic",
+  "seed": 1,
+  "kind": "language",
+  "rel_indus": 0.509428605786246,
+  "archived": 0.509428605786246,
+  "exact": true,
+  "distinct_texts": 1556,
+  "rel_rao_size": [
+   0.6334343359384156,
+   0.6336364969811586,
+   0.6330867353897636
+  ]
+ },
+ {
+  "source": "sumerian",
+  "script_type": "logosyllabic",
+  "seed": 2,
+  "kind": "language",
+  "rel_indus": 0.5142817082474422,
+  "archived": 0.5142817082474422,
+  "exact": true,
+  "distinct_texts": 1580,
+  "rel_rao_size": [
+   0.62997116929709,
+   0.6321627696222817,
+   0.6294206533849213
+  ]
+ },
+ {
+  "source": "sumerian",
+  "script_type": "alphabetic",
+  "seed": 0,
+  "kind": "language",
+  "rel_indus": 0.5300809586607655,
+  "archived": 0.5300809586607655,
+  "exact": true,
+  "distinct_texts": 1978,
+  "rel_rao_size": [
+   0.6029116506511241,
+   0.6244821894361394,
+   0.6003678409860208
+  ]
+ },
+ {
+  "source": "sumerian",
+  "script_type": "alphabetic",
+  "seed": 1,
+  "kind": "language",
+  "rel_indus": 0.5184200450836948,
+  "archived": 0.5184200450836948,
+  "exact": true,
+  "distinct_texts": 1960,
+  "rel_rao_size": [
+   0.591385509863113,
+   0.594510862641109,
+   0.5991879027085586
+  ]
+ },
+ {
+  "source": "sumerian",
+  "script_type": "alphabetic",
+  "seed": 2,
+  "kind": "language",
+  "rel_indus": 0.5322590539701335,
+  "archived": 0.5322590539701335,
+  "exact": true,
+  "distinct_texts": 1902,
+  "rel_rao_size": [
+   0.6054044366743397,
+   0.6221908277798496,
+   0.6101340248572771
+  ]
+ },
+ {
+  "source": "latin",
+  "script_type": "logographic",
+  "seed": 0,
+  "kind": "language",
+  "rel_indus": 0.4183273228975846,
+  "archived": 0.4183273228975846,
+  "exact": true,
+  "distinct_texts": 1638,
+  "rel_rao_size": [
+   0.5736748909953711,
+   0.5704759408375482,
+   0.575944472662814
+  ]
+ },
+ {
+  "source": "latin",
+  "script_type": "logographic",
+  "seed": 1,
+  "kind": "language",
+  "rel_indus": 0.41473516284276085,
+  "archived": 0.41473516284276085,
+  "exact": true,
+  "distinct_texts": 1513,
+  "rel_rao_size": [
+   0.5525880074823913
+  ]
+ },
+ {
+  "source": "latin",
+  "script_type": "logographic",
+  "seed": 2,
+  "kind": "language",
+  "rel_indus": 0.4517319003600994,
+  "archived": 0.4517319003600994,
+  "exact": true,
+  "distinct_texts": 1766,
+  "rel_rao_size": [
+   0.5642729613799017,
+   0.5711367686301824,
+   0.5578615795739793
+  ]
+ },
+ {
+  "source": "latin",
+  "script_type": "syllabic",
+  "seed": 0,
+  "kind": "language",
+  "rel_indus": 0.5481006590483278,
+  "archived": 0.5481006590483278,
+  "exact": true,
+  "distinct_texts": 1918,
+  "rel_rao_size": [
+   0.6263678001896268,
+   0.6281551415299345,
+   0.620809183400353
+  ]
+ },
+ {
+  "source": "latin",
+  "script_type": "syllabic",
+  "seed": 1,
+  "kind": "language",
+  "rel_indus": 0.5566774512815925,
+  "archived": 0.5566774512815925,
+  "exact": true,
+  "distinct_texts": 1987,
+  "rel_rao_size": [
+   0.6387862393256967,
+   0.6156560621003185,
+   0.6327825122656957
+  ]
+ },
+ {
+  "source": "latin",
+  "script_type": "syllabic",
+  "seed": 2,
+  "kind": "language",
+  "rel_indus": 0.552467171020396,
+  "archived": 0.552467171020396,
+  "exact": true,
+  "distinct_texts": 1937,
+  "rel_rao_size": [
+   0.6353436843612305,
+   0.6400048152417097,
+   0.6426821010705468
+  ]
+ },
+ {
+  "source": "latin",
+  "script_type": "logosyllabic",
+  "seed": 0,
+  "kind": "language",
+  "rel_indus": 0.5687710669072517,
+  "archived": 0.5687710669072517,
+  "exact": true,
+  "distinct_texts": 1726,
+  "rel_rao_size": [
+   0.6747665946485728,
+   0.6775212666305379,
+   0.6820520353804681
+  ]
+ },
+ {
+  "source": "latin",
+  "script_type": "logosyllabic",
+  "seed": 1,
+  "kind": "language",
+  "rel_indus": 0.5321279512335444,
+  "archived": 0.5321279512335444,
+  "exact": true,
+  "distinct_texts": 1413,
+  "rel_rao_size": [
+   0.6518560245238499
+  ]
+ },
+ {
+  "source": "latin",
+  "script_type": "logosyllabic",
+  "seed": 2,
+  "kind": "language",
+  "rel_indus": 0.5516154229414633,
+  "archived": 0.5516154229414633,
+  "exact": true,
+  "distinct_texts": 1312,
+  "rel_rao_size": [
+   0.6637745640435837
+  ]
+ },
+ {
+  "source": "latin",
+  "script_type": "alphabetic",
+  "seed": 0,
+  "kind": "language",
+  "rel_indus": 0.6088598055587354,
+  "archived": 0.6088598055587354,
+  "exact": true,
+  "distinct_texts": 1952,
+  "rel_rao_size": [
+   0.6683383744763794,
+   0.6710188212450585,
+   0.6635391765875647
+  ]
+ },
+ {
+  "source": "latin",
+  "script_type": "alphabetic",
+  "seed": 1,
+  "kind": "language",
+  "rel_indus": 0.6037443033318523,
+  "archived": 0.6037443033318523,
+  "exact": true,
+  "distinct_texts": 1949,
+  "rel_rao_size": [
+   0.6558476744667684,
+   0.6472109214369333,
+   0.6550510371606187
+  ]
+ },
+ {
+  "source": "latin",
+  "script_type": "alphabetic",
+  "seed": 2,
+  "kind": "language",
+  "rel_indus": 0.6104506682153551,
+  "archived": 0.6104506682153551,
+  "exact": true,
+  "distinct_texts": 1990,
+  "rel_rao_size": [
+   0.6667292667735192,
+   0.6731204045366713,
+   0.6698208331954715
+  ]
+ },
+ {
+  "source": "finnish",
+  "script_type": "logographic",
+  "seed": 0,
+  "kind": "language",
+  "rel_indus": 0.5143661415746157,
+  "archived": 0.5143661415746157,
+  "exact": true,
+  "distinct_texts": 1521,
+  "rel_rao_size": [
+   0.6915451927979268
+  ]
+ },
+ {
+  "source": "finnish",
+  "script_type": "logographic",
+  "seed": 1,
+  "kind": "language",
+  "rel_indus": 0.5285810322275493,
+  "archived": 0.5285810322275493,
+  "exact": true,
+  "distinct_texts": 1561,
+  "rel_rao_size": [
+   0.6768364664318686,
+   0.6764212184040088,
+   0.676639831612744
+  ]
+ },
+ {
+  "source": "finnish",
+  "script_type": "logographic",
+  "seed": 2,
+  "kind": "language",
+  "rel_indus": 0.5443438646372871,
+  "archived": 0.5443438646372871,
+  "exact": true,
+  "distinct_texts": 1738,
+  "rel_rao_size": [
+   0.6779268530151488,
+   0.6719251777647395,
+   0.676621221116635
+  ]
+ },
+ {
+  "source": "finnish",
+  "script_type": "syllabic",
+  "seed": 0,
+  "kind": "language",
+  "rel_indus": 0.5305909794346445,
+  "archived": 0.5305909794346445,
+  "exact": true,
+  "distinct_texts": 1969,
+  "rel_rao_size": [
+   0.6068113313087835,
+   0.6014866202971337,
+   0.5975934604784089
+  ]
+ },
+ {
+  "source": "finnish",
+  "script_type": "syllabic",
+  "seed": 1,
+  "kind": "language",
+  "rel_indus": 0.554366858374407,
+  "archived": 0.554366858374407,
+  "exact": true,
+  "distinct_texts": 2166,
+  "rel_rao_size": [
+   0.6175948174025294,
+   0.6037276182250583,
+   0.6172822978561111
+  ]
+ },
+ {
+  "source": "finnish",
+  "script_type": "syllabic",
+  "seed": 2,
+  "kind": "language",
+  "rel_indus": 0.5695807736440806,
+  "archived": 0.5695807736440806,
+  "exact": true,
+  "distinct_texts": 2203,
+  "rel_rao_size": [
+   0.6176759024481409,
+   0.6143243274867227,
+   0.6199716384647741
+  ]
+ },
+ {
+  "source": "finnish",
+  "script_type": "logosyllabic",
+  "seed": 0,
+  "kind": "language",
+  "rel_indus": 0.5212800371231265,
+  "archived": 0.5212800371231265,
+  "exact": true,
+  "distinct_texts": 1673,
+  "rel_rao_size": [
+   0.6297005961651622,
+   0.6298359534919883,
+   0.6214364086716132
+  ]
+ },
+ {
+  "source": "finnish",
+  "script_type": "logosyllabic",
+  "seed": 1,
+  "kind": "language",
+  "rel_indus": 0.48579781405465494,
+  "archived": 0.48579781405465494,
+  "exact": true,
+  "distinct_texts": 1305,
+  "rel_rao_size": [
+   0.6047550053116656
+  ]
+ },
+ {
+  "source": "finnish",
+  "script_type": "logosyllabic",
+  "seed": 2,
+  "kind": "language",
+  "rel_indus": 0.4668755004966039,
+  "archived": 0.4668755004966039,
+  "exact": true,
+  "distinct_texts": 1255,
+  "rel_rao_size": [
+   0.6194132867700275
+  ]
+ },
+ {
+  "source": "finnish",
+  "script_type": "alphabetic",
+  "seed": 0,
+  "kind": "language",
+  "rel_indus": 0.6656335008444016,
+  "archived": 0.6656335008444016,
+  "exact": true,
+  "distinct_texts": 2268,
+  "rel_rao_size": [
+   0.6983016337256395,
+   0.686009846942098,
+   0.6961320981055651
+  ]
+ },
+ {
+  "source": "finnish",
+  "script_type": "alphabetic",
+  "seed": 1,
+  "kind": "language",
+  "rel_indus": 0.6480898141613195,
+  "archived": 0.6480898141613195,
+  "exact": true,
+  "distinct_texts": 2295,
+  "rel_rao_size": [
+   0.6781950636287651,
+   0.6852242123295167,
+   0.6883972606658678
+  ]
+ },
+ {
+  "source": "finnish",
+  "script_type": "alphabetic",
+  "seed": 2,
+  "kind": "language",
+  "rel_indus": 0.654242956893923,
+  "archived": 0.654242956893923,
+  "exact": true,
+  "distinct_texts": 2346,
+  "rel_rao_size": [
+   0.6964139795107164,
+   0.7023610839504435,
+   0.6995719737400165
+  ]
+ },
+ {
+  "source": "heraldry",
+  "script_type": "emblem",
+  "seed": 0,
+  "kind": "structured",
+  "rel_indus": 0.6027775767180161,
+  "archived": 0.6027775767180161,
+  "exact": true,
+  "distinct_texts": 2569,
+  "rel_rao_size": [
+   0.6464598853873825,
+   0.6349047326925596,
+   0.6464193521835341
+  ]
+ },
+ {
+  "source": "heraldry",
+  "script_type": "emblem",
+  "seed": 1,
+  "kind": "structured",
+  "rel_indus": 0.5882008679267557,
+  "archived": 0.5882008679267557,
+  "exact": true,
+  "distinct_texts": 2592,
+  "rel_rao_size": [
+   0.6229202259582785,
+   0.6131763349112193,
+   0.6314593079151531
+  ]
+ },
+ {
+  "source": "heraldry",
+  "script_type": "emblem",
+  "seed": 2,
+  "kind": "structured",
+  "rel_indus": 0.6204268642955653,
+  "archived": 0.6204268642955653,
+  "exact": true,
+  "distinct_texts": 2635,
+  "rel_rao_size": [
+   0.6609178517022023,
+   0.6710775797506169,
+   0.6691091085158016
+  ]
+ },
+ {
+  "source": "admin_tags",
+  "script_type": "emblem",
+  "seed": 0,
+  "kind": "structured",
+  "rel_indus": 0.595907011128319,
+  "archived": 0.595907011128319,
+  "exact": true,
+  "distinct_texts": 2613,
+  "rel_rao_size": [
+   0.6338770587096558,
+   0.6212166000173532,
+   0.6170460709163464
+  ]
+ },
+ {
+  "source": "admin_tags",
+  "script_type": "emblem",
+  "seed": 1,
+  "kind": "structured",
+  "rel_indus": 0.5999845910866021,
+  "archived": 0.5999845910866021,
+  "exact": true,
+  "distinct_texts": 2637,
+  "rel_rao_size": [
+   0.6277971731646841,
+   0.6592945113661786,
+   0.6403906639631304
+  ]
+ },
+ {
+  "source": "admin_tags",
+  "script_type": "emblem",
+  "seed": 2,
+  "kind": "structured",
+  "rel_indus": 0.5957773236214517,
+  "archived": 0.5957773236214517,
+  "exact": true,
+  "distinct_texts": 2584,
+  "rel_rao_size": [
+   0.6433320243051304,
+   0.6077433026939648,
+   0.6385705555321729
+  ]
+ },
+ {
+  "source": "emblem_markov",
+  "script_type": "emblem",
+  "seed": 0,
+  "kind": "structured",
+  "rel_indus": 0.6310053642076732,
+  "archived": 0.6310053642076732,
+  "exact": true,
+  "distinct_texts": 2622,
+  "rel_rao_size": [
+   0.6514517426000872,
+   0.6621651845514894,
+   0.668108436708831
+  ]
+ },
+ {
+  "source": "emblem_markov",
+  "script_type": "emblem",
+  "seed": 1,
+  "kind": "structured",
+  "rel_indus": 0.6360211935737814,
+  "archived": 0.6360211935737814,
+  "exact": true,
+  "distinct_texts": 2631,
+  "rel_rao_size": [
+   0.6727920964251025,
+   0.6677401859904091,
+   0.6767556186067454
+  ]
+ },
+ {
+  "source": "emblem_markov",
+  "script_type": "emblem",
+  "seed": 2,
+  "kind": "structured",
+  "rel_indus": 0.6064192875037122,
+  "archived": 0.6064192875037122,
+  "exact": true,
+  "distinct_texts": 2583,
+  "rel_rao_size": [
+   0.6351124152889135,
+   0.6435497907355702,
+   0.6265083390721662
+  ]
+ },
+ {
+  "source": "rao_type1",
+  "script_type": "emblem",
+  "seed": 0,
+  "kind": "baseline",
+  "rel_indus": 0.1009581003853485,
+  "archived": 0.1009581003853485,
+  "exact": true,
+  "distinct_texts": 1642,
+  "rel_rao_size": [
+   0.16280449954339002,
+   0.16330862693098824,
+   0.16341418783233042
+  ]
+ },
+ {
+  "source": "rao_type1",
+  "script_type": "emblem",
+  "seed": 1,
+  "kind": "baseline",
+  "rel_indus": 0.10360711585679447,
+  "archived": 0.10360711585679447,
+  "exact": true,
+  "distinct_texts": 1621,
+  "rel_rao_size": [
+   0.16152881847477746,
+   0.16203616842567325,
+   0.1620694925555341
+  ]
+ },
+ {
+  "source": "rao_type1",
+  "script_type": "emblem",
+  "seed": 2,
+  "kind": "baseline",
+  "rel_indus": 0.10167342883598998,
+  "archived": 0.10167342883598998,
+  "exact": true,
+  "distinct_texts": 1613,
+  "rel_rao_size": [
+   0.1620533109687448,
+   0.1614523822437839,
+   0.16232993063037005
+  ]
+ },
+ {
+  "source": "rao_type2",
+  "script_type": "emblem",
+  "seed": 0,
+  "kind": "baseline",
+  "rel_indus": 0.8996857588149574,
+  "archived": 0.8996857588149574,
+  "exact": true,
+  "distinct_texts": 2470,
+  "rel_rao_size": [
+   0.992881209675597,
+   0.9927178239561963,
+   0.9921130922888447
+  ]
+ },
+ {
+  "source": "rao_type2",
+  "script_type": "emblem",
+  "seed": 1,
+  "kind": "baseline",
+  "rel_indus": 0.9201066587266972,
+  "archived": 0.9201066587266972,
+  "exact": true,
+  "distinct_texts": 2470,
+  "rel_rao_size": [
+   0.992680811513002,
+   0.9923846909527217,
+   0.9926776549186573
+  ]
+ },
+ {
+  "source": "rao_type2",
+  "script_type": "emblem",
+  "seed": 2,
+  "kind": "baseline",
+  "rel_indus": 0.8994941805250987,
+  "archived": 0.8994941805250987,
+  "exact": true,
+  "distinct_texts": 2469,
+  "rel_rao_size": [
+   0.9919924639032928,
+   0.9918521981204137,
+   0.9918714551353437
+  ]
+ },
+ {
+  "source": "adversarial",
+  "script_type": "emblem",
+  "seed": 0,
+  "kind": "baseline",
+  "rel_indus": 0.5013047076502016,
+  "archived": 0.5199139187857483,
+  "exact": false,
+  "distinct_texts": 2457,
+  "rel_rao_size": [
+   0.5433195401230302,
+   0.5412286100742776,
+   0.5373719455136702
+  ]
+ },
+ {
+  "source": "adversarial",
+  "script_type": "emblem",
+  "seed": 1,
+  "kind": "baseline",
+  "rel_indus": 0.4882498481933797,
+  "archived": 0.45047819880802936,
+  "exact": false,
+  "distinct_texts": 2493,
+  "rel_rao_size": [
+   0.5391459351078128,
+   0.530897623259186,
+   0.5334709101808116
+  ]
+ },
+ {
+  "source": "adversarial",
+  "script_type": "emblem",
+  "seed": 2,
+  "kind": "baseline",
+  "rel_indus": 0.5140595789260535,
+  "archived": 0.4831374250651116,
+  "exact": false,
+  "distinct_texts": 2545,
+  "rel_rao_size": [
+   0.5358890996737098,
+   0.5483863440814722,
+   0.5493941950843849
+  ]
+ },
+ {
+  "source": "Vinca",
+  "script_type": "attested",
+  "seed": null,
+  "kind": "attested",
+  "disputed": false,
+  "rel_indus": 0.8486637373237936,
+  "distinct_texts": 244,
+  "rel_rao_size": [
+   0.8298800953575891
+  ]
+ },
+ {
+  "source": "Kudurrus",
+  "script_type": "attested",
+  "seed": null,
+  "kind": "attested",
+  "disputed": false,
+  "rel_indus": 0.715007537656625,
+  "distinct_texts": 68,
+  "rel_rao_size": [
+   0.7149146338059557
+  ]
+ },
+ {
+  "source": "BarnStars",
+  "script_type": "attested",
+  "seed": null,
+  "kind": "attested",
+  "disputed": false,
+  "rel_indus": 0.36099507653162216,
+  "distinct_texts": 110,
+  "rel_rao_size": [
+   0.5973666676498582
+  ]
+ },
+ {
+  "source": "TotemPoles",
+  "script_type": "attested",
+  "seed": null,
+  "kind": "attested",
+  "disputed": false,
+  "rel_indus": 0.7382277085352326,
+  "distinct_texts": 313,
+  "rel_rao_size": [
+   0.746261984825198
+  ]
+ },
+ {
+  "source": "WeatherIcons",
+  "script_type": "attested",
+  "seed": null,
+  "kind": "attested",
+  "disputed": false,
+  "rel_indus": 0.566775645946185,
+  "distinct_texts": 4018,
+  "rel_rao_size": [
+   0.7494454916249413,
+   0.772834867419724,
+   0.7345552146494494
+  ]
+ },
+ {
+  "source": "AsianEmoticons",
+  "script_type": "attested",
+  "seed": null,
+  "kind": "attested",
+  "disputed": false,
+  "rel_indus": 0.5804639577550917,
+  "distinct_texts": 9923,
+  "rel_rao_size": [
+   0.6385360092758519,
+   0.6311676153164747,
+   0.6377473946456308
+  ]
+ },
+ {
+  "source": "Pictish",
+  "script_type": "attested",
+  "seed": null,
+  "kind": "attested",
+  "disputed": true,
+  "rel_indus": 0.5649707433274758,
+  "distinct_texts": 226,
+  "rel_rao_size": [
+   0.5714960206650106
+  ]
+ }
+]
